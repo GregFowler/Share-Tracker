@@ -1,0 +1,44 @@
+{
+  "account": "Revolut Stocks & Shares ISA",
+  "baseCurrency": "GBP",
+  "asOf": "2026-12-11",
+  "holdings": [
+    {
+      "symbol": "SPCX",
+      "name": "SpaceX",
+      "shares": 106.45,
+      "costBasisGbp": 10981
+    },
+    {
+      "symbol": "NVDA",
+      "name": "NVIDIA",
+      "shares": 63.5,
+      "costBasisGbp": 7113
+    },
+    {
+      "symbol": "HELP",
+      "name": "Helus Pharma",
+      "shares": 21.23,
+      "costBasisGbp": 208
+    },
+    {
+      "symbol": "IREN",
+      "name": "Iris Energy",
+      "shares": 12.71,
+      "costBasisGbp": 400
+    },
+    {
+      "symbol": "ASTS",
+      "name": "AST SpaceMobile",
+      "shares": 2.27,
+      "costBasisGbp": 102
+    },
+    {
+      "symbol": "CASH",
+      "name": "Cash",
+      "shares": 0.08,
+      "costBasisGbp": 0.08,
+      "cash": true
+    }
+  ]
+}
