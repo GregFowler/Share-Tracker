@@ -73,7 +73,7 @@ test("an unpriced holding is left out of the total", () => {
   assert.equal(result.lines[1].valueGbp, null);
 });
 
-test("Revolut's 11 Dec 2026 marks match the sterling formula", () => {
+test("the 11 Dec 2026 sample marks match the sterling formula", () => {
   const published = [
     ["SPCX", 106.45, 140.98, 11585.86, 10981],
     ["NVDA", 63.5, 125.3, 6143.04, 7113],

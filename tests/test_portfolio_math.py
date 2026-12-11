@@ -64,8 +64,8 @@ def test_missing_quote_is_left_out_of_the_total():
     assert result["lines"][1]["valueGbp"] is None
 
 
-def test_revolut_snapshot_matches_published_gbp_values():
-    """11 Dec 2026 Revolut marks, converted at the single rate implied by those marks."""
+def test_sample_marks_match_published_gbp_values():
+    """11 Dec 2026 sample marks, converted at the single rate implied by those marks."""
     published = [
         ("SPCX", 106.45, 140.98, 11585.86, 10981),
         ("NVDA", 63.5, 125.30, 6143.04, 7113),
@@ -91,8 +91,8 @@ def test_revolut_snapshot_matches_published_gbp_values():
     assert abs(result["pnlGbp"] - (18022.84 - 18804.08)) < 0.05
     for symbol, _, _, gbp, _ in published:
         line = next(item for item in result["lines"] if item["symbol"] == symbol)
-        # Revolut converts each line at a slightly different rate. A single GBPUSD
-        # rate still lands within 50p of every published mark.
+        # Each published line can imply a slightly different rate. A single GBPUSD
+        # rate still lands within 50p of every sample mark.
         assert abs(line["valueGbp"] - gbp) < 0.50, symbol
 
 
@@ -121,8 +121,10 @@ def test_should_record_skips_an_unchanged_same_day_mark():
     assert should_record(None, "a", None, "2026-12-11T16:00:00Z", 10) is True
 
 
-def test_checked_in_holdings_cover_the_isa():
+def test_sample_holdings_file():
     payload = json.loads((ROOT / "holdings.json").read_text())
+    assert payload["account"] == "Demo portfolio"
+    assert "sample" in payload["note"].lower()
     symbols = []
     for holding in payload["holdings"]:
         assert holding["symbol"]

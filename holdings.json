@@ -1,5 +1,6 @@
 {
-  "account": "Revolut Stocks & Shares ISA",
+  "account": "Demo portfolio",
+  "note": "Sample holdings, for illustration only.",
   "baseCurrency": "GBP",
   "asOf": "2026-12-11",
   "holdings": [

@@ -1,23 +1,27 @@
 # Share Tracker
 
-A static tracker for a Revolut Stocks & Shares ISA. GitHub Pages serves this repository from the root of `main`:
+A static demo that tracks sample share holdings. GitHub Pages serves this repository from the root of `main`:
 
 https://gregfowler.github.io/Share-Tracker/
 
 There is no build step and no API key. The page is plain HTML, CSS, and JavaScript. A GitHub Action fetches prices from Yahoo Finance with `yfinance` and commits them back to the repo. The open page reloads those files every 60 seconds.
+
+The figures in `holdings.json` are sample holdings for illustration only. They are not a record of anyone's account, and the page is not financial advice.
+
+On a landscape screen the page is one dashboard: totals in a top bar, the value chart on the left, and the sample holdings on the right. A holding opens in an overlay. A narrow window stacks those regions and scrolls.
 
 ## Edit holdings
 
 `holdings.json` is the portfolio. Each holding has:
 
 - `symbol` — the Yahoo Finance ticker
-- `name` — the label on the card
-- `shares` — how many shares you hold
+- `name` — the label on the tile
+- `shares` — how many shares are in the holding
 - `costBasisGbp` — approximate cost in pounds
 
 Cash is the last entry. Set `"cash": true`. For cash, `shares` is the pound balance, and `costBasisGbp` should match it so cash shows no profit or loss.
 
-Buying more of a holding you already have: add the new shares, and add what you paid in pounds to `costBasisGbp`.
+Buying more of an existing holding: add the new shares, and add the amount paid in pounds to `costBasisGbp`.
 
 Selling part of a holding: take the shares off, and take the same fraction off the cost.
 
@@ -27,7 +31,7 @@ costBasisGbp = costBasisGbp - sold * average
 shares = shares - sold
 ```
 
-Selling all of a holding: delete its object. A new company is a new object. Commit the file to `main`. The next price run reads it. In US market hours that is usually within a few minutes, plus any delay before GitHub starts the job. You can also start it yourself from the Actions tab (Update prices → Run workflow), or locally:
+Selling all of a holding: delete its object. A new company is a new object. Commit the file to `main`. The next price run reads it. In US market hours that is usually within a few minutes, plus any delay before GitHub starts the job. The workflow can also be started from the Actions tab (Update prices → Run workflow), or locally:
 
 ```bash
 pip install -r requirements.txt
@@ -36,9 +40,9 @@ python scripts/update_prices.py
 
 ## Tickers
 
-Checked on 11 December 2026. All five symbols resolve on Yahoo Finance to the companies in the ISA. `SPCX` and `HELP` are the right tickers, so nothing was remapped.
+Checked on 11 December 2026. All five symbols in the sample holdings resolve on Yahoo Finance to these companies. `SPCX` and `HELP` are the right tickers, so nothing was remapped.
 
-| Symbol | Yahoo listing | Revolut price that morning | Yahoo while checking |
+| Symbol | Yahoo listing | Sample reference price | Yahoo while checking |
 | --- | --- | --- | --- |
 | SPCX | Space Exploration Technologies Corp. (SpaceX) | $140.98 | $142.09 |
 | NVDA | NVIDIA | $125.30 | $125.49 |
@@ -46,7 +50,7 @@ Checked on 11 December 2026. All five symbols resolve on Yahoo Finance to the co
 | IREN | IREN Limited (formerly Iris Energy) | $12.61 | $12.67 |
 | ASTS | AST SpaceMobile, Inc. | $24.33 | $24.39 |
 
-Revolut's sterling marks then were £11,585.86, £6,143.04, £127.36, £123.79 and £42.71, plus £0.08 cash, totalling £18,022.84. Those implied about 1.295 dollars to the pound. During the check the live rate was about 1.293 and the portfolio was about £18,159. The difference is the morning's move in the shares (mostly SpaceX) and the pound. Yahoo will not match Revolut to the penny.
+The sample sterling marks used for that check were £11,585.86, £6,143.04, £127.36, £123.79 and £42.71, plus £0.08 cash, totalling £18,022.84. Those implied about 1.295 dollars to the pound. During the check the live rate was about 1.293 and the demo portfolio was about £18,159. The difference is the morning's move in the shares (mostly SpaceX) and the pound. Yahoo will not match another published mark to the penny.
 
 ## How the schedule works
 
@@ -64,11 +68,11 @@ For each symbol the script stores the latest price, today's 5-minute bars, and u
 
 Sterling value is `shares × dollar price / GBPUSD`. Cash is already in pounds.
 
-Today's change is today's sterling value minus yesterday's close, converted at yesterday's pound rate, so a move in the pound is included. The percentage under the dollar price on each card is just the share's own move.
+Today's change is today's sterling value minus yesterday's close, converted at yesterday's pound rate, so a move in the pound is included. The percentage under the dollar price on each tile is just the share's own move.
 
-Profit / loss is the current sterling value minus `costBasisGbp`. Those costs are the approximate figures from 11 December 2026.
+Profit / loss is the current sterling value minus `costBasisGbp`. The sample costs are the figures dated 11 December 2026.
 
-The chart prices the shares you hold now at older prices. It starts on the first day every current holding has a price, which is SpaceX's first session, 12 June 2026. It is not a history of cash paid in. `data/history/value.json` is the total saved each time the updater recorded a new mark.
+The chart prices the current sample holdings at older prices. It starts on the first day every current holding has a price, which is SpaceX's first session, 12 June 2026. It is not a history of cash paid in. `data/history/value.json` is the total saved each time the updater recorded a new mark.
 
 The page shows the update time in UK time. Prices can be about 15 minutes behind the market.
 
