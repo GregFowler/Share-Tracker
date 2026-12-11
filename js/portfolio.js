@@ -7,6 +7,16 @@
  * the pound is part of the result.
  */
 
+export const RAW_DATA_BASE = "https://raw.githubusercontent.com/GregFowler/Share-Tracker/main/data";
+
+export function remoteDataUrl(name, cacheBust) {
+  return `${RAW_DATA_BASE}/${name}?t=${cacheBust}`;
+}
+
+export function localDataUrl(name, cacheBust) {
+  return `data/${name}?t=${cacheBust}`;
+}
+
 export function isCash(holding) {
   return holding?.cash === true;
 }

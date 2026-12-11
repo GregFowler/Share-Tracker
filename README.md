@@ -4,7 +4,7 @@ A static demo that tracks sample share holdings. GitHub Pages serves this reposi
 
 https://gregfowler.github.io/Share-Tracker/
 
-There is no build step and no API key. The page is plain HTML, CSS, and JavaScript. A GitHub Action fetches prices from Yahoo Finance with `yfinance` and commits them back to the repo. The open page reloads those files every 60 seconds.
+There is no build step and no API key. The page is plain HTML, CSS, and JavaScript. A GitHub Action fetches prices from Yahoo Finance with `yfinance` and commits them back to the repo. During the US session that repeats about every 2 minutes. The open page reloads the live files every 60 seconds.
 
 The figures in `holdings.json` are sample holdings for illustration only. They are not a record of anyone's account, and the page is not financial advice.
 
@@ -54,15 +54,23 @@ The sample sterling marks used for that check were £11,585.86, £6,143.04, £12
 
 ## How the schedule works
 
-`.github/workflows/update-prices.yml` runs `scripts/update_prices.py`.
+`.github/workflows/update-prices.yml` runs `scripts/run_price_loop.sh`, which calls `scripts/update_prices.py`.
 
-- Every 5 minutes from 14:00 to 21:30 UTC, Monday to Friday. That covers the US cash session in winter (14:30–21:00 UTC) with a short buffer. In summer the US open is 13:30 UTC, so the first half hour is picked up at 14:00.
-- Every day at 22:15 UTC, including weekends, so a total is still recorded if the intraday runs were skipped.
-- By hand, with `workflow_dispatch`.
+On a weekday, from 14:15 to 21:15 UTC, one job stays running and fetches prices about every 2 minutes. That is the US cash session (14:30–21:00 UTC) with a 15-minute margin on either side. The job commits only when the market data or the recorded total has changed. Before each push it runs `git pull --rebase`, and it retries when that push loses a race.
 
-GitHub-hosted cron jobs often start a few minutes late, and a busy spell can skip a scheduled run. The daily job is the backstop. Runs share the `update-prices` concurrency group, so a second run waits instead of committing at the same time.
+A GitHub-hosted job cannot run longer than 6 hours, so this one stops itself after about 5 hours 30 minutes (`timeout-minutes: 350`). If the session is still open, it starts the next run with `gh workflow run` and exits. `GITHUB_TOKEN` can do that when the workflow has `actions: write` and `contents: write`. After 21:15 UTC, and all weekend, a run records one update and does not start another.
 
-For each symbol the script stores the latest price, today's 5-minute bars, and up to a year of daily closes (or as far back as Yahoo has them — SpaceX only from its 12 June 2026 listing). It also stores `GBPUSD=X`. It writes `data/prices.json` and appends the sterling total to `data/history/value.json`. If the market data is unchanged and today's total is already on file, it leaves both files alone. The workflow commits with the default `GITHUB_TOKEN` only when those files have changed.
+Cron is only a spare starter, because scheduled runs are often late or skipped:
+
+- Every 5 minutes from 14:00 to 21:30 UTC, Monday to Friday.
+- Every day at 22:15 UTC, including weekends.
+- Every hour, at minute 5.
+
+A spare run that finds prices written in the last few minutes exits, so it does not start a second loop. Runs share the `update-prices` concurrency group: one loop at a time, and a waiting run does not cancel the one that is already going.
+
+For each symbol the script stores the latest price, today's 5-minute bars, and up to a year of daily closes (or as far back as Yahoo has them — SpaceX only from its 12 June 2026 listing). It also stores `GBPUSD=X`. It writes `data/prices.json` and appends the sterling total to `data/history/value.json`. If the market data is unchanged and today's total is already on file, it leaves both files alone.
+
+The page reads those two files from `raw.githubusercontent.com` on `main`, with a cache-busting query, and uses the copies shipped with the site if that request fails. The dashboard does not wait for a GitHub Pages rebuild. The top bar shows the last updated time in UK time.
 
 ## What the numbers mean
 
@@ -82,7 +90,7 @@ The page shows the update time in UK time. Prices can be about 15 minutes behind
 python3 -m http.server 8000
 ```
 
-Open http://localhost:8000. The page fetches the JSON files, so opening `index.html` as a file will not load them.
+Open http://localhost:8000. The page fetches the JSON files, so opening `index.html` as a file will not load them. Prices and history come from the raw `main` copies first, then from this folder.
 
 ## Tests
 

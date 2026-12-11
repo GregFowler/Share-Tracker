@@ -10,6 +10,8 @@ import {
   londonDate,
   priceSeries,
   selectSeries,
+  localDataUrl,
+  remoteDataUrl,
   summarise,
   tone,
   withPriorClose,
@@ -289,12 +291,13 @@ function paintHeader(summary, updatedAt, staleNote) {
   const when = formatLondon(updatedAt);
   const delay = "Prices can run about 15 minutes late.";
   updated.classList.toggle("warn", Boolean(staleNote));
+  document.querySelector("#updated-time").textContent = when;
   if (!summary.complete) {
-    updated.textContent = `Updated ${when}.\nSome holdings have no price yet. ${delay}`;
+    document.querySelector("#updated-note").textContent = `Some holdings have no price yet. ${delay}`;
   } else if (staleNote) {
-    updated.textContent = `Updated ${when}.\nCouldn't refresh, still showing the last prices. ${delay}`;
+    document.querySelector("#updated-note").textContent = `Couldn't refresh, still showing the last prices. ${delay}`;
   } else {
-    updated.textContent = `Updated ${when}.\n${delay}`;
+    document.querySelector("#updated-note").textContent = delay;
   }
 }
 
@@ -401,10 +404,20 @@ function paint() {
   paintCharts(bundle);
 }
 
-async function loadJson(path) {
-  const response = await fetch(`${path}?t=${Date.now()}`, { cache: "no-store" });
-  if (!response.ok) throw new Error(`${path} returned ${response.status}`);
+async function loadJson(url) {
+  const response = await fetch(url, { cache: "no-store" });
+  if (!response.ok) throw new Error(`${url} returned ${response.status}`);
   return response.json();
+}
+
+async function loadLiveData(name) {
+  const stamp = Date.now();
+  try {
+    return await loadJson(remoteDataUrl(name, stamp));
+  } catch (error) {
+    console.warn(`Raw ${name} failed, using the site copy.`, error);
+    return loadJson(localDataUrl(name, stamp));
+  }
 }
 
 let loading = false;
@@ -413,15 +426,20 @@ async function load() {
   if (loading) return;
   loading = true;
   try {
-    const [book, prices] = await Promise.all([
-      loadJson("holdings.json"),
-      loadJson("data/prices.json"),
+    const [book, prices, history] = await Promise.all([
+      loadJson(`holdings.json?t=${Date.now()}`),
+      loadLiveData("prices.json"),
+      loadLiveData("history/value.json").catch((error) => {
+        console.warn("Recorded history is unavailable.", error);
+        return null;
+      }),
     ]);
     if (!prices?.fx?.gbpUsd || !prices.symbols) throw new Error("Price file is missing data");
     state.model = {
       account: book.account,
       holdings: book.holdings || [],
       prices,
+      history,
     };
     state.stale = false;
     paint();
@@ -432,7 +450,8 @@ async function load() {
       paint();
     } else {
       updated.classList.add("warn");
-      updated.textContent = "Couldn't load prices. Check the connection and reload.";
+      document.querySelector("#updated-time").textContent = "Couldn't load prices.";
+      document.querySelector("#updated-note").textContent = "Check the connection and reload.";
     }
     console.error(error);
   } finally {
