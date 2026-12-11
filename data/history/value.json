@@ -23,6 +23,12 @@
       "valueGbp": 18202.13,
       "pnlGbp": -601.95,
       "dayChangeGbp": 433.73
+    },
+    {
+      "t": "2026-12-11T18:21:18Z",
+      "valueGbp": 18196.52,
+      "pnlGbp": -607.56,
+      "dayChangeGbp": 428.13
     }
   ]
 }
