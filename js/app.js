@@ -120,9 +120,12 @@ function chartOptions(gbp, spark) {
             border: { display: false },
           },
         },
+    layout: {
+      padding: spark ? 3 : { top: 8, right: 8, bottom: 0, left: 0 },
+    },
     elements: {
       point: { radius: 0, hitRadius: spark ? 0 : 10 },
-      line: { borderWidth: spark ? 1.6 : 2, tension: 0.25, capBezierPoints: true },
+      line: { borderWidth: spark ? 1.6 : 2, tension: 0, cubicInterpolationMode: "monotone" },
     },
   };
 }
@@ -182,27 +185,25 @@ function escapeHtml(value) {
 
 function cardTemplate(line) {
   const symbol = escapeHtml(line.symbol);
-  const chart = line.cash
-    ? ""
-    : `<button type="button" class="spark" data-symbol="${symbol}" aria-label="Open the ${symbol} chart">
-        <span class="expand-hint">Expand</span>
-        <canvas></canvas>
-      </button>`;
+  const name = escapeHtml(line.name);
+  const spark = line.cash
+    ? `<div class="spark spark-empty" aria-hidden="true"><span>Cash</span></div>`
+    : `<div class="spark" aria-hidden="true"><canvas></canvas></div>`;
   return `<article class="card" data-symbol="${symbol}">
-    <div class="card-top">
-      <div>
-        <h3>${symbol}</h3>
-        <p class="name">${escapeHtml(line.name)}</p>
+    <button type="button" class="tile" data-symbol="${symbol}" aria-label="Open details for ${symbol}, ${name}">
+      <div class="tile-copy">
+        <div class="tile-id">
+          <h3>${symbol}</h3>
+          <p class="name">${name}</p>
+        </div>
+        <p class="card-value" data-field="value"></p>
+        <div class="tile-meta">
+          <p class="tile-price" data-field="price"></p>
+          <div class="tile-day" data-field="day"></div>
+        </div>
       </div>
-      <p class="card-value" data-field="value"></p>
-    </div>
-    <dl class="facts">
-      <div><dt>${line.cash ? "Balance" : "Shares"}</dt><dd data-field="shares"></dd></div>
-      <div><dt>Price</dt><dd data-field="price"></dd></div>
-      <div><dt>Today</dt><dd data-field="day"></dd></div>
-      <div><dt>vs cost</dt><dd data-field="pnl"></dd></div>
-    </dl>
-    ${chart}
+      ${spark}
+    </button>
   </article>`;
 }
 
@@ -220,9 +221,6 @@ function fillMeasure(element, amount, fraction) {
 
 function fillCard(card, line) {
   card.querySelector("[data-field=value]").textContent = formatGbp(line.valueGbp);
-  card.querySelector("[data-field=shares]").textContent = line.cash
-    ? formatGbp(line.valueGbp)
-    : formatShares(line.shares);
   const price = card.querySelector("[data-field=price]");
   price.replaceChildren();
   if (line.cash) {
@@ -237,7 +235,6 @@ function fillCard(card, line) {
     price.append(amount, move);
   }
   fillMeasure(card.querySelector("[data-field=day]"), line.dayChangeGbp, line.dayChangePct);
-  fillMeasure(card.querySelector("[data-field=pnl]"), line.pnlGbp, line.pnlPct);
 }
 
 function syncCards(summary) {
@@ -293,11 +290,11 @@ function paintHeader(summary, updatedAt, staleNote) {
   const delay = "Prices can run about 15 minutes late.";
   updated.classList.toggle("warn", Boolean(staleNote));
   if (!summary.complete) {
-    updated.textContent = `Updated ${when}. Some holdings have no price yet. ${delay}`;
+    updated.textContent = `Updated ${when}.\nSome holdings have no price yet. ${delay}`;
   } else if (staleNote) {
-    updated.textContent = `Updated ${when}. Couldn't refresh, still showing the last prices. ${delay}`;
+    updated.textContent = `Updated ${when}.\nCouldn't refresh, still showing the last prices. ${delay}`;
   } else {
-    updated.textContent = `Updated ${when}. ${delay}`;
+    updated.textContent = `Updated ${when}.\n${delay}`;
   }
 }
 
@@ -337,18 +334,53 @@ function paintCharts(bundle) {
   if (state.expanded && document.querySelector("#expand").open) paintExpand(bundle);
 }
 
+function addFact(facts, label, value, toneValue) {
+  const wrap = document.createElement("div");
+  const term = document.createElement("dt");
+  term.textContent = label;
+  const detail = document.createElement("dd");
+  detail.textContent = value;
+  if (toneValue != null) setTone(detail, toneValue);
+  wrap.append(term, detail);
+  facts.append(wrap);
+}
+
 function paintExpand(bundle = seriesBundle()) {
   const line = bundle.summary.lines.find((item) => item.symbol === state.expanded);
   if (!line) return;
   document.querySelector("#expand-title").textContent = `${line.symbol} · ${line.name}`;
-  const price = line.cash ? formatGbp(line.valueGbp) : formatUsd(line.priceUsd);
-  const subtitle = document.querySelector("#expand-sub");
-  subtitle.replaceChildren();
-  for (const text of [price, formatGbp(line.valueGbp), `today ${formatSignedGbp(line.dayChangeGbp)}`]) {
-    const part = document.createElement("span");
-    part.className = "keep";
-    part.textContent = text;
-    subtitle.append(part);
+  const facts = document.querySelector("#expand-facts");
+  facts.replaceChildren();
+  addFact(
+    facts,
+    line.cash ? "Balance" : "Shares",
+    line.cash ? formatGbp(line.valueGbp) : formatShares(line.shares),
+  );
+  addFact(
+    facts,
+    "Price",
+    line.cash ? "GBP" : `${formatUsd(line.priceUsd)} · ${formatPct(line.priceChangePct)}`,
+    line.cash ? null : line.priceChangePct,
+  );
+  addFact(facts, "Value", formatGbp(line.valueGbp));
+  addFact(
+    facts,
+    "Today",
+    `${formatSignedGbp(line.dayChangeGbp)} · ${formatPct(line.dayChangePct)}`,
+    line.dayChangeGbp,
+  );
+  addFact(
+    facts,
+    "vs cost",
+    `${formatSignedGbp(line.pnlGbp)} · ${formatPct(line.pnlPct)}`,
+    line.pnlGbp,
+  );
+
+  const chartBox = document.querySelector("#expand-chart-box");
+  chartBox.hidden = Boolean(line.cash);
+  if (line.cash) {
+    destroyChart("expand");
+    return;
   }
   const points = priceSeries(bundle.quotes[line.symbol], state.range, bundle.today);
   upsertChart("expand", document.querySelector("#expand-chart"), points, {
@@ -362,7 +394,7 @@ function paint() {
   if (!state.model) return;
   const bundle = seriesBundle();
   const staleNote = state.stale;
-  document.querySelector("#account").textContent = state.model.account || "Stocks & Shares ISA";
+  document.querySelector("#account").textContent = state.model.account || "Demo portfolio";
   paintHeader(bundle.summary, state.model.prices.updatedAt, staleNote);
   paintRangeMove(bundle.series);
   syncCards(bundle.summary);
@@ -425,7 +457,7 @@ function main() {
   });
 
   document.querySelector("#cards").addEventListener("click", (event) => {
-    const button = event.target.closest(".spark");
+    const button = event.target.closest(".tile");
     if (!button) return;
     state.expanded = button.dataset.symbol;
     const dialog = document.querySelector("#expand");
@@ -438,6 +470,9 @@ function main() {
 
   const dialog = document.querySelector("#expand");
   document.querySelector("#expand-close").addEventListener("click", () => dialog.close());
+  dialog.addEventListener("click", (event) => {
+    if (event.target === dialog) dialog.close();
+  });
   dialog.addEventListener("close", () => {
     state.expanded = null;
     destroyChart("expand");
