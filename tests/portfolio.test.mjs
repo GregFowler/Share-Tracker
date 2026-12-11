@@ -8,6 +8,8 @@ import {
   formatSignedGbp,
   londonDate,
   selectSeries,
+  localDataUrl,
+  remoteDataUrl,
   summarise,
   tone,
   withPriorClose,
@@ -71,6 +73,19 @@ test("an unpriced holding is left out of the total", () => {
   assert.equal(result.valueGbp, 10);
   assert.equal(result.costBasisGbp, 10);
   assert.equal(result.lines[1].valueGbp, null);
+});
+
+test("live prices and history are read from raw main, with a site-copy fallback", () => {
+  assert.equal(
+    remoteDataUrl("prices.json", 5),
+    "https://raw.githubusercontent.com/GregFowler/Share-Tracker/main/data/prices.json?t=5",
+  );
+  assert.equal(
+    remoteDataUrl("history/value.json", 5),
+    "https://raw.githubusercontent.com/GregFowler/Share-Tracker/main/data/history/value.json?t=5",
+  );
+  assert.equal(localDataUrl("prices.json", 5), "data/prices.json?t=5");
+  assert.equal(localDataUrl("history/value.json", 5), "data/history/value.json?t=5");
 });
 
 test("the 11 Dec 2026 sample marks match the sterling formula", () => {

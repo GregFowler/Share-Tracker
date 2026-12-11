@@ -107,7 +107,7 @@ h1 {
   font-variant-numeric: tabular-nums;
 }
 
-.hint, .updated, .footnote, .disclaimer, .name {
+.hint, .footnote, .disclaimer, .name, .updated-kicker, .updated-note {
   color: var(--muted);
 }
 
@@ -122,14 +122,36 @@ h1 {
 .updated {
   margin: 0;
   width: 100%;
-  font-size: clamp(0.62rem, min(0.72vw, 1.35vh), 0.82rem);
-  line-height: 1.25;
   text-align: right;
-  white-space: pre-line;
-  overflow-wrap: break-word;
 }
 
-.updated.warn { color: var(--down); }
+.updated-kicker,
+.updated-time,
+.updated-note { margin: 0; }
+
+.updated-kicker {
+  font-size: clamp(0.6rem, min(0.68vw, 1.25vh), 0.75rem);
+  font-weight: 650;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.updated-time {
+  margin-top: 1px;
+  color: var(--text);
+  font-size: clamp(0.85rem, min(1.05vw, 1.9vh), 1.2rem);
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.15;
+}
+
+.updated-note {
+  margin-top: 2px;
+  font-size: clamp(0.62rem, min(0.7vw, 1.3vh), 0.78rem);
+  line-height: 1.25;
+}
+
+.updated.warn .updated-time { color: var(--down); }
 
 .stage {
   display: grid;

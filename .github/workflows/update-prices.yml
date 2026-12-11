@@ -2,15 +2,21 @@ name: Update prices
 
 on:
   schedule:
+    # Spare starters. GitHub often delays or drops these; the job chains itself
+    # through the session with workflow_dispatch.
     # Every 5 minutes from 14:00 through 20:55 UTC, Monday to Friday.
     - cron: "*/5 14-20 * * 1-5"
-    # 21:00–21:30 UTC, so the run still covers the US cash close (21:00 UTC in winter).
+    # 21:00–21:30 UTC, so a kick still covers the US cash close.
     - cron: "0,5,10,15,20,25,30 21 * * 1-5"
-    # Once a day, including weekends, in case the intraday runs were delayed or dropped.
+    # Once a day, including weekends, if the session chain never started.
     - cron: "15 22 * * *"
+    # Hourly, all week, in case every tighter cron was skipped.
+    - cron: "5 * * * *"
   workflow_dispatch:
 
+# actions: write lets GITHUB_TOKEN dispatch the next run of this workflow.
 permissions:
+  actions: write
   contents: write
 
 concurrency:
@@ -20,7 +26,8 @@ concurrency:
 jobs:
   update:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    # The runner cap is 360 minutes. The loop hands off at about 5h30m.
+    timeout-minutes: 350
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -37,27 +44,7 @@ jobs:
       - name: Install dependencies
         run: pip install -r requirements.txt
 
-      - name: Fetch prices
-        run: python scripts/update_prices.py
-
-      - name: Commit and push if prices changed
-        run: |
-          set -euo pipefail
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -- data/prices.json data/history/value.json
-          if git diff --cached --quiet; then
-            echo "No price changes to commit."
-            exit 0
-          fi
-          git commit -m "Update market prices"
-          ref="${GITHUB_REF_NAME}"
-          for attempt in 1 2 3 4; do
-            if git pull --rebase origin "$ref" && git push origin "HEAD:${ref}"; then
-              exit 0
-            fi
-            echo "Push failed (attempt ${attempt}); retrying."
-            sleep $((attempt * 5))
-          done
-          echo "Could not push price update."
-          exit 1
+      - name: Update prices through the session
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash scripts/run_price_loop.sh

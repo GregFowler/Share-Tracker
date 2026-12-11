@@ -1,0 +1,119 @@
+#!/usr/bin/env bash
+# Keep fetching prices through the US session. One job loops about every
+# 2 minutes, commits only when the files changed, and starts the next job
+# before the runner time limit. Outside the session it records one mark.
+set -euo pipefail
+
+cd "$(dirname "$0")/.."
+
+INTERVAL=120
+REF="${GITHUB_REF_NAME:-main}"
+REPO="${GITHUB_REPOSITORY:-}"
+EVENT="${GITHUB_EVENT_NAME:-workflow_dispatch}"
+STARTED="$(date -u +%Y-%m-%dT%H:%M:%SZ)"
+
+git config user.name "github-actions[bot]"
+git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+read_updated_at() {
+  if [[ -f data/prices.json ]]; then
+    python -c 'import json; print(json.load(open("data/prices.json")).get("updatedAt") or "")'
+  fi
+}
+
+phase() {
+  local event="$1"
+  python scripts/market_window.py \
+    --started "$STARTED" \
+    --event "$event" \
+    --updated-at "$(read_updated_at || true)"
+}
+
+run_update() {
+  if ! python scripts/update_prices.py; then
+    echo "Price fetch failed. Will try again next pass."
+    return 0
+  fi
+  git add -- data/prices.json data/history/value.json
+  if git diff --cached --quiet; then
+    echo "No price changes to commit."
+    return 0
+  fi
+  git commit -m "Update market prices"
+  local attempt
+  for attempt in 1 2 3 4; do
+    git rebase --abort >/dev/null 2>&1 || true
+    if git pull --rebase origin "$REF" && git push origin "HEAD:${REF}"; then
+      echo "Pushed price update."
+      return 0
+    fi
+    echo "Push failed (attempt ${attempt}); retrying."
+    git rebase --abort >/dev/null 2>&1 || true
+    sleep $((attempt * 5))
+  done
+  echo "Could not push price update. Continuing."
+  return 0
+}
+
+dispatch_next() {
+  if [[ -z "$REPO" ]]; then
+    echo "GITHUB_REPOSITORY is not set, so the next run was not dispatched."
+    return 1
+  fi
+  local attempt
+  for attempt in 1 2 3 4; do
+    if gh workflow run update-prices.yml --repo "$REPO" --ref "$REF"; then
+      echo "Dispatched the next price run."
+      return 0
+    fi
+    echo "Dispatch failed (attempt ${attempt}); retrying."
+    sleep $((attempt * 5))
+  done
+  echo "Could not dispatch the next price run."
+  return 1
+}
+
+sleep_rest() {
+  local began="$1"
+  local now wait
+  now="$(date +%s)"
+  wait=$((INTERVAL - (now - began)))
+  if (( wait > 0 )); then
+    sleep "$wait"
+  fi
+}
+
+case "$(phase "$EVENT")" in
+  skip)
+    echo "A price run is already writing. This scheduled kick will stop."
+    exit 0
+    ;;
+  once)
+    run_update
+    echo "Outside the session. Recorded one update and did not chain."
+    exit 0
+    ;;
+esac
+
+while true; do
+  case "$(phase loop)" in
+    handoff)
+      dispatch_next
+      exit 0
+      ;;
+    once)
+      run_update
+      echo "Session finished. Recorded the close and did not chain."
+      exit 0
+      ;;
+    loop)
+      iter="$(date +%s)"
+      run_update
+      sleep_rest "$iter"
+      ;;
+    *)
+      echo "Unexpected phase. Stopping."
+      exit 1
+      ;;
+  esac
+done
