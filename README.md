@@ -6,7 +6,7 @@ https://gregfowler.github.io/Share-Tracker/
 
 There is no build step and no API key. The page is plain HTML, CSS, and JavaScript. A GitHub Action fetches prices from Yahoo Finance with `yfinance` and commits them back to the repo. During the US session that repeats about every 2 minutes. The open page reloads the live files every 60 seconds.
 
-The holdings, cash, and history are rebuilt from the trades in `data/transactions.json`. The page is not financial advice.
+The holdings, cash, and history are rebuilt from the trades in `data/transactions.json`.
 
 On a landscape screen the page is one dashboard: totals in a top bar, the value chart on the left, and the holdings on the right. A holding opens in an overlay. A narrow window stacks those regions and scrolls.
 
@@ -88,7 +88,7 @@ Cron is only a spare starter, because scheduled runs are often late or skipped:
 
 A spare run that finds prices written in the last few minutes exits, so it does not start a second loop. Runs share the `update-prices` concurrency group: one loop at a time, and a waiting run does not cancel the one that is already going.
 
-For each symbol the script stores the latest price, today's 5-minute bars, and up to a year of daily closes (or as far back as Yahoo has them — SpaceX only from its 12 June 2026 listing). It also stores `GBPUSD=X`. It writes `data/prices.json` and replaces today's point in `data/history/value.json`. Older days stay as the backfill wrote them. If the market data is unchanged and today's total is already on file, it leaves both files alone.
+For each symbol the script stores the latest price, today's 5-minute bars, and up to a year of daily closes (or as far back as Yahoo has them — SpaceX only from its 12 June 2026 listing). It also stores `GBPUSD=X`, including `changePct` (today's fractional move against the previous close). It writes `data/prices.json`, replaces today's point in `data/history/value.json`, and writes the daily pound rate to `data/history/fx.json`. Older portfolio days stay as the backfill wrote them. If the market data is unchanged and today's total is already on file, it leaves the files alone.
 
 The page reads prices and history from `raw.githubusercontent.com` on `main`, with a cache-busting query, and uses the copies shipped with the site if that request fails. The dashboard does not wait for a GitHub Pages rebuild. The top bar shows the last updated time in UK time.
 
@@ -98,9 +98,9 @@ Sterling value of a US listing is `shares × dollar price / GBPUSD`. London list
 
 Today's change is today's sterling value minus yesterday's close, converted at yesterday's pound rate, so a move in the pound is included. The percentage under the dollar price on each tile is just the share's own move. That "Today" figure is unchanged by deposits.
 
-The heading's profit / loss is the current value minus `netDepositsGbp`, in pounds and as a percentage of the cash paid in. A tile's own profit, in the overlay, is still that holding's value minus `costBasisGbp`.
+The heading, labelled total profit / loss, is the current value minus `netDepositsGbp`, in pounds and as a percentage of the cash paid in. On a holding tile, Value is the sterling amount, Price is the dollar price, Price % is that share's own move, and Today and Today % are the sterling change since yesterday's close. A tile's profit against what was paid, in the overlay, is still that holding's value minus `costBasisGbp`. The cash tile shows the pound in dollars (`£1 = $…`), that rate's change today, and a small chart of the rate. It does not show a cash percentage.
 
-The chart's solid line is the portfolio at each day's close, from the first trade on 16 June 2026. The dashed line is net cash paid in, and it steps when money is added or taken out. The gap between the lines is the profit or loss. The figure beside the range buttons is how that profit changed over the selected span. `1D` is today's live session. `1M`, `3M`, and `All` use the daily history.
+The chart's solid line is the portfolio at each day's close, from the first trade on 16 June 2026. Dots on that line sit on the axis ticks, with the value beside them, and the latest point is labelled too. Ticks are whole hours on 1D, Mondays on 1M, and the first of the month after that. The dashed line is net cash paid in, and it steps when money is added or taken out. The gap between the lines is the profit or loss. The figure beside the range buttons is how that profit changed over the selected span. `1D` is today's live session. `1M`, `3M`, and `All` use the daily history.
 
 The page shows the update time in UK time. Prices can be about 15 minutes behind the market.
 
@@ -121,7 +121,11 @@ On each point in `data/history/value.json` (one point per day; the price update 
 - `totalPnlGbp` — `valueGbp` minus `netDeposits`. This is the heading's profit or loss.
 - `cashGbp` — cash balance that day
 
-`prices.json` is unchanged.
+On `prices.json`, inside `fx` (existing `gbpUsd`, `previousClose`, `daily`, and `intraday` stay):
+
+- `changePct` — `(gbpUsd - previousClose) / previousClose`
+
+`data/history/fx.json` is the daily pound rate, `{ t, gbpUsd }`, one close per day. The phone widget does not need it.
 
 ## Local preview
 

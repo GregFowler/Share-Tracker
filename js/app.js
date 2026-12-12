@@ -1,16 +1,21 @@
 import {
+  axisBoundaries,
   buildPortfolioDaily,
   buildPortfolioIntraday,
+  formatCompactGbp,
   formatGbp,
   formatLondon,
   formatPct,
   formatShares,
   formatSignedGbp,
   formatUsd,
+  fxChangePct,
   historySeries,
+  interpolateValue,
   londonDate,
   netDepositsOf,
   withLiveClose,
+  pointTime,
   priceSeries,
   profitVersusDeposits,
   selectSeries,
@@ -88,14 +93,137 @@ function fillFor(color) {
   };
 }
 
-function chartOptions(gbp, spark) {
+function formatTooltipWhen(ms, range) {
+  if (!Number.isFinite(ms)) return "";
+  if (range === "1D") {
+    return new Intl.DateTimeFormat("en-GB", {
+      hour: "2-digit",
+      minute: "2-digit",
+      hourCycle: "h23",
+      timeZone: "Europe/London",
+    }).format(new Date(ms));
+  }
+  return new Intl.DateTimeFormat("en-GB", {
+    day: "numeric",
+    month: "short",
+    year: "numeric",
+    timeZone: "UTC",
+  }).format(new Date(ms));
+}
+
+function formatBoundary(ms, range) {
+  if (!Number.isFinite(ms)) return "";
+  if (range === "1D") {
+    return new Intl.DateTimeFormat("en-GB", {
+      hour: "2-digit",
+      minute: "2-digit",
+      hourCycle: "h23",
+      timeZone: "Europe/London",
+    }).format(new Date(ms));
+  }
+  if (range === "1M") {
+    return new Intl.DateTimeFormat("en-GB", {
+      day: "numeric",
+      month: "short",
+      timeZone: "UTC",
+    }).format(new Date(ms));
+  }
+  return new Intl.DateTimeFormat("en-GB", { month: "short", timeZone: "UTC" }).format(new Date(ms));
+}
+
+function chartRange(chart) {
+  return chart?.options?.plugins?.valueMarkers?.range || "All";
+}
+
+function yValues(dataset) {
+  return (dataset?.data || []).map((point) => (point && typeof point === "object" ? point.y : point));
+}
+
+const valueMarkers = {
+  id: "valueMarkers",
+  afterDatasetsDraw(chart) {
+    const options = chart.options.plugins?.valueMarkers;
+    if (!options?.enabled) return;
+    const dataset = chart.data.datasets[0];
+    const points = (dataset?.data || [])
+      .map((point) => ({ x: point.x, y: point.y }))
+      .filter((point) => Number.isFinite(point.x) && Number.isFinite(point.y));
+    if (!points.length) return;
+    const xScale = chart.scales.x;
+    const yScale = chart.scales.y;
+    const area = chart.chartArea;
+    if (!xScale || !yScale || !area) return;
+    const range = chartRange(chart);
+    const color = typeof dataset.borderColor === "string" ? dataset.borderColor : UP;
+    const { ctx } = chart;
+    const fontSize = chart.width < 480 ? 11 : 12;
+    ctx.save();
+    ctx.font = `650 ${fontSize}px ${chart.options.font?.family || "sans-serif"}`;
+    ctx.textBaseline = "middle";
+    ctx.lineJoin = "round";
+
+    const markers = [];
+    for (const tick of xScale.ticks || []) {
+      const value = interpolateValue(points, tick.value);
+      if (!Number.isFinite(value)) continue;
+      markers.push({
+        x: xScale.getPixelForValue(tick.value),
+        y: yScale.getPixelForValue(value),
+        text: formatCompactGbp(value),
+        latest: false,
+      });
+    }
+    const latest = points[points.length - 1];
+    markers.push({
+      x: xScale.getPixelForValue(latest.x),
+      y: yScale.getPixelForValue(latest.y),
+      text: chart.width < 640 ? formatCompactGbp(latest.y) : formatGbp(latest.y),
+      latest: true,
+    });
+
+    for (const marker of markers) {
+      ctx.beginPath();
+      ctx.arc(marker.x, marker.y, marker.latest ? 4 : 3.5, 0, Math.PI * 2);
+      ctx.fillStyle = color;
+      ctx.fill();
+      ctx.lineWidth = 1.5;
+      ctx.strokeStyle = "#0c0e12";
+      ctx.stroke();
+    }
+    const placed = [];
+    const ordered = [...markers.filter((marker) => marker.latest), ...markers.filter((marker) => !marker.latest)];
+    for (const marker of ordered) {
+      const width = ctx.measureText(marker.text).width;
+      const height = fontSize + 4;
+      let left = marker.x - width / 2;
+      let top = marker.y - height - 8;
+      if (top < area.top) top = marker.y + 10;
+      if (left < area.left) left = area.left;
+      if (left + width > area.right) left = Math.max(area.left, area.right - width);
+      const box = { left: left - 4, top: top - 1, right: left + width + 4, bottom: top + height + 1 };
+      const hit = placed.some((item) => item.left < box.right && item.right > box.left && item.top < box.bottom && item.bottom > box.top);
+      if (hit) continue;
+      placed.push(box);
+      ctx.lineWidth = 3;
+      ctx.strokeStyle = "rgba(12, 14, 18, 0.9)";
+      ctx.strokeText(marker.text, left, top + height / 2);
+      ctx.fillStyle = "#e8edf2";
+      ctx.fillText(marker.text, left, top + height / 2);
+    }
+    ctx.restore();
+  },
+};
+
+function chartOptions(gbp, spark, time, range) {
   return {
     responsive: true,
     maintainAspectRatio: false,
     animation: false,
+    clip: spark ? true : false,
     events: spark ? [] : ["mousemove", "mouseout", "click", "touchstart", "touchend"],
     plugins: {
       legend: { display: false },
+      valueMarkers: { enabled: Boolean(time), range },
       tooltip: spark
         ? { enabled: false }
         : {
@@ -109,6 +237,7 @@ function chartOptions(gbp, spark) {
             borderWidth: 1,
             padding: 10,
             callbacks: {
+              title: (items) => formatTooltipWhen(items[0]?.parsed?.x, chartRange(items[0]?.chart)),
               label: (item) => {
                 const amount = gbp ? formatGbp(item.parsed.y) : formatUsd(item.parsed.y);
                 return item.dataset.label ? `${item.dataset.label} ${amount}` : amount;
@@ -120,20 +249,50 @@ function chartOptions(gbp, spark) {
       ? { x: { display: false }, y: { display: false } }
       : {
           x: {
-            ticks: { color: "#93a0b0", maxTicksLimit: 6, maxRotation: 0, autoSkip: true },
+            type: time ? "linear" : "category",
+            afterBuildTicks(scale) {
+              if (!time) return;
+              const xs = [];
+              for (const point of scale.chart.data.datasets[0]?.data || []) {
+                if (point && Number.isFinite(point.x)) xs.push(point.x);
+              }
+              if (!xs.length) {
+                scale.ticks = [];
+                return;
+              }
+              const width = scale.chart.chartArea?.width || scale.width || 600;
+              const maxTicks = width < 420 ? 4 : width < 760 ? 6 : 8;
+              const marks = axisBoundaries(Math.min(...xs), Math.max(...xs), chartRange(scale.chart), maxTicks);
+              scale.ticks = marks.map((value) => ({ value }));
+            },
+            ticks: time
+              ? {
+                  color: "#93a0b0",
+                  maxTicksLimit: 12,
+                  maxRotation: 0,
+                  autoSkip: false,
+                  callback(value) {
+                    return formatBoundary(value, chartRange(this.chart));
+                  },
+                }
+              : { color: "#93a0b0", maxTicksLimit: 6, maxRotation: 0, autoSkip: true },
             grid: { display: false },
             border: { display: false },
           },
           y: {
             afterDataLimits(scale) {
-              const values = scale.chart.data.datasets.flatMap((dataset) => dataset.data);
               let lowest = Infinity;
-              for (const value of values) {
-                if (Number.isFinite(value)) lowest = Math.min(lowest, value);
+              for (const dataset of scale.chart.data.datasets) {
+                for (const value of yValues(dataset)) {
+                  if (Number.isFinite(value)) lowest = Math.min(lowest, value);
+                }
               }
               if (lowest >= 0 && scale.min < 0) scale.min = 0;
               const span = scale.max - scale.min;
-              if (span > 0) scale.max += span * 0.04;
+              if (span > 0) {
+                const pad = span > 8000 ? Math.min(span * 0.025, 400) : Math.max(span * 0.06, 200);
+                scale.max += pad;
+              }
             },
             ticks: {
               color: "#93a0b0",
@@ -152,7 +311,7 @@ function chartOptions(gbp, spark) {
           },
         },
     layout: {
-      padding: spark ? 3 : { top: 8, right: 8, bottom: 0, left: 0 },
+      padding: spark ? 3 : { top: 22, right: 12, bottom: 0, left: 4 },
     },
     elements: {
       point: { radius: 0, hitRadius: spark ? 0 : 10 },
@@ -161,11 +320,16 @@ function chartOptions(gbp, spark) {
   };
 }
 
-function chartDatasets(points, color, withDeposits) {
+function timedPoint(point, field) {
+  const y = point[field];
+  return { x: pointTime(point.t), y: Number.isFinite(y) ? y : null };
+}
+
+function chartDatasets(points, color, withDeposits, time) {
   const datasets = [
     {
       label: "Value",
-      data: points.map((point) => point.v),
+      data: time ? points.map((point) => timedPoint(point, "v")) : points.map((point) => point.v),
       borderColor: color,
       backgroundColor: fillFor(color),
       fill: true,
@@ -176,7 +340,7 @@ function chartDatasets(points, color, withDeposits) {
   if (withDeposits) {
     datasets.push({
       label: "Deposited",
-      data: points.map((point) => point.d),
+      data: time ? points.map((point) => timedPoint(point, "d")) : points.map((point) => point.d),
       borderColor: DEPOSIT,
       backgroundColor: "transparent",
       borderDash: [5, 4],
@@ -191,24 +355,33 @@ function chartDatasets(points, color, withDeposits) {
   return datasets;
 }
 
-function upsertChart(key, canvas, points, { gbp, spark, range }) {
+function ensurePlugins() {
   const ChartLib = globalThis.Chart;
+  if (!ChartLib) return;
+  if (ChartLib.registry?.plugins?.get?.("valueMarkers")) return;
+  ChartLib.register(valueMarkers);
+}
+
+function upsertChart(key, canvas, points, { gbp, spark, range, time }) {
+  const ChartLib = globalThis.Chart;
+  ensurePlugins();
   if (!ChartLib || !canvas) return;
   const withDeposits = !spark && points.some((point) => Number.isFinite(point.d));
   const color = withDeposits ? colorFor(points) : strokeFor(points);
-  const labels = points.map((point) => axisLabel(point.t, range));
-  const datasets = chartDatasets(points, color, withDeposits);
+  const labels = time ? [] : points.map((point) => axisLabel(point.t, range));
+  const datasets = chartDatasets(points, color, withDeposits, time);
   const existing = charts.get(key);
   if (existing) {
     existing.data.labels = labels;
     existing.data.datasets = datasets;
+    if (time && existing.options.plugins?.valueMarkers) existing.options.plugins.valueMarkers.range = range;
     existing.update("none");
     return;
   }
   const chart = new ChartLib(canvas, {
     type: "line",
     data: { labels, datasets },
-    options: chartOptions(gbp, spark),
+    options: chartOptions(gbp, spark, time, range),
   });
   charts.set(key, chart);
 }
@@ -235,7 +408,11 @@ function cardTemplate(line) {
   const symbol = escapeHtml(line.symbol);
   const name = escapeHtml(line.name);
   const spark = line.cash
-    ? `<div class="spark spark-empty" aria-hidden="true"><span>Cash</span></div>`
+    ? `<div class="fx-panel">
+        <p class="fx-rate" data-field="fx-rate">—</p>
+        <p class="fx-change flat" data-field="fx-change"></p>
+        <div class="spark fx-spark" aria-hidden="true"><canvas></canvas></div>
+      </div>`
     : `<div class="spark" aria-hidden="true"><canvas></canvas></div>`;
   return `<article class="card" data-symbol="${symbol}">
     <button type="button" class="tile" data-symbol="${symbol}" aria-label="Open details for ${symbol}, ${name}">
@@ -255,34 +432,47 @@ function cardTemplate(line) {
   </article>`;
 }
 
-function fillMeasure(element, amount, fraction) {
-  element.replaceChildren();
-  const primary = document.createElement("div");
-  primary.textContent = formatSignedGbp(amount);
-  setTone(primary, amount);
-  const secondary = document.createElement("div");
-  secondary.className = "pct";
-  secondary.textContent = formatPct(fraction);
-  setTone(secondary, fraction);
-  element.append(primary, secondary);
+function labeledFigure(label, text, toneValue) {
+  const wrap = document.createElement("span");
+  wrap.className = "fig";
+  const kicker = document.createElement("span");
+  kicker.className = "fig-label";
+  kicker.textContent = label;
+  const amount = document.createElement("span");
+  amount.className = "fig-value";
+  amount.textContent = text;
+  if (toneValue != null) setTone(amount, toneValue);
+  wrap.append(kicker, amount);
+  return wrap;
 }
 
-function fillCard(card, line) {
-  card.querySelector("[data-field=value]").textContent = formatGbp(line.valueGbp);
+function fillCard(card, line, fx) {
+  const value = card.querySelector("[data-field=value]");
   const price = card.querySelector("[data-field=price]");
-  price.replaceChildren();
+  const day = card.querySelector("[data-field=day]");
+  value.replaceChildren(labeledFigure("Value", formatGbp(line.valueGbp)));
   if (line.cash) {
-    price.textContent = "GBP";
-  } else {
-    const amount = document.createElement("div");
-    amount.textContent = formatUsd(line.priceUsd);
-    const move = document.createElement("div");
-    move.className = "pct";
-    move.textContent = formatPct(line.priceChangePct);
-    setTone(move, line.priceChangePct);
-    price.append(amount, move);
+    price.replaceChildren();
+    day.replaceChildren();
+    const rate = card.querySelector("[data-field=fx-rate]");
+    const change = card.querySelector("[data-field=fx-change]");
+    const gbpUsd = Number(fx?.gbpUsd);
+    if (rate) rate.textContent = Number.isFinite(gbpUsd) ? `£1 = $${gbpUsd.toFixed(4)}` : "—";
+    if (change) {
+      const pct = fxChangePct(fx);
+      change.textContent = formatPct(pct);
+      setTone(change, pct);
+    }
+    return;
   }
-  fillMeasure(card.querySelector("[data-field=day]"), line.dayChangeGbp, line.dayChangePct);
+  price.replaceChildren(
+    labeledFigure("Price", formatUsd(line.priceUsd)),
+    labeledFigure("Price %", formatPct(line.priceChangePct), line.priceChangePct),
+  );
+  day.replaceChildren(
+    labeledFigure("Today", formatSignedGbp(line.dayChangeGbp), line.dayChangeGbp),
+    labeledFigure("Today %", formatPct(line.dayChangePct), line.dayChangePct),
+  );
 }
 
 function syncCards(summary) {
@@ -302,7 +492,7 @@ function syncCards(summary) {
       card = holder.firstElementChild;
       root.append(card);
     }
-    fillCard(card, line);
+    fillCard(card, line, state.model?.prices?.fx);
   }
 }
 
@@ -329,7 +519,7 @@ function seriesBundle() {
     }
     series = withLiveClose(series, today, summary.valueGbp, netDepositsGbp);
   }
-  return { summary, quotes, today, series, netDepositsGbp };
+  return { summary, quotes, fx, today, series, netDepositsGbp };
 }
 
 function paintHeader(summary, updatedAt, staleNote, netDepositsGbp) {
@@ -394,15 +584,17 @@ function paintCharts(bundle) {
   if (series.length) {
     const color = series.some((point) => Number.isFinite(point.d)) ? colorFor(series) : strokeFor(series);
     if (swatch) swatch.style.background = color;
-    upsertChart("main", canvas, series, { gbp: true, spark: false, range: state.range });
+    upsertChart("main", canvas, series, { gbp: true, spark: false, range: state.range, time: true });
   }
 
   for (const line of summary.lines) {
-    if (line.cash) continue;
     const card = document.querySelector(`#cards [data-symbol="${CSS.escape(line.symbol)}"]`);
     const spark = card?.querySelector("canvas");
-    const points = priceSeries(quotes[line.symbol], state.range, today);
-    if (spark) upsertChart(`spark:${line.symbol}`, spark, points, { gbp: false, spark: true, range: state.range });
+    if (!spark) continue;
+    const points = line.cash
+      ? priceSeries(bundle.fx, state.range, today)
+      : priceSeries(quotes[line.symbol], state.range, today);
+    upsertChart(`spark:${line.symbol}`, spark, points, { gbp: false, spark: true, range: state.range, time: false });
   }
 
   if (state.expanded && document.querySelector("#expand").open) paintExpand(bundle);

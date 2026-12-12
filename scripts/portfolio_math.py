@@ -154,6 +154,18 @@ def round_money(value: float) -> float:
     return round(float(value) + 1e-9, 2)
 
 
+def fx_change_pct(latest, previous):
+    """Fractional move in GBPUSD. None when the previous close is missing."""
+    try:
+        latest_value = float(latest)
+        previous_value = float(previous)
+    except (TypeError, ValueError):
+        return None
+    if previous_value == 0:
+        return None
+    return (latest_value - previous_value) / previous_value
+
+
 def upsert_daily_point(history: dict, point: dict) -> None:
     """Keep one history point per day. A later mark on the same day replaces it."""
     points = history.setdefault("points", [])

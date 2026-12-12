@@ -3,7 +3,7 @@ from pathlib import Path
 
 import pytest
 
-from portfolio_math import latest_quote, should_record, summarise
+from portfolio_math import fx_change_pct, latest_quote, should_record, summarise
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -111,6 +111,13 @@ def test_latest_quote_uses_the_prior_session():
     price, prev = latest_quote([{"t": "2026-12-10", "c": 10}], intraday, "2026-12-11")
     assert price == 11.5
     assert prev == 10
+
+
+def test_fx_change_is_the_move_against_the_previous_close():
+    assert fx_change_pct(1.1, 1.0) == pytest.approx(0.1)
+    assert fx_change_pct(1.29, 1.30) == pytest.approx((1.29 - 1.30) / 1.30)
+    assert fx_change_pct(1.2, 0) is None
+    assert fx_change_pct(None, 1.2) is None
 
 
 def test_should_record_skips_an_unchanged_same_day_mark():
