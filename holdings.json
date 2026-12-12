@@ -1,38 +1,39 @@
 {
-  "account": "Demo portfolio",
-  "note": "Sample holdings, for illustration only.",
+  "account": "my portfolio",
+  "note": "Holdings and average cost rebuilt from this portfolio's trades. Cost is the average amount paid for the shares still held, including buy commission, reduced in proportion when shares are sold.",
   "baseCurrency": "GBP",
-  "asOf": "2026-12-11",
+  "asOf": "2026-12-12",
+  "netDepositsGbp": 19000.0,
   "holdings": [
     {
       "symbol": "SPCX",
       "name": "SpaceX",
-      "shares": 106.45,
-      "costBasisGbp": 10981
+      "shares": 106.45745541,
+      "costBasisGbp": 10808.38
     },
     {
       "symbol": "NVDA",
       "name": "NVIDIA",
-      "shares": 63.5,
-      "costBasisGbp": 7113
+      "shares": 63.5093758,
+      "costBasisGbp": 7029.71
     },
     {
       "symbol": "HELP",
       "name": "Helus Pharma",
-      "shares": 21.23,
-      "costBasisGbp": 208
+      "shares": 21.23332788,
+      "costBasisGbp": 199.3
     },
     {
       "symbol": "IREN",
       "name": "Iris Energy",
-      "shares": 12.71,
-      "costBasisGbp": 400
+      "shares": 12.71684236,
+      "costBasisGbp": 394.7
     },
     {
       "symbol": "ASTS",
       "name": "AST SpaceMobile",
-      "shares": 2.27,
-      "costBasisGbp": 102
+      "shares": 2.27409326,
+      "costBasisGbp": 100.18
     },
     {
       "symbol": "CASH",

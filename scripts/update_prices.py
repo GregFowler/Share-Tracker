@@ -12,10 +12,11 @@ import sys
 import time
 from datetime import datetime, timezone
 from pathlib import Path
+from zoneinfo import ZoneInfo
 
 import yfinance as yf
 
-from portfolio_math import latest_quote, round_money, should_record, summarise
+from portfolio_math import cash_amount, is_cash, latest_quote, round_money, should_record, summarise, upsert_daily_point
 
 ROOT = Path(__file__).resolve().parents[1]
 HOLDINGS_PATH = ROOT / "holdings.json"
@@ -24,9 +25,16 @@ HISTORY_PATH = ROOT / "data" / "history" / "value.json"
 FX_SYMBOL = "GBPUSD=X"
 
 
-def load_holdings(path: Path) -> list:
+def load_book(path: Path) -> dict:
     payload = json.loads(path.read_text())
-    holdings = payload["holdings"] if isinstance(payload, dict) else payload
+    if not isinstance(payload, dict):
+        raise SystemExit("holdings.json must be an object")
+    return payload
+
+
+def load_holdings(path: Path) -> list:
+    payload = load_book(path)
+    holdings = payload["holdings"]
     if not isinstance(holdings, list) or not holdings:
         raise SystemExit("holdings.json needs a non-empty holdings list")
     for holding in holdings:
@@ -137,17 +145,28 @@ def load_json(path: Path, fallback):
     return json.loads(path.read_text())
 
 
-def append_point(history: dict, point: dict) -> None:
-    points = history.setdefault("points", [])
-    if points and points[-1].get("t") == point["t"]:
-        points[-1] = point
-        return
-    if points:
-        last = points[-1]
-        same_minute = str(last.get("t", ""))[:16] == point["t"][:16]
-        if same_minute and last.get("valueGbp") == point["valueGbp"]:
-            return
-    points.append(point)
+def london_date(now: datetime | None = None) -> str:
+    moment = now or datetime.now(timezone.utc)
+    return moment.astimezone(ZoneInfo("Europe/London")).strftime("%Y-%m-%d")
+
+
+def history_point(now: str, day: str, summary: dict, holdings: list, net_deposits) -> dict:
+    """Today's mark. Older fields stay, and net deposits are added beside them."""
+    value = round_money(summary["valueGbp"])
+    point = {
+        "t": now,
+        "date": day,
+        "valueGbp": value,
+        "value": value,
+        "pnlGbp": round_money(summary["pnlGbp"]),
+        "dayChangeGbp": round_money(summary["dayChangeGbp"]),
+        "cashGbp": round_money(sum(cash_amount(holding) for holding in holdings if is_cash(holding))),
+    }
+    if net_deposits is not None:
+        net = round_money(net_deposits)
+        point["netDeposits"] = net
+        point["totalPnlGbp"] = round_money(value - net)
+    return point
 
 
 def write_json(path: Path, payload: dict) -> None:
@@ -166,6 +185,7 @@ def quote_map(symbols: dict) -> dict:
 
 
 def main() -> int:
+    book = load_book(HOLDINGS_PATH)
     holdings = load_holdings(HOLDINGS_PATH)
     stocks = [holding for holding in holdings if not holding.get("cash")]
     old_prices = load_json(PRICES_PATH, None)
@@ -215,6 +235,10 @@ def main() -> int:
 
     history = load_json(HISTORY_PATH, {"points": []})
     points = history.get("points") or []
+    day = london_date()
+    net_deposits = book.get("netDepositsGbp")
+    if net_deposits is None and points:
+        net_deposits = points[-1].get("netDeposits")
     record = should_record(
         None if not old_prices else fingerprint(old_prices),
         fingerprint(prices),
@@ -229,13 +253,8 @@ def main() -> int:
         )
         return 0
 
-    point = {
-        "t": now,
-        "valueGbp": round_money(summary["valueGbp"]),
-        "pnlGbp": round_money(summary["pnlGbp"]),
-        "dayChangeGbp": round_money(summary["dayChangeGbp"]),
-    }
-    append_point(history, point)
+    point = history_point(now, day, summary, holdings, net_deposits)
+    upsert_daily_point(history, point)
     write_json(PRICES_PATH, prices)
     write_json(HISTORY_PATH, history)
     print(

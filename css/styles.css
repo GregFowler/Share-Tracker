@@ -263,6 +263,35 @@ h1 {
   min-width: 0;
 }
 
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  margin: 0;
+  color: var(--muted);
+  font-size: clamp(0.6rem, min(0.7vw, 1.25vh), 0.75rem);
+  font-weight: 650;
+}
+
+.legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.swatch {
+  width: 16px;
+  height: 3px;
+  border-radius: 99px;
+  background: var(--up);
+}
+
+.swatch-deposits {
+  height: 0;
+  border-top: 2px dashed #e4c56d;
+  background: transparent;
+}
+
 .footnote, .disclaimer {
   margin: 0;
   font-size: clamp(0.6rem, min(0.7vw, 1.25vh), 0.75rem);

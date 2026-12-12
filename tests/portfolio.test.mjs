@@ -6,12 +6,16 @@ import {
   buildPortfolioDaily,
   formatPct,
   formatSignedGbp,
+  historySeries,
   londonDate,
+  netDepositsOf,
+  profitVersusDeposits,
   selectSeries,
   localDataUrl,
   remoteDataUrl,
   summarise,
   tone,
+  withLiveClose,
   withPriorClose,
 } from "../js/portfolio.js";
 
@@ -179,6 +183,50 @@ test("range buttons slice daily history and prefer intraday for 1D", () => {
   ]);
   assert.equal(addDays("2026-12-31", 1), "2027-01-01");
   assert.equal(addDays("2026-03-01", -1), "2026-02-28");
+});
+
+test("headline profit is the portfolio value minus cash paid in", () => {
+  const profit = profitVersusDeposits(18463.28, 19000);
+  assert.ok(Math.abs(profit.pnlGbp - (18463.28 - 19000)) < 1e-9);
+  assert.ok(Math.abs(profit.pnlPct - (18463.28 - 19000) / 19000) < 1e-12);
+  assert.equal(profitVersusDeposits(10, null).pnlGbp, null);
+  assert.equal(netDepositsOf({ netDepositsGbp: 19000 }, { points: [{ netDeposits: 1 }] }), 19000);
+  assert.equal(netDepositsOf({}, { points: [{ netDeposits: 10 }, { netDeposits: 12 }] }), 12);
+});
+
+test("recorded history keeps one point per day and the deposits line", () => {
+  const points = historySeries({
+    points: [
+      { t: "2026-06-16T21:00:00Z", date: "2026-06-16", valueGbp: 1000, netDeposits: 1000, pnlGbp: 0, dayChangeGbp: 0 },
+      { t: "2026-06-16T22:00:00Z", valueGbp: 1001, netDeposits: 1000 },
+      { t: "2026-06-17T21:00:00Z", value: 1100, netDeposits: 1500 },
+    ],
+  });
+  assert.deepEqual(points, [
+    { t: "2026-06-16", v: 1001, d: 1000 },
+    { t: "2026-06-17", v: 1100, d: 1500 },
+  ]);
+  const live = withLiveClose(points, "2026-06-17", 1110, 1500);
+  assert.equal(live[1].v, 1110);
+  assert.equal(live[0].v, 1001);
+  const extended = withLiveClose(points, "2026-06-18", 1120, 1500);
+  assert.equal(extended.at(-1).t, "2026-06-18");
+  assert.equal(extended.at(-1).v, 1120);
+  assert.equal(extended.at(-1).d, 1500);
+});
+
+test("3M and All slice the recorded history", () => {
+  const daily = [
+    { t: "2026-06-16", v: 1, d: 1 },
+    { t: "2026-09-01", v: 2, d: 2 },
+    { t: "2026-12-01", v: 3, d: 3 },
+  ];
+  assert.deepEqual(
+    selectSeries(daily, [], "All", "2026-12-12").map((point) => point.t),
+    ["2026-06-16", "2026-09-01", "2026-12-01"],
+  );
+  assert.deepEqual(selectSeries(daily, [], "3M", "2026-12-12").map((point) => point.t), ["2026-12-01"]);
+  assert.equal(selectSeries(daily, [], "All", "2026-12-12")[0].d, 1);
 });
 
 test("London dates and gain/loss formatting", () => {

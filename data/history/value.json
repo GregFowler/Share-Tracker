@@ -1,562 +1,1985 @@
 {
+  "note": "One sterling mark per day, from the portfolio's own trades. valueGbp is the holdings and cash at that day's close. netDeposits is cash paid in minus cash taken out. pnlGbp is value minus the average cost of shares still held. totalPnlGbp is value minus netDeposits. The price update replaces today's point and leaves older days as they are.",
   "points": [
     {
-      "t": "2026-12-11T15:58:36Z",
-      "valueGbp": 18158.83,
-      "pnlGbp": -645.25,
-      "dayChangeGbp": 390.43
-    },
-    {
-      "t": "2026-12-11T16:35:16Z",
-      "valueGbp": 18205.42,
-      "pnlGbp": -598.66,
-      "dayChangeGbp": 437.02
-    },
-    {
-      "t": "2026-12-11T18:17:18Z",
-      "valueGbp": 18188.78,
-      "pnlGbp": -615.3,
-      "dayChangeGbp": 420.39
-    },
-    {
-      "t": "2026-12-11T18:19:17Z",
-      "valueGbp": 18202.13,
-      "pnlGbp": -601.95,
-      "dayChangeGbp": 433.73
-    },
-    {
-      "t": "2026-12-11T18:21:18Z",
-      "valueGbp": 18196.52,
-      "pnlGbp": -607.56,
-      "dayChangeGbp": 428.13
-    },
-    {
-      "t": "2026-12-11T18:23:17Z",
-      "valueGbp": 18194.39,
-      "pnlGbp": -609.69,
-      "dayChangeGbp": 426.0
-    },
-    {
-      "t": "2026-12-11T18:25:18Z",
-      "valueGbp": 18224.7,
-      "pnlGbp": -579.38,
-      "dayChangeGbp": 456.31
-    },
-    {
-      "t": "2026-12-11T18:27:18Z",
-      "valueGbp": 18286.1,
-      "pnlGbp": -517.98,
-      "dayChangeGbp": 517.71
-    },
-    {
-      "t": "2026-12-11T18:29:18Z",
-      "valueGbp": 18276.75,
-      "pnlGbp": -527.33,
-      "dayChangeGbp": 508.35
-    },
-    {
-      "t": "2026-12-11T18:31:19Z",
-      "valueGbp": 18319.07,
-      "pnlGbp": -485.01,
-      "dayChangeGbp": 550.67
-    },
-    {
-      "t": "2026-12-11T18:33:18Z",
-      "valueGbp": 18340.45,
-      "pnlGbp": -463.63,
-      "dayChangeGbp": 572.06
-    },
-    {
-      "t": "2026-12-11T18:35:18Z",
-      "valueGbp": 18311.71,
-      "pnlGbp": -492.37,
-      "dayChangeGbp": 543.32
-    },
-    {
-      "t": "2026-12-11T18:37:17Z",
-      "valueGbp": 18318.43,
-      "pnlGbp": -485.65,
-      "dayChangeGbp": 550.03
-    },
-    {
-      "t": "2026-12-11T18:39:18Z",
-      "valueGbp": 18306.07,
-      "pnlGbp": -498.01,
-      "dayChangeGbp": 537.67
-    },
-    {
-      "t": "2026-12-11T18:41:17Z",
-      "valueGbp": 18274.1,
-      "pnlGbp": -529.98,
-      "dayChangeGbp": 505.7
-    },
-    {
-      "t": "2026-12-11T18:43:18Z",
-      "valueGbp": 18269.57,
-      "pnlGbp": -534.51,
-      "dayChangeGbp": 501.17
-    },
-    {
-      "t": "2026-12-11T18:45:18Z",
-      "valueGbp": 18271.13,
-      "pnlGbp": -532.95,
-      "dayChangeGbp": 502.73
-    },
-    {
-      "t": "2026-12-11T18:47:18Z",
-      "valueGbp": 18275.81,
-      "pnlGbp": -528.27,
-      "dayChangeGbp": 507.42
-    },
-    {
-      "t": "2026-12-11T18:49:17Z",
-      "valueGbp": 18269.03,
-      "pnlGbp": -535.05,
-      "dayChangeGbp": 500.63
-    },
-    {
-      "t": "2026-12-11T18:51:18Z",
-      "valueGbp": 18281.38,
-      "pnlGbp": -522.7,
-      "dayChangeGbp": 512.98
-    },
-    {
-      "t": "2026-12-11T18:53:18Z",
-      "valueGbp": 18264.24,
-      "pnlGbp": -539.84,
-      "dayChangeGbp": 495.84
-    },
-    {
-      "t": "2026-12-11T18:55:18Z",
-      "valueGbp": 18261.8,
-      "pnlGbp": -542.28,
-      "dayChangeGbp": 493.4
-    },
-    {
-      "t": "2026-12-11T18:57:17Z",
-      "valueGbp": 18258.61,
-      "pnlGbp": -545.47,
-      "dayChangeGbp": 490.21
-    },
-    {
-      "t": "2026-12-11T18:59:18Z",
-      "valueGbp": 18241.61,
-      "pnlGbp": -562.47,
-      "dayChangeGbp": 473.22
-    },
-    {
-      "t": "2026-12-11T19:01:18Z",
-      "valueGbp": 18255.13,
-      "pnlGbp": -548.95,
-      "dayChangeGbp": 486.73
-    },
-    {
-      "t": "2026-12-11T19:03:19Z",
-      "valueGbp": 18255.43,
-      "pnlGbp": -548.65,
-      "dayChangeGbp": 487.04
-    },
-    {
-      "t": "2026-12-11T19:05:19Z",
-      "valueGbp": 18281.02,
-      "pnlGbp": -523.06,
-      "dayChangeGbp": 512.62
-    },
-    {
-      "t": "2026-12-11T19:07:20Z",
-      "valueGbp": 18286.47,
-      "pnlGbp": -517.61,
-      "dayChangeGbp": 518.07
-    },
-    {
-      "t": "2026-12-11T19:09:20Z",
-      "valueGbp": 18262.81,
-      "pnlGbp": -541.27,
-      "dayChangeGbp": 494.41
-    },
-    {
-      "t": "2026-12-11T19:11:19Z",
-      "valueGbp": 18237.07,
-      "pnlGbp": -567.01,
-      "dayChangeGbp": 468.68
-    },
-    {
-      "t": "2026-12-11T19:13:20Z",
-      "valueGbp": 18234.03,
-      "pnlGbp": -570.05,
-      "dayChangeGbp": 465.64
-    },
-    {
-      "t": "2026-12-11T19:15:21Z",
-      "valueGbp": 18245.77,
-      "pnlGbp": -558.31,
-      "dayChangeGbp": 477.38
-    },
-    {
-      "t": "2026-12-11T19:17:20Z",
-      "valueGbp": 18222.5,
-      "pnlGbp": -581.58,
-      "dayChangeGbp": 454.11
-    },
-    {
-      "t": "2026-12-11T19:19:19Z",
-      "valueGbp": 18220.54,
-      "pnlGbp": -583.54,
-      "dayChangeGbp": 452.15
-    },
-    {
-      "t": "2026-12-11T19:21:19Z",
-      "valueGbp": 18172.99,
-      "pnlGbp": -631.09,
-      "dayChangeGbp": 404.59
-    },
-    {
-      "t": "2026-12-11T19:23:20Z",
-      "valueGbp": 18166.85,
-      "pnlGbp": -637.23,
-      "dayChangeGbp": 398.46
-    },
-    {
-      "t": "2026-12-11T19:25:20Z",
-      "valueGbp": 18169.59,
-      "pnlGbp": -634.49,
-      "dayChangeGbp": 401.19
-    },
-    {
-      "t": "2026-12-11T19:27:20Z",
-      "valueGbp": 18209.86,
-      "pnlGbp": -594.22,
-      "dayChangeGbp": 441.46
-    },
-    {
-      "t": "2026-12-11T19:29:24Z",
-      "valueGbp": 18217.19,
-      "pnlGbp": -586.89,
-      "dayChangeGbp": 448.8
-    },
-    {
-      "t": "2026-12-11T19:31:20Z",
-      "valueGbp": 18217.19,
-      "pnlGbp": -586.89,
-      "dayChangeGbp": 448.8
-    },
-    {
-      "t": "2026-12-11T19:33:20Z",
-      "valueGbp": 18202.13,
-      "pnlGbp": -601.95,
-      "dayChangeGbp": 433.74
-    },
-    {
-      "t": "2026-12-11T19:35:20Z",
-      "valueGbp": 18225.06,
-      "pnlGbp": -579.02,
-      "dayChangeGbp": 456.66
-    },
-    {
-      "t": "2026-12-11T19:37:21Z",
-      "valueGbp": 18168.94,
-      "pnlGbp": -635.14,
-      "dayChangeGbp": 400.55
-    },
-    {
-      "t": "2026-12-11T19:39:23Z",
-      "valueGbp": 18179.72,
-      "pnlGbp": -624.36,
-      "dayChangeGbp": 411.33
-    },
-    {
-      "t": "2026-12-11T19:41:21Z",
-      "valueGbp": 18177.85,
-      "pnlGbp": -626.23,
-      "dayChangeGbp": 409.46
-    },
-    {
-      "t": "2026-12-11T19:43:21Z",
-      "valueGbp": 18205.55,
-      "pnlGbp": -598.53,
-      "dayChangeGbp": 437.15
-    },
-    {
-      "t": "2026-12-11T19:45:21Z",
-      "valueGbp": 18203.16,
-      "pnlGbp": -600.92,
-      "dayChangeGbp": 434.76
-    },
-    {
-      "t": "2026-12-11T19:47:22Z",
-      "valueGbp": 18232.54,
-      "pnlGbp": -571.54,
-      "dayChangeGbp": 464.14
-    },
-    {
-      "t": "2026-12-11T19:49:22Z",
-      "valueGbp": 18216.95,
-      "pnlGbp": -587.13,
-      "dayChangeGbp": 448.55
-    },
-    {
-      "t": "2026-12-11T19:51:23Z",
-      "valueGbp": 18215.56,
-      "pnlGbp": -588.52,
-      "dayChangeGbp": 447.17
-    },
-    {
-      "t": "2026-12-11T19:53:22Z",
-      "valueGbp": 18208.54,
-      "pnlGbp": -595.54,
-      "dayChangeGbp": 440.15
-    },
-    {
-      "t": "2026-12-11T19:55:22Z",
-      "valueGbp": 18193.38,
-      "pnlGbp": -610.7,
-      "dayChangeGbp": 424.99
-    },
-    {
-      "t": "2026-12-11T19:57:22Z",
-      "valueGbp": 18215.45,
-      "pnlGbp": -588.63,
-      "dayChangeGbp": 447.06
-    },
-    {
-      "t": "2026-12-11T19:59:22Z",
-      "valueGbp": 18210.3,
-      "pnlGbp": -593.78,
-      "dayChangeGbp": 441.91
-    },
-    {
-      "t": "2026-12-11T20:01:21Z",
-      "valueGbp": 18229.87,
-      "pnlGbp": -574.21,
-      "dayChangeGbp": 461.48
-    },
-    {
-      "t": "2026-12-11T20:03:22Z",
-      "valueGbp": 18225.2,
-      "pnlGbp": -578.88,
-      "dayChangeGbp": 456.81
-    },
-    {
-      "t": "2026-12-11T20:05:22Z",
-      "valueGbp": 18196.25,
-      "pnlGbp": -607.83,
-      "dayChangeGbp": 427.86
-    },
-    {
-      "t": "2026-12-11T20:07:22Z",
-      "valueGbp": 18205.38,
-      "pnlGbp": -598.7,
-      "dayChangeGbp": 436.99
-    },
-    {
-      "t": "2026-12-11T20:09:22Z",
-      "valueGbp": 18222.08,
-      "pnlGbp": -582.0,
-      "dayChangeGbp": 453.69
-    },
-    {
-      "t": "2026-12-11T20:11:21Z",
-      "valueGbp": 18221.21,
-      "pnlGbp": -582.87,
-      "dayChangeGbp": 452.81
-    },
-    {
-      "t": "2026-12-11T20:13:22Z",
-      "valueGbp": 18208.33,
-      "pnlGbp": -595.75,
-      "dayChangeGbp": 439.93
-    },
-    {
-      "t": "2026-12-11T20:15:22Z",
-      "valueGbp": 18181.73,
-      "pnlGbp": -622.35,
-      "dayChangeGbp": 413.33
-    },
-    {
-      "t": "2026-12-11T20:17:22Z",
-      "valueGbp": 18164.19,
-      "pnlGbp": -639.89,
-      "dayChangeGbp": 395.79
-    },
-    {
-      "t": "2026-12-11T20:19:21Z",
-      "valueGbp": 18197.03,
-      "pnlGbp": -607.05,
-      "dayChangeGbp": 428.64
-    },
-    {
-      "t": "2026-12-11T20:21:21Z",
-      "valueGbp": 18185.89,
-      "pnlGbp": -618.19,
-      "dayChangeGbp": 417.49
-    },
-    {
-      "t": "2026-12-11T20:23:22Z",
-      "valueGbp": 18195.23,
-      "pnlGbp": -608.85,
-      "dayChangeGbp": 426.83
-    },
-    {
-      "t": "2026-12-11T20:25:22Z",
-      "valueGbp": 18174.4,
-      "pnlGbp": -629.68,
-      "dayChangeGbp": 406.0
-    },
-    {
-      "t": "2026-12-11T20:27:22Z",
-      "valueGbp": 18155.91,
-      "pnlGbp": -648.17,
-      "dayChangeGbp": 387.51
-    },
-    {
-      "t": "2026-12-11T20:29:22Z",
-      "valueGbp": 18125.69,
-      "pnlGbp": -678.39,
-      "dayChangeGbp": 357.3
-    },
-    {
-      "t": "2026-12-11T20:31:22Z",
-      "valueGbp": 18121.72,
-      "pnlGbp": -682.36,
-      "dayChangeGbp": 353.32
-    },
-    {
-      "t": "2026-12-11T20:33:22Z",
-      "valueGbp": 18170.71,
-      "pnlGbp": -633.37,
-      "dayChangeGbp": 402.32
-    },
-    {
-      "t": "2026-12-11T20:35:21Z",
-      "valueGbp": 18163.36,
-      "pnlGbp": -640.72,
-      "dayChangeGbp": 394.96
-    },
-    {
-      "t": "2026-12-11T20:37:22Z",
-      "valueGbp": 18149.89,
-      "pnlGbp": -654.19,
-      "dayChangeGbp": 381.5
-    },
-    {
-      "t": "2026-12-11T20:39:22Z",
-      "valueGbp": 18189.99,
-      "pnlGbp": -614.09,
-      "dayChangeGbp": 421.6
-    },
-    {
-      "t": "2026-12-11T20:41:22Z",
-      "valueGbp": 18163.92,
-      "pnlGbp": -640.16,
-      "dayChangeGbp": 395.53
-    },
-    {
-      "t": "2026-12-11T20:43:22Z",
-      "valueGbp": 18185.11,
-      "pnlGbp": -618.97,
-      "dayChangeGbp": 416.71
-    },
-    {
-      "t": "2026-12-11T20:45:22Z",
-      "valueGbp": 18155.8,
-      "pnlGbp": -648.28,
-      "dayChangeGbp": 387.4
-    },
-    {
-      "t": "2026-12-11T20:47:22Z",
-      "valueGbp": 18168.73,
-      "pnlGbp": -635.35,
-      "dayChangeGbp": 400.34
-    },
-    {
-      "t": "2026-12-11T20:49:23Z",
-      "valueGbp": 18191.88,
-      "pnlGbp": -612.2,
-      "dayChangeGbp": 423.48
-    },
-    {
-      "t": "2026-12-11T20:51:22Z",
-      "valueGbp": 18197.79,
-      "pnlGbp": -606.29,
-      "dayChangeGbp": 429.39
-    },
-    {
-      "t": "2026-12-11T20:53:23Z",
-      "valueGbp": 18256.3,
-      "pnlGbp": -547.78,
-      "dayChangeGbp": 487.91
-    },
-    {
-      "t": "2026-12-11T20:55:23Z",
-      "valueGbp": 18430.14,
-      "pnlGbp": -373.94,
-      "dayChangeGbp": 661.74
-    },
-    {
-      "t": "2026-12-11T20:57:23Z",
-      "valueGbp": 18454.88,
-      "pnlGbp": -349.2,
-      "dayChangeGbp": 686.49
-    },
-    {
-      "t": "2026-12-11T20:59:23Z",
-      "valueGbp": 18498.06,
-      "pnlGbp": -306.02,
-      "dayChangeGbp": 729.66
-    },
-    {
-      "t": "2026-12-11T21:01:23Z",
-      "valueGbp": 18497.25,
-      "pnlGbp": -306.83,
-      "dayChangeGbp": 728.85
-    },
-    {
-      "t": "2026-12-11T21:03:23Z",
-      "valueGbp": 18497.72,
-      "pnlGbp": -306.36,
-      "dayChangeGbp": 729.33
-    },
-    {
-      "t": "2026-12-11T21:05:23Z",
-      "valueGbp": 18496.06,
-      "pnlGbp": -308.02,
-      "dayChangeGbp": 727.66
-    },
-    {
-      "t": "2026-12-11T21:07:23Z",
-      "valueGbp": 18496.06,
-      "pnlGbp": -308.02,
-      "dayChangeGbp": 727.66
-    },
-    {
-      "t": "2026-12-11T21:09:22Z",
-      "valueGbp": 18494.14,
-      "pnlGbp": -309.94,
-      "dayChangeGbp": 725.75
-    },
-    {
-      "t": "2026-12-11T21:11:22Z",
-      "valueGbp": 18493.67,
-      "pnlGbp": -310.41,
-      "dayChangeGbp": 725.27
-    },
-    {
-      "t": "2026-12-11T21:13:23Z",
-      "valueGbp": 18492.95,
-      "pnlGbp": -311.13,
-      "dayChangeGbp": 724.56
-    },
-    {
-      "t": "2026-12-11T21:15:23Z",
-      "valueGbp": 18493.18,
-      "pnlGbp": -310.9,
-      "dayChangeGbp": 724.79
-    },
-    {
-      "t": "2026-12-12T08:12:44Z",
-      "valueGbp": 18490.8,
-      "pnlGbp": -313.28,
-      "dayChangeGbp": 722.41
+      "t": "2026-06-16T21:00:00Z",
+      "date": "2026-06-16",
+      "valueGbp": 1037.6,
+      "value": 1037.6,
+      "netDeposits": 1000.0,
+      "pnlGbp": 37.6,
+      "totalPnlGbp": 37.6,
+      "dayChangeGbp": 37.6,
+      "cashGbp": 0.68
+    },
+    {
+      "t": "2026-06-17T21:00:00Z",
+      "date": "2026-06-17",
+      "valueGbp": 940.2,
+      "value": 940.2,
+      "netDeposits": 999.33,
+      "pnlGbp": -59.13,
+      "totalPnlGbp": -59.13,
+      "dayChangeGbp": -96.73,
+      "cashGbp": 0.01
+    },
+    {
+      "t": "2026-06-18T21:00:00Z",
+      "date": "2026-06-18",
+      "valueGbp": 915.31,
+      "value": 915.31,
+      "netDeposits": 999.33,
+      "pnlGbp": -84.02,
+      "totalPnlGbp": -84.02,
+      "dayChangeGbp": -24.89,
+      "cashGbp": 0.01
+    },
+    {
+      "t": "2026-06-19T21:00:00Z",
+      "date": "2026-06-19",
+      "valueGbp": 922.19,
+      "value": 922.19,
+      "netDeposits": 999.33,
+      "pnlGbp": -77.14,
+      "totalPnlGbp": -77.14,
+      "dayChangeGbp": 6.88,
+      "cashGbp": 0.01
+    },
+    {
+      "t": "2026-06-20T21:00:00Z",
+      "date": "2026-06-20",
+      "valueGbp": 922.19,
+      "value": 922.19,
+      "netDeposits": 999.33,
+      "pnlGbp": -77.14,
+      "totalPnlGbp": -77.14,
+      "dayChangeGbp": 0.0,
+      "cashGbp": 0.01
+    },
+    {
+      "t": "2026-06-21T21:00:00Z",
+      "date": "2026-06-21",
+      "valueGbp": 922.19,
+      "value": 922.19,
+      "netDeposits": 999.33,
+      "pnlGbp": -77.14,
+      "totalPnlGbp": -77.14,
+      "dayChangeGbp": 0.0,
+      "cashGbp": 0.01
+    },
+    {
+      "t": "2026-06-22T21:00:00Z",
+      "date": "2026-06-22",
+      "valueGbp": 770.31,
+      "value": 770.31,
+      "netDeposits": 999.33,
+      "pnlGbp": -229.02,
+      "totalPnlGbp": -229.02,
+      "dayChangeGbp": -151.88,
+      "cashGbp": 0.01
+    },
+    {
+      "t": "2026-06-23T21:00:00Z",
+      "date": "2026-06-23",
+      "valueGbp": 775.53,
+      "value": 775.53,
+      "netDeposits": 999.33,
+      "pnlGbp": -223.8,
+      "totalPnlGbp": -223.8,
+      "dayChangeGbp": 5.22,
+      "cashGbp": 0.01
+    },
+    {
+      "t": "2026-06-24T21:00:00Z",
+      "date": "2026-06-24",
+      "valueGbp": 770.47,
+      "value": 770.47,
+      "netDeposits": 999.33,
+      "pnlGbp": -228.86,
+      "totalPnlGbp": -228.86,
+      "dayChangeGbp": -5.06,
+      "cashGbp": 0.01
+    },
+    {
+      "t": "2026-06-25T21:00:00Z",
+      "date": "2026-06-25",
+      "valueGbp": 764.73,
+      "value": 764.73,
+      "netDeposits": 999.33,
+      "pnlGbp": -234.6,
+      "totalPnlGbp": -234.6,
+      "dayChangeGbp": -5.74,
+      "cashGbp": 0.01
+    },
+    {
+      "t": "2026-06-26T21:00:00Z",
+      "date": "2026-06-26",
+      "valueGbp": 764.64,
+      "value": 764.64,
+      "netDeposits": 999.33,
+      "pnlGbp": -234.69,
+      "totalPnlGbp": -234.69,
+      "dayChangeGbp": -0.09,
+      "cashGbp": 0.01
+    },
+    {
+      "t": "2026-06-27T21:00:00Z",
+      "date": "2026-06-27",
+      "valueGbp": 764.64,
+      "value": 764.64,
+      "netDeposits": 999.33,
+      "pnlGbp": -234.69,
+      "totalPnlGbp": -234.69,
+      "dayChangeGbp": 0.0,
+      "cashGbp": 0.01
+    },
+    {
+      "t": "2026-06-28T21:00:00Z",
+      "date": "2026-06-28",
+      "valueGbp": 764.64,
+      "value": 764.64,
+      "netDeposits": 999.33,
+      "pnlGbp": -234.69,
+      "totalPnlGbp": -234.69,
+      "dayChangeGbp": 0.0,
+      "cashGbp": 0.01
+    },
+    {
+      "t": "2026-06-29T21:00:00Z",
+      "date": "2026-06-29",
+      "valueGbp": 818.76,
+      "value": 818.76,
+      "netDeposits": 999.33,
+      "pnlGbp": -180.57,
+      "totalPnlGbp": -180.57,
+      "dayChangeGbp": 54.12,
+      "cashGbp": 0.01
+    },
+    {
+      "t": "2026-06-30T21:00:00Z",
+      "date": "2026-06-30",
+      "valueGbp": 848.37,
+      "value": 848.37,
+      "netDeposits": 999.33,
+      "pnlGbp": -150.96,
+      "totalPnlGbp": -150.96,
+      "dayChangeGbp": 29.61,
+      "cashGbp": 0.01
+    },
+    {
+      "t": "2026-07-01T21:00:00Z",
+      "date": "2026-07-01",
+      "valueGbp": 782.43,
+      "value": 782.43,
+      "netDeposits": 999.33,
+      "pnlGbp": -216.9,
+      "totalPnlGbp": -216.9,
+      "dayChangeGbp": -65.94,
+      "cashGbp": 0.01
+    },
+    {
+      "t": "2026-07-02T21:00:00Z",
+      "date": "2026-07-02",
+      "valueGbp": 802.84,
+      "value": 802.84,
+      "netDeposits": 999.33,
+      "pnlGbp": -196.49,
+      "totalPnlGbp": -196.49,
+      "dayChangeGbp": 20.41,
+      "cashGbp": 0.01
+    },
+    {
+      "t": "2026-07-03T21:00:00Z",
+      "date": "2026-07-03",
+      "valueGbp": 799.27,
+      "value": 799.27,
+      "netDeposits": 999.33,
+      "pnlGbp": -200.06,
+      "totalPnlGbp": -200.06,
+      "dayChangeGbp": -3.57,
+      "cashGbp": 0.01
+    },
+    {
+      "t": "2026-07-04T21:00:00Z",
+      "date": "2026-07-04",
+      "valueGbp": 799.27,
+      "value": 799.27,
+      "netDeposits": 999.33,
+      "pnlGbp": -200.06,
+      "totalPnlGbp": -200.06,
+      "dayChangeGbp": 0.0,
+      "cashGbp": 0.01
+    },
+    {
+      "t": "2026-07-05T21:00:00Z",
+      "date": "2026-07-05",
+      "valueGbp": 799.27,
+      "value": 799.27,
+      "netDeposits": 999.33,
+      "pnlGbp": -200.06,
+      "totalPnlGbp": -200.06,
+      "dayChangeGbp": 0.0,
+      "cashGbp": 0.01
+    },
+    {
+      "t": "2026-07-06T21:00:00Z",
+      "date": "2026-07-06",
+      "valueGbp": 790.62,
+      "value": 790.62,
+      "netDeposits": 999.33,
+      "pnlGbp": -208.71,
+      "totalPnlGbp": -208.71,
+      "dayChangeGbp": -8.65,
+      "cashGbp": 0.01
+    },
+    {
+      "t": "2026-07-07T21:00:00Z",
+      "date": "2026-07-07",
+      "valueGbp": 734.19,
+      "value": 734.19,
+      "netDeposits": 999.33,
+      "pnlGbp": -265.14,
+      "totalPnlGbp": -265.14,
+      "dayChangeGbp": -56.43,
+      "cashGbp": 0.01
+    },
+    {
+      "t": "2026-07-08T21:00:00Z",
+      "date": "2026-07-08",
+      "valueGbp": 731.12,
+      "value": 731.12,
+      "netDeposits": 999.33,
+      "pnlGbp": -268.21,
+      "totalPnlGbp": -268.21,
+      "dayChangeGbp": -3.07,
+      "cashGbp": 0.01
+    },
+    {
+      "t": "2026-07-09T21:00:00Z",
+      "date": "2026-07-09",
+      "valueGbp": 747.5,
+      "value": 747.5,
+      "netDeposits": 999.33,
+      "pnlGbp": -251.83,
+      "totalPnlGbp": -251.83,
+      "dayChangeGbp": 16.38,
+      "cashGbp": 0.01
+    },
+    {
+      "t": "2026-07-10T21:00:00Z",
+      "date": "2026-07-10",
+      "valueGbp": 712.76,
+      "value": 712.76,
+      "netDeposits": 999.33,
+      "pnlGbp": -286.57,
+      "totalPnlGbp": -286.57,
+      "dayChangeGbp": -34.74,
+      "cashGbp": 0.01
+    },
+    {
+      "t": "2026-07-11T21:00:00Z",
+      "date": "2026-07-11",
+      "valueGbp": 712.76,
+      "value": 712.76,
+      "netDeposits": 999.33,
+      "pnlGbp": -286.57,
+      "totalPnlGbp": -286.57,
+      "dayChangeGbp": 0.0,
+      "cashGbp": 0.01
+    },
+    {
+      "t": "2026-07-12T21:00:00Z",
+      "date": "2026-07-12",
+      "valueGbp": 712.76,
+      "value": 712.76,
+      "netDeposits": 999.33,
+      "pnlGbp": -286.57,
+      "totalPnlGbp": -286.57,
+      "dayChangeGbp": 0.0,
+      "cashGbp": 0.01
+    },
+    {
+      "t": "2026-07-13T21:00:00Z",
+      "date": "2026-07-13",
+      "valueGbp": 684.01,
+      "value": 684.01,
+      "netDeposits": 999.33,
+      "pnlGbp": -315.32,
+      "totalPnlGbp": -315.32,
+      "dayChangeGbp": -28.75,
+      "cashGbp": 0.01
+    },
+    {
+      "t": "2026-07-14T21:00:00Z",
+      "date": "2026-07-14",
+      "valueGbp": 670.92,
+      "value": 670.92,
+      "netDeposits": 999.33,
+      "pnlGbp": -328.41,
+      "totalPnlGbp": -328.41,
+      "dayChangeGbp": -13.09,
+      "cashGbp": 0.01
+    },
+    {
+      "t": "2026-07-15T21:00:00Z",
+      "date": "2026-07-15",
+      "valueGbp": 664.48,
+      "value": 664.48,
+      "netDeposits": 999.33,
+      "pnlGbp": -334.85,
+      "totalPnlGbp": -334.85,
+      "dayChangeGbp": -6.44,
+      "cashGbp": 0.01
+    },
+    {
+      "t": "2026-07-16T21:00:00Z",
+      "date": "2026-07-16",
+      "valueGbp": 637.19,
+      "value": 637.19,
+      "netDeposits": 999.33,
+      "pnlGbp": -362.14,
+      "totalPnlGbp": -362.14,
+      "dayChangeGbp": -27.29,
+      "cashGbp": 0.01
+    },
+    {
+      "t": "2026-07-17T21:00:00Z",
+      "date": "2026-07-17",
+      "valueGbp": 605.37,
+      "value": 605.37,
+      "netDeposits": 999.33,
+      "pnlGbp": -393.96,
+      "totalPnlGbp": -393.96,
+      "dayChangeGbp": -31.82,
+      "cashGbp": 0.01
+    },
+    {
+      "t": "2026-07-18T21:00:00Z",
+      "date": "2026-07-18",
+      "valueGbp": 605.37,
+      "value": 605.37,
+      "netDeposits": 999.33,
+      "pnlGbp": -393.96,
+      "totalPnlGbp": -393.96,
+      "dayChangeGbp": 0.0,
+      "cashGbp": 0.01
+    },
+    {
+      "t": "2026-07-19T21:00:00Z",
+      "date": "2026-07-19",
+      "valueGbp": 605.37,
+      "value": 605.37,
+      "netDeposits": 999.33,
+      "pnlGbp": -393.96,
+      "totalPnlGbp": -393.96,
+      "dayChangeGbp": 0.0,
+      "cashGbp": 0.01
+    },
+    {
+      "t": "2026-07-20T21:00:00Z",
+      "date": "2026-07-20",
+      "valueGbp": 586.58,
+      "value": 586.58,
+      "netDeposits": 999.33,
+      "pnlGbp": -412.75,
+      "totalPnlGbp": -412.75,
+      "dayChangeGbp": -18.79,
+      "cashGbp": 0.01
+    },
+    {
+      "t": "2026-07-21T21:00:00Z",
+      "date": "2026-07-21",
+      "valueGbp": 605.3,
+      "value": 605.3,
+      "netDeposits": 999.33,
+      "pnlGbp": -394.03,
+      "totalPnlGbp": -394.03,
+      "dayChangeGbp": 18.72,
+      "cashGbp": 0.01
+    },
+    {
+      "t": "2026-07-22T21:00:00Z",
+      "date": "2026-07-22",
+      "valueGbp": 566.95,
+      "value": 566.95,
+      "netDeposits": 999.33,
+      "pnlGbp": -432.38,
+      "totalPnlGbp": -432.38,
+      "dayChangeGbp": -38.35,
+      "cashGbp": 0.01
+    },
+    {
+      "t": "2026-07-23T21:00:00Z",
+      "date": "2026-07-23",
+      "valueGbp": 581.77,
+      "value": 581.77,
+      "netDeposits": 999.33,
+      "pnlGbp": -417.56,
+      "totalPnlGbp": -417.56,
+      "dayChangeGbp": 14.82,
+      "cashGbp": 0.01
+    },
+    {
+      "t": "2026-07-24T21:00:00Z",
+      "date": "2026-07-24",
+      "valueGbp": 568.84,
+      "value": 568.84,
+      "netDeposits": 999.33,
+      "pnlGbp": -430.49,
+      "totalPnlGbp": -430.49,
+      "dayChangeGbp": -12.93,
+      "cashGbp": 0.01
+    },
+    {
+      "t": "2026-07-25T21:00:00Z",
+      "date": "2026-07-25",
+      "valueGbp": 568.84,
+      "value": 568.84,
+      "netDeposits": 999.33,
+      "pnlGbp": -430.49,
+      "totalPnlGbp": -430.49,
+      "dayChangeGbp": 0.0,
+      "cashGbp": 0.01
+    },
+    {
+      "t": "2026-07-26T21:00:00Z",
+      "date": "2026-07-26",
+      "valueGbp": 568.84,
+      "value": 568.84,
+      "netDeposits": 999.33,
+      "pnlGbp": -430.49,
+      "totalPnlGbp": -430.49,
+      "dayChangeGbp": 0.0,
+      "cashGbp": 0.01
+    },
+    {
+      "t": "2026-07-27T21:00:00Z",
+      "date": "2026-07-27",
+      "valueGbp": 559.45,
+      "value": 559.45,
+      "netDeposits": 999.33,
+      "pnlGbp": -439.88,
+      "totalPnlGbp": -439.88,
+      "dayChangeGbp": -9.39,
+      "cashGbp": 0.01
+    },
+    {
+      "t": "2026-07-28T21:00:00Z",
+      "date": "2026-07-28",
+      "valueGbp": 576.45,
+      "value": 576.45,
+      "netDeposits": 999.33,
+      "pnlGbp": -422.88,
+      "totalPnlGbp": -422.88,
+      "dayChangeGbp": 17.0,
+      "cashGbp": 0.01
+    },
+    {
+      "t": "2026-07-29T21:00:00Z",
+      "date": "2026-07-29",
+      "valueGbp": 557.44,
+      "value": 557.44,
+      "netDeposits": 999.33,
+      "pnlGbp": -441.89,
+      "totalPnlGbp": -441.89,
+      "dayChangeGbp": -19.01,
+      "cashGbp": 0.01
+    },
+    {
+      "t": "2026-07-30T21:00:00Z",
+      "date": "2026-07-30",
+      "valueGbp": 552.38,
+      "value": 552.38,
+      "netDeposits": 999.33,
+      "pnlGbp": -446.95,
+      "totalPnlGbp": -446.95,
+      "dayChangeGbp": -5.06,
+      "cashGbp": 0.01
+    },
+    {
+      "t": "2026-07-31T21:00:00Z",
+      "date": "2026-07-31",
+      "valueGbp": 529.82,
+      "value": 529.82,
+      "netDeposits": 999.33,
+      "pnlGbp": -469.51,
+      "totalPnlGbp": -469.51,
+      "dayChangeGbp": -22.56,
+      "cashGbp": 0.01
+    },
+    {
+      "t": "2026-08-01T21:00:00Z",
+      "date": "2026-08-01",
+      "valueGbp": 529.82,
+      "value": 529.82,
+      "netDeposits": 999.33,
+      "pnlGbp": -469.51,
+      "totalPnlGbp": -469.51,
+      "dayChangeGbp": 0.0,
+      "cashGbp": 0.01
+    },
+    {
+      "t": "2026-08-02T21:00:00Z",
+      "date": "2026-08-02",
+      "valueGbp": 529.82,
+      "value": 529.82,
+      "netDeposits": 999.33,
+      "pnlGbp": -469.51,
+      "totalPnlGbp": -469.51,
+      "dayChangeGbp": 0.0,
+      "cashGbp": 0.01
+    },
+    {
+      "t": "2026-08-03T21:00:00Z",
+      "date": "2026-08-03",
+      "valueGbp": 558.66,
+      "value": 558.66,
+      "netDeposits": 999.33,
+      "pnlGbp": -440.67,
+      "totalPnlGbp": -440.67,
+      "dayChangeGbp": 28.84,
+      "cashGbp": 0.01
+    },
+    {
+      "t": "2026-08-04T21:00:00Z",
+      "date": "2026-08-04",
+      "valueGbp": 614.28,
+      "value": 614.28,
+      "netDeposits": 999.33,
+      "pnlGbp": -385.05,
+      "totalPnlGbp": -385.05,
+      "dayChangeGbp": 55.62,
+      "cashGbp": 0.01
+    },
+    {
+      "t": "2026-08-05T21:00:00Z",
+      "date": "2026-08-05",
+      "valueGbp": 529.72,
+      "value": 529.72,
+      "netDeposits": 999.33,
+      "pnlGbp": -469.61,
+      "totalPnlGbp": -469.61,
+      "dayChangeGbp": -84.56,
+      "cashGbp": 0.01
+    },
+    {
+      "t": "2026-08-06T21:00:00Z",
+      "date": "2026-08-06",
+      "valueGbp": 561.48,
+      "value": 561.48,
+      "netDeposits": 999.33,
+      "pnlGbp": -437.85,
+      "totalPnlGbp": -437.85,
+      "dayChangeGbp": 31.76,
+      "cashGbp": 0.01
+    },
+    {
+      "t": "2026-08-07T21:00:00Z",
+      "date": "2026-08-07",
+      "valueGbp": 696.68,
+      "value": 696.68,
+      "netDeposits": 1044.97,
+      "pnlGbp": -348.29,
+      "totalPnlGbp": -348.29,
+      "dayChangeGbp": 89.56,
+      "cashGbp": 45.65
+    },
+    {
+      "t": "2026-08-08T21:00:00Z",
+      "date": "2026-08-08",
+      "valueGbp": 696.68,
+      "value": 696.68,
+      "netDeposits": 1044.97,
+      "pnlGbp": -348.29,
+      "totalPnlGbp": -348.29,
+      "dayChangeGbp": 0.0,
+      "cashGbp": 45.65
+    },
+    {
+      "t": "2026-08-09T21:00:00Z",
+      "date": "2026-08-09",
+      "valueGbp": 696.68,
+      "value": 696.68,
+      "netDeposits": 1044.97,
+      "pnlGbp": -348.29,
+      "totalPnlGbp": -348.29,
+      "dayChangeGbp": 0.0,
+      "cashGbp": 45.65
+    },
+    {
+      "t": "2026-08-10T21:00:00Z",
+      "date": "2026-08-10",
+      "valueGbp": 721.26,
+      "value": 721.26,
+      "netDeposits": 1044.97,
+      "pnlGbp": -323.71,
+      "totalPnlGbp": -323.71,
+      "dayChangeGbp": 24.58,
+      "cashGbp": 0.19
+    },
+    {
+      "t": "2026-08-11T21:00:00Z",
+      "date": "2026-08-11",
+      "valueGbp": 693.61,
+      "value": 693.61,
+      "netDeposits": 1044.97,
+      "pnlGbp": -351.36,
+      "totalPnlGbp": -351.36,
+      "dayChangeGbp": -27.65,
+      "cashGbp": 0.19
+    },
+    {
+      "t": "2026-08-12T21:00:00Z",
+      "date": "2026-08-12",
+      "valueGbp": 757.53,
+      "value": 757.53,
+      "netDeposits": 1044.97,
+      "pnlGbp": -287.4,
+      "totalPnlGbp": -287.44,
+      "dayChangeGbp": 63.92,
+      "cashGbp": 45.61
+    },
+    {
+      "t": "2026-08-13T21:00:00Z",
+      "date": "2026-08-13",
+      "valueGbp": 688.87,
+      "value": 688.87,
+      "netDeposits": 999.37,
+      "pnlGbp": -310.46,
+      "totalPnlGbp": -310.5,
+      "dayChangeGbp": -23.06,
+      "cashGbp": 0.01
+    },
+    {
+      "t": "2026-08-14T21:00:00Z",
+      "date": "2026-08-14",
+      "valueGbp": 678.69,
+      "value": 678.69,
+      "netDeposits": 999.37,
+      "pnlGbp": 0.0,
+      "totalPnlGbp": -320.68,
+      "dayChangeGbp": -10.18,
+      "cashGbp": 678.69
+    },
+    {
+      "t": "2026-08-15T21:00:00Z",
+      "date": "2026-08-15",
+      "valueGbp": 679.32,
+      "value": 679.32,
+      "netDeposits": 1000.0,
+      "pnlGbp": 0.0,
+      "totalPnlGbp": -320.68,
+      "dayChangeGbp": 0.0,
+      "cashGbp": 679.32
+    },
+    {
+      "t": "2026-08-16T21:00:00Z",
+      "date": "2026-08-16",
+      "valueGbp": 929.32,
+      "value": 929.32,
+      "netDeposits": 1250.0,
+      "pnlGbp": 0.0,
+      "totalPnlGbp": -320.68,
+      "dayChangeGbp": 0.0,
+      "cashGbp": 929.32
+    },
+    {
+      "t": "2026-08-17T21:00:00Z",
+      "date": "2026-08-17",
+      "valueGbp": 924.5,
+      "value": 924.5,
+      "netDeposits": 1250.0,
+      "pnlGbp": -4.82,
+      "totalPnlGbp": -325.5,
+      "dayChangeGbp": -4.82,
+      "cashGbp": 680.66
+    },
+    {
+      "t": "2026-08-18T21:00:00Z",
+      "date": "2026-08-18",
+      "valueGbp": 922.3,
+      "value": 922.3,
+      "netDeposits": 1250.0,
+      "pnlGbp": -7.02,
+      "totalPnlGbp": -327.7,
+      "dayChangeGbp": -2.2,
+      "cashGbp": 680.66
+    },
+    {
+      "t": "2026-08-19T21:00:00Z",
+      "date": "2026-08-19",
+      "valueGbp": 925.81,
+      "value": 925.81,
+      "netDeposits": 1250.0,
+      "pnlGbp": -3.51,
+      "totalPnlGbp": -324.19,
+      "dayChangeGbp": 3.51,
+      "cashGbp": 680.66
+    },
+    {
+      "t": "2026-08-20T21:00:00Z",
+      "date": "2026-08-20",
+      "valueGbp": 925.37,
+      "value": 925.37,
+      "netDeposits": 1250.0,
+      "pnlGbp": -3.95,
+      "totalPnlGbp": -324.63,
+      "dayChangeGbp": -0.44,
+      "cashGbp": 680.66
+    },
+    {
+      "t": "2026-08-21T21:00:00Z",
+      "date": "2026-08-21",
+      "valueGbp": 938.16,
+      "value": 938.16,
+      "netDeposits": 1250.0,
+      "pnlGbp": 8.84,
+      "totalPnlGbp": -311.84,
+      "dayChangeGbp": 12.79,
+      "cashGbp": 680.66
+    },
+    {
+      "t": "2026-08-22T21:00:00Z",
+      "date": "2026-08-22",
+      "valueGbp": 938.16,
+      "value": 938.16,
+      "netDeposits": 1250.0,
+      "pnlGbp": 8.84,
+      "totalPnlGbp": -311.84,
+      "dayChangeGbp": 0.0,
+      "cashGbp": 680.66
+    },
+    {
+      "t": "2026-08-23T21:00:00Z",
+      "date": "2026-08-23",
+      "valueGbp": 938.16,
+      "value": 938.16,
+      "netDeposits": 1250.0,
+      "pnlGbp": 8.84,
+      "totalPnlGbp": -311.84,
+      "dayChangeGbp": 0.0,
+      "cashGbp": 680.66
+    },
+    {
+      "t": "2026-08-24T21:00:00Z",
+      "date": "2026-08-24",
+      "valueGbp": 939.92,
+      "value": 939.92,
+      "netDeposits": 1250.0,
+      "pnlGbp": 10.6,
+      "totalPnlGbp": -310.08,
+      "dayChangeGbp": 1.76,
+      "cashGbp": 0.02
+    },
+    {
+      "t": "2026-08-25T21:00:00Z",
+      "date": "2026-08-25",
+      "valueGbp": 969.11,
+      "value": 969.11,
+      "netDeposits": 1250.0,
+      "pnlGbp": 39.79,
+      "totalPnlGbp": -280.89,
+      "dayChangeGbp": 29.19,
+      "cashGbp": 0.02
+    },
+    {
+      "t": "2026-08-26T21:00:00Z",
+      "date": "2026-08-26",
+      "valueGbp": 976.27,
+      "value": 976.27,
+      "netDeposits": 1250.0,
+      "pnlGbp": 46.95,
+      "totalPnlGbp": -273.73,
+      "dayChangeGbp": 7.16,
+      "cashGbp": 0.02
+    },
+    {
+      "t": "2026-08-27T21:00:00Z",
+      "date": "2026-08-27",
+      "valueGbp": 984.93,
+      "value": 984.93,
+      "netDeposits": 1250.0,
+      "pnlGbp": 58.86,
+      "totalPnlGbp": -265.07,
+      "dayChangeGbp": 8.66,
+      "cashGbp": 46.5
+    },
+    {
+      "t": "2026-08-28T21:00:00Z",
+      "date": "2026-08-28",
+      "valueGbp": 975.7,
+      "value": 975.7,
+      "netDeposits": 1250.0,
+      "pnlGbp": 49.63,
+      "totalPnlGbp": -274.3,
+      "dayChangeGbp": -9.23,
+      "cashGbp": 46.5
+    },
+    {
+      "t": "2026-08-29T21:00:00Z",
+      "date": "2026-08-29",
+      "valueGbp": 1225.7,
+      "value": 1225.7,
+      "netDeposits": 1500.0,
+      "pnlGbp": 49.63,
+      "totalPnlGbp": -274.3,
+      "dayChangeGbp": 0.0,
+      "cashGbp": 296.5
+    },
+    {
+      "t": "2026-08-30T21:00:00Z",
+      "date": "2026-08-30",
+      "valueGbp": 1225.7,
+      "value": 1225.7,
+      "netDeposits": 1500.0,
+      "pnlGbp": 49.63,
+      "totalPnlGbp": -274.3,
+      "dayChangeGbp": 0.0,
+      "cashGbp": 296.5
+    },
+    {
+      "t": "2026-08-31T21:00:00Z",
+      "date": "2026-08-31",
+      "valueGbp": 1237.16,
+      "value": 1237.16,
+      "netDeposits": 1500.0,
+      "pnlGbp": 46.01,
+      "totalPnlGbp": -262.84,
+      "dayChangeGbp": 11.46,
+      "cashGbp": 115.34
+    },
+    {
+      "t": "2026-09-01T21:00:00Z",
+      "date": "2026-09-01",
+      "valueGbp": 1228.19,
+      "value": 1228.19,
+      "netDeposits": 1500.0,
+      "pnlGbp": 37.04,
+      "totalPnlGbp": -271.81,
+      "dayChangeGbp": -8.97,
+      "cashGbp": 0.24
+    },
+    {
+      "t": "2026-09-02T21:00:00Z",
+      "date": "2026-09-02",
+      "valueGbp": 1223.84,
+      "value": 1223.84,
+      "netDeposits": 1500.0,
+      "pnlGbp": 32.69,
+      "totalPnlGbp": -276.16,
+      "dayChangeGbp": -4.35,
+      "cashGbp": 0.24
+    },
+    {
+      "t": "2026-09-03T21:00:00Z",
+      "date": "2026-09-03",
+      "valueGbp": 1259.94,
+      "value": 1259.94,
+      "netDeposits": 1500.0,
+      "pnlGbp": 68.79,
+      "totalPnlGbp": -240.06,
+      "dayChangeGbp": 36.1,
+      "cashGbp": 0.24
+    },
+    {
+      "t": "2026-09-04T21:00:00Z",
+      "date": "2026-09-04",
+      "valueGbp": 1755.99,
+      "value": 1755.99,
+      "netDeposits": 1999.93,
+      "pnlGbp": 64.91,
+      "totalPnlGbp": -243.94,
+      "dayChangeGbp": -3.88,
+      "cashGbp": 0.02
+    },
+    {
+      "t": "2026-09-05T21:00:00Z",
+      "date": "2026-09-05",
+      "valueGbp": 1755.99,
+      "value": 1755.99,
+      "netDeposits": 1999.93,
+      "pnlGbp": 64.91,
+      "totalPnlGbp": -243.94,
+      "dayChangeGbp": 0.0,
+      "cashGbp": 0.02
+    },
+    {
+      "t": "2026-09-06T21:00:00Z",
+      "date": "2026-09-06",
+      "valueGbp": 1755.99,
+      "value": 1755.99,
+      "netDeposits": 1999.93,
+      "pnlGbp": 64.91,
+      "totalPnlGbp": -243.94,
+      "dayChangeGbp": 0.0,
+      "cashGbp": 0.02
+    },
+    {
+      "t": "2026-09-07T21:00:00Z",
+      "date": "2026-09-07",
+      "valueGbp": 1757.89,
+      "value": 1757.89,
+      "netDeposits": 1999.93,
+      "pnlGbp": 66.81,
+      "totalPnlGbp": -242.04,
+      "dayChangeGbp": 1.9,
+      "cashGbp": 0.02
+    },
+    {
+      "t": "2026-09-08T21:00:00Z",
+      "date": "2026-09-08",
+      "valueGbp": 1795.28,
+      "value": 1795.28,
+      "netDeposits": 1999.93,
+      "pnlGbp": 104.2,
+      "totalPnlGbp": -204.65,
+      "dayChangeGbp": 37.39,
+      "cashGbp": 0.02
+    },
+    {
+      "t": "2026-09-09T21:00:00Z",
+      "date": "2026-09-09",
+      "valueGbp": 1756.78,
+      "value": 1756.78,
+      "netDeposits": 1999.93,
+      "pnlGbp": 65.7,
+      "totalPnlGbp": -243.15,
+      "dayChangeGbp": -38.5,
+      "cashGbp": 0.02
+    },
+    {
+      "t": "2026-09-10T21:00:00Z",
+      "date": "2026-09-10",
+      "valueGbp": 1726.35,
+      "value": 1726.35,
+      "netDeposits": 1999.93,
+      "pnlGbp": 35.27,
+      "totalPnlGbp": -273.58,
+      "dayChangeGbp": -30.43,
+      "cashGbp": 0.02
+    },
+    {
+      "t": "2026-09-11T21:00:00Z",
+      "date": "2026-09-11",
+      "valueGbp": 1745.15,
+      "value": 1745.15,
+      "netDeposits": 1999.93,
+      "pnlGbp": 54.07,
+      "totalPnlGbp": -254.78,
+      "dayChangeGbp": 18.8,
+      "cashGbp": 0.02
+    },
+    {
+      "t": "2026-09-12T21:00:00Z",
+      "date": "2026-09-12",
+      "valueGbp": 1745.15,
+      "value": 1745.15,
+      "netDeposits": 1999.93,
+      "pnlGbp": 54.07,
+      "totalPnlGbp": -254.78,
+      "dayChangeGbp": 0.0,
+      "cashGbp": 0.02
+    },
+    {
+      "t": "2026-09-13T21:00:00Z",
+      "date": "2026-09-13",
+      "valueGbp": 1745.15,
+      "value": 1745.15,
+      "netDeposits": 1999.93,
+      "pnlGbp": 54.07,
+      "totalPnlGbp": -254.78,
+      "dayChangeGbp": 0.0,
+      "cashGbp": 0.02
+    },
+    {
+      "t": "2026-09-14T21:00:00Z",
+      "date": "2026-09-14",
+      "valueGbp": 2201.17,
+      "value": 2201.17,
+      "netDeposits": 2499.58,
+      "pnlGbp": 10.44,
+      "totalPnlGbp": -298.41,
+      "dayChangeGbp": -43.63,
+      "cashGbp": 0.03
+    },
+    {
+      "t": "2026-09-15T21:00:00Z",
+      "date": "2026-09-15",
+      "valueGbp": 2138.86,
+      "value": 2138.86,
+      "netDeposits": 2499.58,
+      "pnlGbp": -51.87,
+      "totalPnlGbp": -360.72,
+      "dayChangeGbp": -62.31,
+      "cashGbp": 0.03
+    },
+    {
+      "t": "2026-09-16T21:00:00Z",
+      "date": "2026-09-16",
+      "valueGbp": 2194.02,
+      "value": 2194.02,
+      "netDeposits": 2499.58,
+      "pnlGbp": 3.29,
+      "totalPnlGbp": -305.56,
+      "dayChangeGbp": 55.16,
+      "cashGbp": 0.03
+    },
+    {
+      "t": "2026-09-17T21:00:00Z",
+      "date": "2026-09-17",
+      "valueGbp": 2265.32,
+      "value": 2265.32,
+      "netDeposits": 2499.58,
+      "pnlGbp": 74.59,
+      "totalPnlGbp": -234.26,
+      "dayChangeGbp": 71.3,
+      "cashGbp": 0.03
+    },
+    {
+      "t": "2026-09-18T21:00:00Z",
+      "date": "2026-09-18",
+      "valueGbp": 2289.86,
+      "value": 2289.86,
+      "netDeposits": 2499.58,
+      "pnlGbp": 99.13,
+      "totalPnlGbp": -209.72,
+      "dayChangeGbp": 24.54,
+      "cashGbp": 0.03
+    },
+    {
+      "t": "2026-09-19T21:00:00Z",
+      "date": "2026-09-19",
+      "valueGbp": 2289.86,
+      "value": 2289.86,
+      "netDeposits": 2499.58,
+      "pnlGbp": 99.13,
+      "totalPnlGbp": -209.72,
+      "dayChangeGbp": 0.0,
+      "cashGbp": 0.03
+    },
+    {
+      "t": "2026-09-20T21:00:00Z",
+      "date": "2026-09-20",
+      "valueGbp": 2289.86,
+      "value": 2289.86,
+      "netDeposits": 2499.58,
+      "pnlGbp": 99.13,
+      "totalPnlGbp": -209.72,
+      "dayChangeGbp": 0.0,
+      "cashGbp": 0.03
+    },
+    {
+      "t": "2026-09-21T21:00:00Z",
+      "date": "2026-09-21",
+      "valueGbp": 2313.96,
+      "value": 2313.96,
+      "netDeposits": 2499.58,
+      "pnlGbp": 123.23,
+      "totalPnlGbp": -185.62,
+      "dayChangeGbp": 24.1,
+      "cashGbp": 0.03
+    },
+    {
+      "t": "2026-09-22T21:00:00Z",
+      "date": "2026-09-22",
+      "valueGbp": 2319.77,
+      "value": 2319.77,
+      "netDeposits": 2499.58,
+      "pnlGbp": 129.04,
+      "totalPnlGbp": -179.81,
+      "dayChangeGbp": 5.81,
+      "cashGbp": 0.03
+    },
+    {
+      "t": "2026-09-23T21:00:00Z",
+      "date": "2026-09-23",
+      "valueGbp": 2241.73,
+      "value": 2241.73,
+      "netDeposits": 2499.58,
+      "pnlGbp": 51.0,
+      "totalPnlGbp": -257.85,
+      "dayChangeGbp": -78.04,
+      "cashGbp": 0.03
+    },
+    {
+      "t": "2026-09-24T21:00:00Z",
+      "date": "2026-09-24",
+      "valueGbp": 2232.91,
+      "value": 2232.91,
+      "netDeposits": 2499.58,
+      "pnlGbp": 42.18,
+      "totalPnlGbp": -266.67,
+      "dayChangeGbp": -8.82,
+      "cashGbp": 0.03
+    },
+    {
+      "t": "2026-09-25T21:00:00Z",
+      "date": "2026-09-25",
+      "valueGbp": 2211.76,
+      "value": 2211.76,
+      "netDeposits": 2499.58,
+      "pnlGbp": 11.4,
+      "totalPnlGbp": -287.82,
+      "dayChangeGbp": -21.15,
+      "cashGbp": 516.56
+    },
+    {
+      "t": "2026-09-26T21:00:00Z",
+      "date": "2026-09-26",
+      "valueGbp": 2211.76,
+      "value": 2211.76,
+      "netDeposits": 2499.58,
+      "pnlGbp": 11.4,
+      "totalPnlGbp": -287.82,
+      "dayChangeGbp": 0.0,
+      "cashGbp": 516.56
+    },
+    {
+      "t": "2026-09-27T21:00:00Z",
+      "date": "2026-09-27",
+      "valueGbp": 2211.76,
+      "value": 2211.76,
+      "netDeposits": 2499.58,
+      "pnlGbp": 11.4,
+      "totalPnlGbp": -287.82,
+      "dayChangeGbp": 0.0,
+      "cashGbp": 516.56
+    },
+    {
+      "t": "2026-09-28T21:00:00Z",
+      "date": "2026-09-28",
+      "valueGbp": 2181.5,
+      "value": 2181.5,
+      "netDeposits": 2500.0,
+      "pnlGbp": -19.28,
+      "totalPnlGbp": -318.5,
+      "dayChangeGbp": -30.68,
+      "cashGbp": 1.3
+    },
+    {
+      "t": "2026-09-29T21:00:00Z",
+      "date": "2026-09-29",
+      "valueGbp": 2226.16,
+      "value": 2226.16,
+      "netDeposits": 2500.0,
+      "pnlGbp": 17.59,
+      "totalPnlGbp": -273.84,
+      "dayChangeGbp": 44.66,
+      "cashGbp": 568.34
+    },
+    {
+      "t": "2026-09-30T21:00:00Z",
+      "date": "2026-09-30",
+      "valueGbp": 2732.81,
+      "value": 2732.81,
+      "netDeposits": 3000.0,
+      "pnlGbp": 23.39,
+      "totalPnlGbp": -267.19,
+      "dayChangeGbp": 6.65,
+      "cashGbp": 500.84
+    },
+    {
+      "t": "2026-10-01T21:00:00Z",
+      "date": "2026-10-01",
+      "valueGbp": 2674.55,
+      "value": 2674.55,
+      "netDeposits": 3000.0,
+      "pnlGbp": -34.87,
+      "totalPnlGbp": -325.45,
+      "dayChangeGbp": -58.26,
+      "cashGbp": 3.73
+    },
+    {
+      "t": "2026-10-02T21:00:00Z",
+      "date": "2026-10-02",
+      "valueGbp": 2834.41,
+      "value": 2834.41,
+      "netDeposits": 3000.0,
+      "pnlGbp": 124.99,
+      "totalPnlGbp": -165.59,
+      "dayChangeGbp": 159.86,
+      "cashGbp": -0.02
+    },
+    {
+      "t": "2026-10-03T21:00:00Z",
+      "date": "2026-10-03",
+      "valueGbp": 2834.41,
+      "value": 2834.41,
+      "netDeposits": 3000.0,
+      "pnlGbp": 124.99,
+      "totalPnlGbp": -165.59,
+      "dayChangeGbp": 0.0,
+      "cashGbp": -0.02
+    },
+    {
+      "t": "2026-10-04T21:00:00Z",
+      "date": "2026-10-04",
+      "valueGbp": 2834.41,
+      "value": 2834.41,
+      "netDeposits": 3000.0,
+      "pnlGbp": 124.99,
+      "totalPnlGbp": -165.59,
+      "dayChangeGbp": 0.0,
+      "cashGbp": -0.02
+    },
+    {
+      "t": "2026-10-05T21:00:00Z",
+      "date": "2026-10-05",
+      "valueGbp": 3472.87,
+      "value": 3472.87,
+      "netDeposits": 3500.0,
+      "pnlGbp": 263.45,
+      "totalPnlGbp": -27.13,
+      "dayChangeGbp": 138.46,
+      "cashGbp": -0.01
+    },
+    {
+      "t": "2026-10-06T21:00:00Z",
+      "date": "2026-10-06",
+      "valueGbp": 3495.72,
+      "value": 3495.72,
+      "netDeposits": 3500.0,
+      "pnlGbp": 286.3,
+      "totalPnlGbp": -4.28,
+      "dayChangeGbp": 22.85,
+      "cashGbp": -0.01
+    },
+    {
+      "t": "2026-10-07T21:00:00Z",
+      "date": "2026-10-07",
+      "valueGbp": 3391.57,
+      "value": 3391.57,
+      "netDeposits": 3500.0,
+      "pnlGbp": 182.15,
+      "totalPnlGbp": -108.43,
+      "dayChangeGbp": -104.15,
+      "cashGbp": -0.01
+    },
+    {
+      "t": "2026-10-08T21:00:00Z",
+      "date": "2026-10-08",
+      "valueGbp": 3273.78,
+      "value": 3273.78,
+      "netDeposits": 3500.0,
+      "pnlGbp": 64.36,
+      "totalPnlGbp": -226.22,
+      "dayChangeGbp": -117.79,
+      "cashGbp": -0.01
+    },
+    {
+      "t": "2026-10-09T21:00:00Z",
+      "date": "2026-10-09",
+      "valueGbp": 3789.43,
+      "value": 3789.43,
+      "netDeposits": 4000.0,
+      "pnlGbp": 80.01,
+      "totalPnlGbp": -210.57,
+      "dayChangeGbp": 15.65,
+      "cashGbp": 0.83
+    },
+    {
+      "t": "2026-10-10T21:00:00Z",
+      "date": "2026-10-10",
+      "valueGbp": 3789.43,
+      "value": 3789.43,
+      "netDeposits": 4000.0,
+      "pnlGbp": 80.01,
+      "totalPnlGbp": -210.57,
+      "dayChangeGbp": 0.0,
+      "cashGbp": 0.83
+    },
+    {
+      "t": "2026-10-11T21:00:00Z",
+      "date": "2026-10-11",
+      "valueGbp": 3789.43,
+      "value": 3789.43,
+      "netDeposits": 4000.0,
+      "pnlGbp": 80.01,
+      "totalPnlGbp": -210.57,
+      "dayChangeGbp": 0.0,
+      "cashGbp": 0.83
+    },
+    {
+      "t": "2026-10-12T21:00:00Z",
+      "date": "2026-10-12",
+      "valueGbp": 3766.3,
+      "value": 3766.3,
+      "netDeposits": 4000.0,
+      "pnlGbp": 74.1,
+      "totalPnlGbp": -233.7,
+      "dayChangeGbp": -23.13,
+      "cashGbp": -0.01
+    },
+    {
+      "t": "2026-10-13T21:00:00Z",
+      "date": "2026-10-13",
+      "valueGbp": 3641.17,
+      "value": 3641.17,
+      "netDeposits": 4000.0,
+      "pnlGbp": -51.03,
+      "totalPnlGbp": -358.83,
+      "dayChangeGbp": -125.13,
+      "cashGbp": -0.01
+    },
+    {
+      "t": "2026-10-14T21:00:00Z",
+      "date": "2026-10-14",
+      "valueGbp": 3508.95,
+      "value": 3508.95,
+      "netDeposits": 4000.0,
+      "pnlGbp": -183.25,
+      "totalPnlGbp": -491.05,
+      "dayChangeGbp": -132.22,
+      "cashGbp": -0.01
+    },
+    {
+      "t": "2026-10-15T21:00:00Z",
+      "date": "2026-10-15",
+      "valueGbp": 3971.93,
+      "value": 3971.93,
+      "netDeposits": 4500.0,
+      "pnlGbp": -220.27,
+      "totalPnlGbp": -528.07,
+      "dayChangeGbp": -37.02,
+      "cashGbp": 0.83
+    },
+    {
+      "t": "2026-10-16T21:00:00Z",
+      "date": "2026-10-16",
+      "valueGbp": 3853.21,
+      "value": 3853.21,
+      "netDeposits": 4500.0,
+      "pnlGbp": -338.99,
+      "totalPnlGbp": -646.79,
+      "dayChangeGbp": -118.72,
+      "cashGbp": 0.83
+    },
+    {
+      "t": "2026-10-17T21:00:00Z",
+      "date": "2026-10-17",
+      "valueGbp": 3853.21,
+      "value": 3853.21,
+      "netDeposits": 4500.0,
+      "pnlGbp": -338.99,
+      "totalPnlGbp": -646.79,
+      "dayChangeGbp": 0.0,
+      "cashGbp": 0.83
+    },
+    {
+      "t": "2026-10-18T21:00:00Z",
+      "date": "2026-10-18",
+      "valueGbp": 3853.21,
+      "value": 3853.21,
+      "netDeposits": 4500.0,
+      "pnlGbp": -338.99,
+      "totalPnlGbp": -646.79,
+      "dayChangeGbp": 0.0,
+      "cashGbp": 0.83
+    },
+    {
+      "t": "2026-10-19T21:00:00Z",
+      "date": "2026-10-19",
+      "valueGbp": 3894.42,
+      "value": 3894.42,
+      "netDeposits": 4500.0,
+      "pnlGbp": -297.78,
+      "totalPnlGbp": -605.58,
+      "dayChangeGbp": 41.21,
+      "cashGbp": 0.83
+    },
+    {
+      "t": "2026-10-20T21:00:00Z",
+      "date": "2026-10-20",
+      "valueGbp": 3895.15,
+      "value": 3895.15,
+      "netDeposits": 4500.0,
+      "pnlGbp": -189.13,
+      "totalPnlGbp": -604.85,
+      "dayChangeGbp": 0.73,
+      "cashGbp": 635.39
+    },
+    {
+      "t": "2026-10-21T21:00:00Z",
+      "date": "2026-10-21",
+      "valueGbp": 4067.36,
+      "value": 4067.36,
+      "netDeposits": 4500.0,
+      "pnlGbp": -16.92,
+      "totalPnlGbp": -432.64,
+      "dayChangeGbp": 172.21,
+      "cashGbp": -0.03
+    },
+    {
+      "t": "2026-10-22T21:00:00Z",
+      "date": "2026-10-22",
+      "valueGbp": 3772.52,
+      "value": 3772.52,
+      "netDeposits": 4500.0,
+      "pnlGbp": -263.82,
+      "totalPnlGbp": -727.48,
+      "dayChangeGbp": -294.84,
+      "cashGbp": 1080.67
+    },
+    {
+      "t": "2026-10-23T21:00:00Z",
+      "date": "2026-10-23",
+      "valueGbp": 3803.88,
+      "value": 3803.88,
+      "netDeposits": 4500.0,
+      "pnlGbp": -232.46,
+      "totalPnlGbp": -696.12,
+      "dayChangeGbp": 31.36,
+      "cashGbp": 1080.67
+    },
+    {
+      "t": "2026-10-24T21:00:00Z",
+      "date": "2026-10-24",
+      "valueGbp": 3803.88,
+      "value": 3803.88,
+      "netDeposits": 4500.0,
+      "pnlGbp": -232.46,
+      "totalPnlGbp": -696.12,
+      "dayChangeGbp": 0.0,
+      "cashGbp": 1080.67
+    },
+    {
+      "t": "2026-10-25T21:00:00Z",
+      "date": "2026-10-25",
+      "valueGbp": 3803.88,
+      "value": 3803.88,
+      "netDeposits": 4500.0,
+      "pnlGbp": -232.46,
+      "totalPnlGbp": -696.12,
+      "dayChangeGbp": 0.0,
+      "cashGbp": 1080.67
+    },
+    {
+      "t": "2026-10-26T21:00:00Z",
+      "date": "2026-10-26",
+      "valueGbp": 3796.2,
+      "value": 3796.2,
+      "netDeposits": 4500.0,
+      "pnlGbp": -240.14,
+      "totalPnlGbp": -703.8,
+      "dayChangeGbp": -7.68,
+      "cashGbp": -0.03
+    },
+    {
+      "t": "2026-10-27T21:00:00Z",
+      "date": "2026-10-27",
+      "valueGbp": 3875.36,
+      "value": 3875.36,
+      "netDeposits": 4500.0,
+      "pnlGbp": -160.98,
+      "totalPnlGbp": -624.64,
+      "dayChangeGbp": 79.16,
+      "cashGbp": -0.03
+    },
+    {
+      "t": "2026-10-28T21:00:00Z",
+      "date": "2026-10-28",
+      "valueGbp": 3841.72,
+      "value": 3841.72,
+      "netDeposits": 4500.0,
+      "pnlGbp": -194.62,
+      "totalPnlGbp": -658.28,
+      "dayChangeGbp": -33.64,
+      "cashGbp": -0.03
+    },
+    {
+      "t": "2026-10-29T21:00:00Z",
+      "date": "2026-10-29",
+      "valueGbp": 4277.17,
+      "value": 4277.17,
+      "netDeposits": 5000.0,
+      "pnlGbp": -259.17,
+      "totalPnlGbp": -722.83,
+      "dayChangeGbp": -64.55,
+      "cashGbp": -0.02
+    },
+    {
+      "t": "2026-10-30T21:00:00Z",
+      "date": "2026-10-30",
+      "valueGbp": 3990.57,
+      "value": 3990.57,
+      "netDeposits": 5000.0,
+      "pnlGbp": -545.77,
+      "totalPnlGbp": -1009.43,
+      "dayChangeGbp": -286.6,
+      "cashGbp": -0.02
+    },
+    {
+      "t": "2026-10-31T21:00:00Z",
+      "date": "2026-10-31",
+      "valueGbp": 3990.57,
+      "value": 3990.57,
+      "netDeposits": 5000.0,
+      "pnlGbp": -545.77,
+      "totalPnlGbp": -1009.43,
+      "dayChangeGbp": 0.0,
+      "cashGbp": -0.02
+    },
+    {
+      "t": "2026-11-01T21:00:00Z",
+      "date": "2026-11-01",
+      "valueGbp": 3990.57,
+      "value": 3990.57,
+      "netDeposits": 5000.0,
+      "pnlGbp": -545.77,
+      "totalPnlGbp": -1009.43,
+      "dayChangeGbp": 0.0,
+      "cashGbp": -0.02
+    },
+    {
+      "t": "2026-11-02T21:00:00Z",
+      "date": "2026-11-02",
+      "valueGbp": 3977.75,
+      "value": 3977.75,
+      "netDeposits": 5000.0,
+      "pnlGbp": -554.6,
+      "totalPnlGbp": -1022.25,
+      "dayChangeGbp": -12.82,
+      "cashGbp": 250.67
+    },
+    {
+      "t": "2026-11-03T21:00:00Z",
+      "date": "2026-11-03",
+      "valueGbp": 4119.11,
+      "value": 4119.11,
+      "netDeposits": 5000.0,
+      "pnlGbp": -413.24,
+      "totalPnlGbp": -880.89,
+      "dayChangeGbp": 141.36,
+      "cashGbp": 250.67
+    },
+    {
+      "t": "2026-11-04T21:00:00Z",
+      "date": "2026-11-04",
+      "valueGbp": 3941.93,
+      "value": 3941.93,
+      "netDeposits": 5000.0,
+      "pnlGbp": -590.42,
+      "totalPnlGbp": -1058.07,
+      "dayChangeGbp": -177.18,
+      "cashGbp": -0.01
+    },
+    {
+      "t": "2026-11-05T21:00:00Z",
+      "date": "2026-11-05",
+      "valueGbp": 3561.7,
+      "value": 3561.7,
+      "netDeposits": 5000.0,
+      "pnlGbp": -970.65,
+      "totalPnlGbp": -1438.3,
+      "dayChangeGbp": -380.23,
+      "cashGbp": -0.01
+    },
+    {
+      "t": "2026-11-06T21:00:00Z",
+      "date": "2026-11-06",
+      "valueGbp": 3890.82,
+      "value": 3890.82,
+      "netDeposits": 5000.0,
+      "pnlGbp": -641.53,
+      "totalPnlGbp": -1109.18,
+      "dayChangeGbp": 329.12,
+      "cashGbp": -0.01
+    },
+    {
+      "t": "2026-11-07T21:00:00Z",
+      "date": "2026-11-07",
+      "valueGbp": 3890.82,
+      "value": 3890.82,
+      "netDeposits": 5000.0,
+      "pnlGbp": -641.53,
+      "totalPnlGbp": -1109.18,
+      "dayChangeGbp": 0.0,
+      "cashGbp": -0.01
+    },
+    {
+      "t": "2026-11-08T21:00:00Z",
+      "date": "2026-11-08",
+      "valueGbp": 3890.82,
+      "value": 3890.82,
+      "netDeposits": 5000.0,
+      "pnlGbp": -641.53,
+      "totalPnlGbp": -1109.18,
+      "dayChangeGbp": 0.0,
+      "cashGbp": -0.01
+    },
+    {
+      "t": "2026-11-09T21:00:00Z",
+      "date": "2026-11-09",
+      "valueGbp": 4134.98,
+      "value": 4134.98,
+      "netDeposits": 5000.0,
+      "pnlGbp": -397.37,
+      "totalPnlGbp": -865.02,
+      "dayChangeGbp": 244.16,
+      "cashGbp": -0.01
+    },
+    {
+      "t": "2026-11-10T21:00:00Z",
+      "date": "2026-11-10",
+      "valueGbp": 4110.45,
+      "value": 4110.45,
+      "netDeposits": 5000.0,
+      "pnlGbp": -421.9,
+      "totalPnlGbp": -889.55,
+      "dayChangeGbp": -24.53,
+      "cashGbp": -0.01
+    },
+    {
+      "t": "2026-11-11T21:00:00Z",
+      "date": "2026-11-11",
+      "valueGbp": 4072.26,
+      "value": 4072.26,
+      "netDeposits": 5000.0,
+      "pnlGbp": -460.09,
+      "totalPnlGbp": -927.74,
+      "dayChangeGbp": -38.19,
+      "cashGbp": -0.01
+    },
+    {
+      "t": "2026-11-12T21:00:00Z",
+      "date": "2026-11-12",
+      "valueGbp": 4074.2,
+      "value": 4074.2,
+      "netDeposits": 5000.0,
+      "pnlGbp": -458.15,
+      "totalPnlGbp": -925.8,
+      "dayChangeGbp": 1.94,
+      "cashGbp": -0.01
+    },
+    {
+      "t": "2026-11-13T21:00:00Z",
+      "date": "2026-11-13",
+      "valueGbp": 4050.52,
+      "value": 4050.52,
+      "netDeposits": 5000.0,
+      "pnlGbp": -481.83,
+      "totalPnlGbp": -949.48,
+      "dayChangeGbp": -23.68,
+      "cashGbp": -0.01
+    },
+    {
+      "t": "2026-11-14T21:00:00Z",
+      "date": "2026-11-14",
+      "valueGbp": 4050.52,
+      "value": 4050.52,
+      "netDeposits": 5000.0,
+      "pnlGbp": -481.83,
+      "totalPnlGbp": -949.48,
+      "dayChangeGbp": 0.0,
+      "cashGbp": -0.01
+    },
+    {
+      "t": "2026-11-15T21:00:00Z",
+      "date": "2026-11-15",
+      "valueGbp": 4050.52,
+      "value": 4050.52,
+      "netDeposits": 5000.0,
+      "pnlGbp": -481.83,
+      "totalPnlGbp": -949.48,
+      "dayChangeGbp": 0.0,
+      "cashGbp": -0.01
+    },
+    {
+      "t": "2026-11-16T21:00:00Z",
+      "date": "2026-11-16",
+      "valueGbp": 3965.43,
+      "value": 3965.43,
+      "netDeposits": 5000.0,
+      "pnlGbp": -566.92,
+      "totalPnlGbp": -1034.57,
+      "dayChangeGbp": -85.09,
+      "cashGbp": -0.01
+    },
+    {
+      "t": "2026-11-17T21:00:00Z",
+      "date": "2026-11-17",
+      "valueGbp": 7146.1,
+      "value": 7146.1,
+      "netDeposits": 8029.09,
+      "pnlGbp": -415.34,
+      "totalPnlGbp": -882.99,
+      "dayChangeGbp": 151.58,
+      "cashGbp": 0.01
+    },
+    {
+      "t": "2026-11-18T21:00:00Z",
+      "date": "2026-11-18",
+      "valueGbp": 7079.96,
+      "value": 7079.96,
+      "netDeposits": 8029.09,
+      "pnlGbp": -481.48,
+      "totalPnlGbp": -949.13,
+      "dayChangeGbp": -66.14,
+      "cashGbp": 0.01
+    },
+    {
+      "t": "2026-11-19T21:00:00Z",
+      "date": "2026-11-19",
+      "valueGbp": 13726.79,
+      "value": 13726.79,
+      "netDeposits": 15000.0,
+      "pnlGbp": -805.56,
+      "totalPnlGbp": -1273.21,
+      "dayChangeGbp": -324.08,
+      "cashGbp": 2000.65
+    },
+    {
+      "t": "2026-11-20T21:00:00Z",
+      "date": "2026-11-20",
+      "valueGbp": 12552.92,
+      "value": 12552.92,
+      "netDeposits": 15000.0,
+      "pnlGbp": -1979.43,
+      "totalPnlGbp": -2447.08,
+      "dayChangeGbp": -1173.87,
+      "cashGbp": 2000.65
+    },
+    {
+      "t": "2026-11-21T21:00:00Z",
+      "date": "2026-11-21",
+      "valueGbp": 12552.92,
+      "value": 12552.92,
+      "netDeposits": 15000.0,
+      "pnlGbp": -1979.43,
+      "totalPnlGbp": -2447.08,
+      "dayChangeGbp": 0.0,
+      "cashGbp": 2000.65
+    },
+    {
+      "t": "2026-11-22T21:00:00Z",
+      "date": "2026-11-22",
+      "valueGbp": 12552.92,
+      "value": 12552.92,
+      "netDeposits": 15000.0,
+      "pnlGbp": -1979.43,
+      "totalPnlGbp": -2447.08,
+      "dayChangeGbp": 0.0,
+      "cashGbp": 2000.65
+    },
+    {
+      "t": "2026-11-23T21:00:00Z",
+      "date": "2026-11-23",
+      "valueGbp": 14153.52,
+      "value": 14153.52,
+      "netDeposits": 15000.0,
+      "pnlGbp": -378.83,
+      "totalPnlGbp": -846.48,
+      "dayChangeGbp": 1600.6,
+      "cashGbp": 2000.65
+    },
+    {
+      "t": "2026-11-24T21:00:00Z",
+      "date": "2026-11-24",
+      "valueGbp": 13548.8,
+      "value": 13548.8,
+      "netDeposits": 15000.0,
+      "pnlGbp": -983.55,
+      "totalPnlGbp": -1451.2,
+      "dayChangeGbp": -604.72,
+      "cashGbp": 0.02
+    },
+    {
+      "t": "2026-11-25T21:00:00Z",
+      "date": "2026-11-25",
+      "valueGbp": 15573.63,
+      "value": 15573.63,
+      "netDeposits": 17000.0,
+      "pnlGbp": -958.72,
+      "totalPnlGbp": -1426.37,
+      "dayChangeGbp": 24.83,
+      "cashGbp": 0.74
+    },
+    {
+      "t": "2026-11-26T21:00:00Z",
+      "date": "2026-11-26",
+      "valueGbp": 15572.2,
+      "value": 15572.2,
+      "netDeposits": 17000.0,
+      "pnlGbp": -960.15,
+      "totalPnlGbp": -1427.8,
+      "dayChangeGbp": -1.43,
+      "cashGbp": 0.74
+    },
+    {
+      "t": "2026-11-27T21:00:00Z",
+      "date": "2026-11-27",
+      "valueGbp": 16142.71,
+      "value": 16142.71,
+      "netDeposits": 17000.0,
+      "pnlGbp": -389.64,
+      "totalPnlGbp": -857.29,
+      "dayChangeGbp": 570.51,
+      "cashGbp": 0.74
+    },
+    {
+      "t": "2026-11-28T21:00:00Z",
+      "date": "2026-11-28",
+      "valueGbp": 16142.71,
+      "value": 16142.71,
+      "netDeposits": 17000.0,
+      "pnlGbp": -389.64,
+      "totalPnlGbp": -857.29,
+      "dayChangeGbp": 0.0,
+      "cashGbp": 0.74
+    },
+    {
+      "t": "2026-11-29T21:00:00Z",
+      "date": "2026-11-29",
+      "valueGbp": 16142.71,
+      "value": 16142.71,
+      "netDeposits": 17000.0,
+      "pnlGbp": -389.64,
+      "totalPnlGbp": -857.29,
+      "dayChangeGbp": 0.0,
+      "cashGbp": 0.74
+    },
+    {
+      "t": "2026-11-30T21:00:00Z",
+      "date": "2026-11-30",
+      "valueGbp": 16591.23,
+      "value": 16591.23,
+      "netDeposits": 17000.0,
+      "pnlGbp": 58.88,
+      "totalPnlGbp": -408.77,
+      "dayChangeGbp": 448.52,
+      "cashGbp": 0.74
+    },
+    {
+      "t": "2026-12-01T21:00:00Z",
+      "date": "2026-12-01",
+      "valueGbp": 16773.12,
+      "value": 16773.12,
+      "netDeposits": 17000.0,
+      "pnlGbp": 240.77,
+      "totalPnlGbp": -226.88,
+      "dayChangeGbp": 181.89,
+      "cashGbp": 0.74
+    },
+    {
+      "t": "2026-12-02T21:00:00Z",
+      "date": "2026-12-02",
+      "valueGbp": 16837.09,
+      "value": 16837.09,
+      "netDeposits": 17000.0,
+      "pnlGbp": 304.74,
+      "totalPnlGbp": -162.91,
+      "dayChangeGbp": 63.97,
+      "cashGbp": 0.74
+    },
+    {
+      "t": "2026-12-03T21:00:00Z",
+      "date": "2026-12-03",
+      "valueGbp": 16698.49,
+      "value": 16698.49,
+      "netDeposits": 17000.0,
+      "pnlGbp": 166.14,
+      "totalPnlGbp": -301.51,
+      "dayChangeGbp": -138.6,
+      "cashGbp": 0.74
+    },
+    {
+      "t": "2026-12-04T21:00:00Z",
+      "date": "2026-12-04",
+      "valueGbp": 15804.2,
+      "value": 15804.2,
+      "netDeposits": 17000.0,
+      "pnlGbp": -728.15,
+      "totalPnlGbp": -1195.8,
+      "dayChangeGbp": -894.29,
+      "cashGbp": 0.74
+    },
+    {
+      "t": "2026-12-05T21:00:00Z",
+      "date": "2026-12-05",
+      "valueGbp": 15804.2,
+      "value": 15804.2,
+      "netDeposits": 17000.0,
+      "pnlGbp": -728.15,
+      "totalPnlGbp": -1195.8,
+      "dayChangeGbp": 0.0,
+      "cashGbp": 0.74
+    },
+    {
+      "t": "2026-12-06T21:00:00Z",
+      "date": "2026-12-06",
+      "valueGbp": 15804.2,
+      "value": 15804.2,
+      "netDeposits": 17000.0,
+      "pnlGbp": -728.15,
+      "totalPnlGbp": -1195.8,
+      "dayChangeGbp": 0.0,
+      "cashGbp": 0.74
+    },
+    {
+      "t": "2026-12-07T21:00:00Z",
+      "date": "2026-12-07",
+      "valueGbp": 16184.59,
+      "value": 16184.59,
+      "netDeposits": 18000.0,
+      "pnlGbp": -1347.76,
+      "totalPnlGbp": -1815.41,
+      "dayChangeGbp": -619.61,
+      "cashGbp": 1000.74
+    },
+    {
+      "t": "2026-12-08T21:00:00Z",
+      "date": "2026-12-08",
+      "valueGbp": 16699.73,
+      "value": 16699.73,
+      "netDeposits": 18000.0,
+      "pnlGbp": -832.62,
+      "totalPnlGbp": -1300.27,
+      "dayChangeGbp": 515.14,
+      "cashGbp": 1000.74
+    },
+    {
+      "t": "2026-12-09T21:00:00Z",
+      "date": "2026-12-09",
+      "valueGbp": 17037.26,
+      "value": 17037.26,
+      "netDeposits": 18000.0,
+      "pnlGbp": -495.09,
+      "totalPnlGbp": -962.74,
+      "dayChangeGbp": 337.53,
+      "cashGbp": 0.07
+    },
+    {
+      "t": "2026-12-10T21:00:00Z",
+      "date": "2026-12-10",
+      "valueGbp": 16780.91,
+      "value": 16780.91,
+      "netDeposits": 18000.0,
+      "pnlGbp": -751.44,
+      "totalPnlGbp": -1219.09,
+      "dayChangeGbp": -256.35,
+      "cashGbp": 0.07
+    },
+    {
+      "t": "2026-12-11T21:00:00Z",
+      "date": "2026-12-11",
+      "valueGbp": 18504.32,
+      "value": 18504.32,
+      "netDeposits": 19000.0,
+      "pnlGbp": -28.03,
+      "totalPnlGbp": -495.68,
+      "dayChangeGbp": 723.41,
+      "cashGbp": 0.08
+    },
+    {
+      "t": "2026-12-12T21:00:00Z",
+      "date": "2026-12-12",
+      "valueGbp": 18504.32,
+      "value": 18504.32,
+      "netDeposits": 19000.0,
+      "pnlGbp": -28.03,
+      "totalPnlGbp": -495.68,
+      "dayChangeGbp": 0.0,
+      "cashGbp": 0.08
     }
   ]
 }
