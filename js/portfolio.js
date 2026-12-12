@@ -403,6 +403,115 @@ export function priceSeries(quote, range, today) {
   return selectSeries(daily, intraday, range, today);
 }
 
+const HOUR_MS = 60 * 60 * 1000;
+const DAY_MS = 24 * HOUR_MS;
+
+/** Milliseconds for a daily date or an intraday timestamp. */
+export function pointTime(stamp) {
+  if (typeof stamp === "number" && Number.isFinite(stamp)) return stamp;
+  const text = String(stamp || "");
+  if (/^\d{4}-\d{2}-\d{2}$/.test(text)) {
+    const [year, month, day] = text.split("-").map(Number);
+    return Date.UTC(year, month - 1, day);
+  }
+  const ms = new Date(text).getTime();
+  return Number.isNaN(ms) ? null : ms;
+}
+
+function thinMarks(marks, maxTicks) {
+  if (marks.length <= maxTicks) return marks;
+  const stride = Math.ceil(marks.length / maxTicks);
+  return marks.filter((_, index) => index % stride === 0);
+}
+
+/**
+ * X-axis instants inside [minMs, maxMs]. 1D uses whole hours. 1M uses Mondays.
+ * Longer ranges use the first of each month. Every returned instant is one of those boundaries.
+ */
+export function axisBoundaries(minMs, maxMs, range, maxTicks = 6) {
+  if (!Number.isFinite(minMs) || !Number.isFinite(maxMs) || maxMs < minMs) return [];
+  const limit = Math.max(2, maxTicks);
+  if (range === "1D") {
+    const start = Math.ceil(minMs / HOUR_MS) * HOUR_MS;
+    const hours = [];
+    for (let time = start; time <= maxMs; time += HOUR_MS) hours.push(time);
+    return thinMarks(hours, limit);
+  }
+  if (range === "1M") {
+    const day = new Date(minMs);
+    let cursor = Date.UTC(day.getUTCFullYear(), day.getUTCMonth(), day.getUTCDate());
+    const untilMonday = (1 - new Date(cursor).getUTCDay() + 7) % 7;
+    cursor += untilMonday * DAY_MS;
+    if (cursor < minMs) cursor += 7 * DAY_MS;
+    const weeks = [];
+    for (let time = cursor; time <= maxMs; time += 7 * DAY_MS) weeks.push(time);
+    return thinMarks(weeks, limit);
+  }
+  const first = new Date(minMs);
+  let cursor = Date.UTC(first.getUTCFullYear(), first.getUTCMonth(), 1);
+  if (cursor < minMs) cursor = Date.UTC(first.getUTCFullYear(), first.getUTCMonth() + 1, 1);
+  const months = [];
+  while (cursor <= maxMs) {
+    months.push(cursor);
+    const point = new Date(cursor);
+    cursor = Date.UTC(point.getUTCFullYear(), point.getUTCMonth() + 1, 1);
+  }
+  return thinMarks(months, limit);
+}
+
+/** Value of a sorted series at timeMs, linearly between the surrounding points. */
+export function interpolateValue(points, timeMs) {
+  const series = [];
+  for (const point of points || []) {
+    const x = pointTime(point.t ?? point.x);
+    const y = Number(point.v ?? point.y);
+    if (x == null || !Number.isFinite(y)) continue;
+    series.push({ x, y });
+  }
+  series.sort((a, b) => a.x - b.x);
+  if (!series.length || !Number.isFinite(timeMs)) return null;
+  if (timeMs <= series[0].x) return series[0].y;
+  const last = series[series.length - 1];
+  if (timeMs >= last.x) return last.y;
+  let lo = 0;
+  let hi = series.length - 1;
+  while (hi - lo > 1) {
+    const mid = (lo + hi) >> 1;
+    if (series[mid].x <= timeMs) lo = mid;
+    else hi = mid;
+  }
+  const left = series[lo];
+  const right = series[hi];
+  const span = right.x - left.x;
+  if (span === 0) return left.y;
+  const weight = (timeMs - left.x) / span;
+  return left.y + weight * (right.y - left.y);
+}
+
+/** Compact sterling for chart dots, such as £18.5k. */
+export function formatCompactGbp(value) {
+  if (!Number.isFinite(value)) return "";
+  const sign = value < 0 ? "−" : "";
+  const abs = Math.abs(value);
+  if (abs >= 1000) {
+    const thousands = abs / 1000;
+    const digits = thousands >= 100 ? 0 : 1;
+    const body = thousands.toFixed(digits).replace(/\.0$/, "");
+    return `${sign}£${body}k`;
+  }
+  return `${sign}£${Math.round(abs)}`;
+}
+
+/** Fraction move in the pound. Uses changePct when the file has it. */
+export function fxChangePct(fx) {
+  const stored = Number(fx?.changePct);
+  if (fx && fx.changePct != null && Number.isFinite(stored)) return stored;
+  const latest = Number(fx?.gbpUsd);
+  const previous = Number(fx?.previousClose);
+  if (!Number.isFinite(latest) || !Number.isFinite(previous) || previous === 0) return null;
+  return (latest - previous) / previous;
+}
+
 const gbpFormat = new Intl.NumberFormat("en-GB", {
   style: "currency",
   currency: "GBP",

@@ -6,7 +6,11 @@ import {
   buildPortfolioDaily,
   formatPct,
   formatSignedGbp,
+  axisBoundaries,
+  formatCompactGbp,
+  fxChangePct,
   historySeries,
+  interpolateValue,
   londonDate,
   netDepositsOf,
   profitVersusDeposits,
@@ -227,6 +231,40 @@ test("3M and All slice the recorded history", () => {
   );
   assert.deepEqual(selectSeries(daily, [], "3M", "2026-12-12").map((point) => point.t), ["2026-12-01"]);
   assert.equal(selectSeries(daily, [], "All", "2026-12-12")[0].d, 1);
+});
+
+test("chart ticks land on hours, Mondays, and month starts", () => {
+  const min = Date.parse("2026-12-11T14:35:00Z");
+  const max = Date.parse("2026-12-11T21:05:00Z");
+  const hours = axisBoundaries(min, max, "1D", 8);
+  assert.equal(hours[0], Date.parse("2026-12-11T15:00:00Z"));
+  assert.ok(hours.at(-1) <= max);
+  for (const ms of hours) {
+    assert.equal(new Date(ms).getUTCMinutes(), 0);
+    assert.equal(new Date(ms).getUTCSeconds(), 0);
+    assert.ok(ms >= min && ms <= max);
+  }
+  const weeks = axisBoundaries(Date.UTC(2026, 10, 12), Date.UTC(2026, 11, 12), "1M", 8);
+  assert.ok(weeks.length >= 3);
+  for (const ms of weeks) assert.equal(new Date(ms).getUTCDay(), 1);
+  const months = axisBoundaries(Date.UTC(2026, 5, 16), Date.UTC(2026, 11, 12), "All", 8);
+  assert.equal(new Date(months[0]).toISOString().slice(0, 10), "2026-07-01");
+  for (const ms of months) assert.equal(new Date(ms).getUTCDate(), 1);
+});
+
+test("a chart dot uses the value interpolated at the tick", () => {
+  const value = interpolateValue(
+    [
+      { t: "2026-12-11T14:00:00Z", v: 100 },
+      { t: "2026-12-11T16:00:00Z", v: 300 },
+    ],
+    Date.parse("2026-12-11T15:00:00Z"),
+  );
+  assert.equal(value, 200);
+  assert.equal(formatCompactGbp(18504), "£18.5k");
+  assert.equal(formatCompactGbp(1037.6), "£1k");
+  assert.ok(Math.abs(fxChangePct({ gbpUsd: 1.1, previousClose: 1 }) - 0.1) < 1e-12);
+  assert.equal(fxChangePct({ changePct: -0.02, gbpUsd: 1, previousClose: 2 }), -0.02);
 });
 
 test("London dates and gain/loss formatting", () => {

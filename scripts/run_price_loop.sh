@@ -34,7 +34,7 @@ run_update() {
     echo "Price fetch failed. Will try again next pass."
     return 0
   fi
-  git add -- data/prices.json data/history/value.json
+  git add -- data/prices.json data/history/value.json data/history/fx.json
   if git diff --cached --quiet; then
     echo "No price changes to commit."
     return 0

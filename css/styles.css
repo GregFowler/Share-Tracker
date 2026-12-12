@@ -107,7 +107,7 @@ h1 {
   font-variant-numeric: tabular-nums;
 }
 
-.hint, .footnote, .disclaimer, .name, .updated-kicker, .updated-note {
+.hint, .footnote, .name, .updated-kicker, .updated-note {
   color: var(--muted);
 }
 
@@ -292,13 +292,11 @@ h1 {
   background: transparent;
 }
 
-.footnote, .disclaimer {
+.footnote {
   margin: 0;
   font-size: clamp(0.6rem, min(0.7vw, 1.25vh), 0.75rem);
   line-height: 1.3;
 }
-
-.disclaimer { opacity: 0.85; }
 
 .holdings {
   display: grid;
@@ -391,6 +389,56 @@ h1 {
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
+}
+
+.fig {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.28em;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.fig-label {
+  color: var(--muted);
+  font-size: clamp(0.52rem, min(0.58vw, 1.05vh), 0.66rem);
+  font-weight: 650;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  line-height: 1;
+}
+
+.fig-value { font-variant-numeric: tabular-nums; }
+
+.fx-panel {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 1px;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  padding: 2px 4px 2px 0;
+}
+
+.fx-rate,
+.fx-change {
+  margin: 0;
+  font-size: clamp(0.62rem, min(0.72vw, 1.3vh), 0.8rem);
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.15;
+  white-space: nowrap;
+}
+
+.fx-spark {
+  flex: 1 1 auto;
+  min-height: 22px;
+  height: auto;
+}
+
+.tile:has(.fx-panel) {
+  grid-template-columns: minmax(0, 1fr) minmax(104px, 0.95fr);
 }
 
 .tile-meta {
@@ -599,6 +647,10 @@ dialog::backdrop { background: rgba(0, 0, 0, 0.64); }
   .tile { min-height: 108px; height: auto; }
 
   .spark { height: 76px; min-height: 76px; }
+
+  .fx-panel { min-height: 92px; }
+
+  .fx-spark { min-height: 36px; }
 
   dialog { width: min(640px, calc(100vw - 20px)); }
 }

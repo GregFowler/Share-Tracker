@@ -16,12 +16,22 @@ from zoneinfo import ZoneInfo
 
 import yfinance as yf
 
-from portfolio_math import cash_amount, is_cash, latest_quote, round_money, should_record, summarise, upsert_daily_point
+from portfolio_math import (
+    cash_amount,
+    fx_change_pct,
+    is_cash,
+    latest_quote,
+    round_money,
+    should_record,
+    summarise,
+    upsert_daily_point,
+)
 
 ROOT = Path(__file__).resolve().parents[1]
 HOLDINGS_PATH = ROOT / "holdings.json"
 PRICES_PATH = ROOT / "data" / "prices.json"
 HISTORY_PATH = ROOT / "data" / "history" / "value.json"
+FX_HISTORY_PATH = ROOT / "data" / "history" / "fx.json"
 FX_SYMBOL = "GBPUSD=X"
 
 
@@ -124,12 +134,30 @@ def fetch_symbol(symbol: str) -> dict:
 
 def fetch_fx() -> dict:
     quote = fetch_symbol(FX_SYMBOL)
+    latest = quote["priceUsd"]
+    previous = quote["previousCloseUsd"]
+    change = fx_change_pct(latest, previous)
     return {
         "pair": FX_SYMBOL,
-        "gbpUsd": quote["priceUsd"],
-        "previousClose": quote["previousCloseUsd"],
+        "gbpUsd": latest,
+        "previousClose": previous,
+        "changePct": None if change is None else round(change, 6),
         "daily": quote["daily"],
         "intraday": quote["intraday"],
+    }
+
+
+def fx_history(fx: dict) -> dict:
+    """One GBPUSD close per day, from the same daily bars stored on the price file."""
+    points = []
+    for row in fx.get("daily") or []:
+        if not row or len(row) < 2:
+            continue
+        points.append({"t": row[0], "gbpUsd": row[1]})
+    return {
+        "pair": FX_SYMBOL,
+        "note": "Dollars per one pound. One close per day, replaced when the price update runs.",
+        "points": points,
     }
 
 
@@ -257,6 +285,7 @@ def main() -> int:
     upsert_daily_point(history, point)
     write_json(PRICES_PATH, prices)
     write_json(HISTORY_PATH, history)
+    write_json(FX_HISTORY_PATH, fx_history(fx))
     print(
         f"Wrote prices. Portfolio £{point['valueGbp']:.2f} "
         f"today {point['dayChangeGbp']:+.2f} "
