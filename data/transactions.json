@@ -1,0 +1,868 @@
+{
+  "account": "my portfolio",
+  "baseCurrency": "GBP",
+  "note": "Trades and cash movements for my portfolio, in pounds. A trade value is the cash that trade moved and already includes commission. The fees are a further cash debit. A dividend is cash received, not money paid in.",
+  "transactions": [
+    {
+      "time": "2026-06-16T15:02:25Z",
+      "type": "topup",
+      "valueGbp": 1000,
+      "feesGbp": 0,
+      "commissionGbp": 0
+    },
+    {
+      "time": "2026-06-16T19:28:01Z",
+      "type": "trade",
+      "valueGbp": 999.32,
+      "feesGbp": 0,
+      "commissionGbp": 0,
+      "symbol": "SPCX",
+      "qty": 6.58088596,
+      "priceGbp": 151.85,
+      "side": "buy"
+    },
+    {
+      "time": "2026-06-17T04:41:25Z",
+      "type": "withdrawal",
+      "valueGbp": -0.67,
+      "feesGbp": 0,
+      "commissionGbp": 0
+    },
+    {
+      "time": "2026-08-07T20:52:28Z",
+      "type": "topup",
+      "valueGbp": 45.64,
+      "feesGbp": 0,
+      "commissionGbp": 0
+    },
+    {
+      "time": "2026-08-10T13:30:04Z",
+      "type": "trade",
+      "valueGbp": 45.46,
+      "feesGbp": 0,
+      "commissionGbp": 0,
+      "symbol": "NVDA",
+      "qty": 0.27464157,
+      "priceGbp": 165.54,
+      "side": "buy"
+    },
+    {
+      "time": "2026-08-12T13:58:40Z",
+      "type": "trade",
+      "valueGbp": 45.43,
+      "feesGbp": 0.01,
+      "commissionGbp": 0,
+      "symbol": "NVDA",
+      "qty": 0.27464157,
+      "priceGbp": 165.48,
+      "side": "sell"
+    },
+    {
+      "time": "2026-08-13T18:46:06Z",
+      "type": "withdrawal",
+      "valueGbp": -45.60,
+      "feesGbp": 0,
+      "commissionGbp": 0
+    },
+    {
+      "time": "2026-08-14T19:59:05Z",
+      "type": "trade",
+      "valueGbp": 678.70,
+      "feesGbp": 0.02,
+      "commissionGbp": 0,
+      "symbol": "SPCX",
+      "qty": 6.58088596,
+      "priceGbp": 103.14,
+      "side": "sell"
+    },
+    {
+      "time": "2026-08-15T13:26:25Z",
+      "type": "topup",
+      "valueGbp": 0.63,
+      "feesGbp": 0,
+      "commissionGbp": 0
+    },
+    {
+      "time": "2026-08-16T13:33:59Z",
+      "type": "topup",
+      "valueGbp": 250,
+      "feesGbp": 0,
+      "commissionGbp": 0
+    },
+    {
+      "time": "2026-08-17T13:30:17Z",
+      "type": "trade",
+      "valueGbp": 49.73,
+      "feesGbp": 0,
+      "commissionGbp": 0,
+      "symbol": "PRE",
+      "qty": 3.42573753,
+      "priceGbp": 14.52,
+      "side": "buy"
+    },
+    {
+      "time": "2026-08-17T13:30:19Z",
+      "type": "trade",
+      "valueGbp": 49.73,
+      "feesGbp": 0,
+      "commissionGbp": 0,
+      "symbol": "ANTA",
+      "qty": 17.13740458,
+      "priceGbp": 2.90,
+      "side": "buy"
+    },
+    {
+      "time": "2026-08-17T13:30:21Z",
+      "type": "trade",
+      "valueGbp": 49.73,
+      "feesGbp": 0,
+      "commissionGbp": 0,
+      "symbol": "NMG",
+      "qty": 45.8095238,
+      "priceGbp": 1.09,
+      "side": "buy"
+    },
+    {
+      "time": "2026-08-17T13:30:22Z",
+      "type": "trade",
+      "valueGbp": 99.47,
+      "feesGbp": 0,
+      "commissionGbp": 0,
+      "symbol": "HELP",
+      "qty": 11.30117449,
+      "priceGbp": 8.80,
+      "side": "buy"
+    },
+    {
+      "time": "2026-08-24T19:47:09Z",
+      "type": "trade",
+      "valueGbp": 679.05,
+      "feesGbp": 0,
+      "commissionGbp": 0,
+      "symbol": "SPCX",
+      "qty": 6.85024835,
+      "priceGbp": 99.13,
+      "side": "buy"
+    },
+    {
+      "time": "2026-08-24T19:49:45Z",
+      "type": "trade",
+      "valueGbp": 1.59,
+      "feesGbp": 0,
+      "commissionGbp": 0,
+      "symbol": "SPCX",
+      "qty": 0.01601794,
+      "priceGbp": 99.09,
+      "side": "buy"
+    },
+    {
+      "time": "2026-08-27T18:56:06Z",
+      "type": "trade",
+      "valueGbp": 46.49,
+      "feesGbp": 0.01,
+      "commissionGbp": 0,
+      "symbol": "ANTA",
+      "qty": 17.13740458,
+      "priceGbp": 2.71,
+      "side": "sell"
+    },
+    {
+      "time": "2026-08-29T14:26:31Z",
+      "type": "topup",
+      "valueGbp": 250,
+      "feesGbp": 0,
+      "commissionGbp": 0
+    },
+    {
+      "time": "2026-08-31T13:30:17Z",
+      "type": "trade",
+      "valueGbp": 48.79,
+      "feesGbp": 0.01,
+      "commissionGbp": 0.12,
+      "symbol": "NMG",
+      "qty": 45.8095238,
+      "priceGbp": 1.07,
+      "side": "sell"
+    },
+    {
+      "time": "2026-08-31T13:30:20Z",
+      "type": "trade",
+      "valueGbp": 295.70,
+      "feesGbp": 0,
+      "commissionGbp": 0.74,
+      "symbol": "AVGO",
+      "qty": 1.07866201,
+      "priceGbp": 273.45,
+      "side": "buy"
+    },
+    {
+      "time": "2026-08-31T15:34:11Z",
+      "type": "trade",
+      "valueGbp": 65.77,
+      "feesGbp": 0.01,
+      "commissionGbp": 0.17,
+      "symbol": "PRE",
+      "qty": 3.42573753,
+      "priceGbp": 19.25,
+      "side": "sell"
+    },
+    {
+      "time": "2026-09-01T13:30:01Z",
+      "type": "trade",
+      "valueGbp": 115.10,
+      "feesGbp": 0,
+      "commissionGbp": 0.29,
+      "symbol": "AVGO",
+      "qty": 0.42589339,
+      "priceGbp": 269.57,
+      "side": "buy"
+    },
+    {
+      "time": "2026-09-04T14:34:08Z",
+      "type": "topup",
+      "valueGbp": 300,
+      "feesGbp": 0,
+      "commissionGbp": 0
+    },
+    {
+      "time": "2026-09-04T14:35:38Z",
+      "type": "trade",
+      "valueGbp": 256.83,
+      "feesGbp": 0,
+      "commissionGbp": 0.64,
+      "symbol": "IREN",
+      "qty": 8,
+      "priceGbp": 32.03,
+      "side": "buy"
+    },
+    {
+      "time": "2026-09-04T14:37:29Z",
+      "type": "trade",
+      "valueGbp": 40.65,
+      "feesGbp": 0,
+      "commissionGbp": 0.10,
+      "symbol": "CMPX",
+      "qty": 23,
+      "priceGbp": 1.76,
+      "side": "buy"
+    },
+    {
+      "time": "2026-09-04T14:41:58Z",
+      "type": "topup",
+      "valueGbp": 200,
+      "feesGbp": 0,
+      "commissionGbp": 0
+    },
+    {
+      "time": "2026-09-04T14:42:59Z",
+      "type": "trade",
+      "valueGbp": 60.07,
+      "feesGbp": 0,
+      "commissionGbp": 0.15,
+      "symbol": "CMPX",
+      "qty": 34,
+      "priceGbp": 1.76,
+      "side": "buy"
+    },
+    {
+      "time": "2026-09-04T14:46:35Z",
+      "type": "trade",
+      "valueGbp": 52.12,
+      "feesGbp": 0,
+      "commissionGbp": 0.13,
+      "symbol": "NB",
+      "qty": 17,
+      "priceGbp": 3.06,
+      "side": "buy"
+    },
+    {
+      "time": "2026-09-04T14:48:57Z",
+      "type": "trade",
+      "valueGbp": 52.70,
+      "feesGbp": 0,
+      "commissionGbp": 0.13,
+      "symbol": "ANVS",
+      "qty": 50,
+      "priceGbp": 1.05,
+      "side": "buy"
+    },
+    {
+      "time": "2026-09-04T14:55:42Z",
+      "type": "trade",
+      "valueGbp": 37.78,
+      "feesGbp": 0,
+      "commissionGbp": 0.09,
+      "symbol": "CMPX",
+      "qty": 21.38235294,
+      "priceGbp": 1.76,
+      "side": "buy"
+    },
+    {
+      "time": "2026-09-04T14:56:14Z",
+      "type": "withdrawal",
+      "valueGbp": -0.07,
+      "feesGbp": 0,
+      "commissionGbp": 0
+    },
+    {
+      "time": "2026-09-14T18:52:11Z",
+      "type": "topup",
+      "valueGbp": 500.07,
+      "feesGbp": 0,
+      "commissionGbp": 0
+    },
+    {
+      "time": "2026-09-14T19:00:27Z",
+      "type": "trade",
+      "valueGbp": 99.83,
+      "feesGbp": 0,
+      "commissionGbp": 0,
+      "symbol": "HELP",
+      "qty": 9.93215339,
+      "priceGbp": 10.05,
+      "side": "buy"
+    },
+    {
+      "time": "2026-09-14T19:01:44Z",
+      "type": "trade",
+      "valueGbp": 149.74,
+      "feesGbp": 0,
+      "commissionGbp": 0,
+      "symbol": "AVGO",
+      "qty": 0.58325032,
+      "priceGbp": 256.74,
+      "side": "buy"
+    },
+    {
+      "time": "2026-09-14T19:02:40Z",
+      "type": "trade",
+      "valueGbp": 250.07,
+      "feesGbp": 0,
+      "commissionGbp": 0,
+      "symbol": "IREN",
+      "qty": 7.72721026,
+      "priceGbp": 32.36,
+      "side": "buy"
+    },
+    {
+      "time": "2026-09-14T19:04:58Z",
+      "type": "withdrawal",
+      "valueGbp": -0.42,
+      "feesGbp": 0,
+      "commissionGbp": 0
+    },
+    {
+      "time": "2026-09-25T14:07:50Z",
+      "type": "trade",
+      "valueGbp": 516.55,
+      "feesGbp": 0.02,
+      "commissionGbp": 0,
+      "symbol": "IREN",
+      "qty": 15.72721026,
+      "priceGbp": 32.84,
+      "side": "sell"
+    },
+    {
+      "time": "2026-09-28T15:48:00Z",
+      "type": "trade",
+      "valueGbp": 515.68,
+      "feesGbp": 0,
+      "commissionGbp": 0,
+      "symbol": "SPCX",
+      "qty": 4.62807731,
+      "priceGbp": 111.43,
+      "side": "buy"
+    },
+    {
+      "time": "2026-09-28T17:02:15Z",
+      "type": "topup",
+      "valueGbp": 0.42,
+      "feesGbp": 0,
+      "commissionGbp": 0
+    },
+    {
+      "time": "2026-09-29T14:56:14Z",
+      "type": "trade",
+      "valueGbp": 568.35,
+      "feesGbp": 0.02,
+      "commissionGbp": 0,
+      "symbol": "AVGO",
+      "qty": 2.08780572,
+      "priceGbp": 272.24,
+      "side": "sell"
+    },
+    {
+      "time": "2026-09-29T14:58:22Z",
+      "type": "trade",
+      "valueGbp": 1.29,
+      "feesGbp": 0,
+      "commissionGbp": 0,
+      "symbol": "SEMI",
+      "qty": 0.0791411,
+      "priceGbp": 16.30,
+      "side": "buy"
+    },
+    {
+      "time": "2026-09-30T11:36:39Z",
+      "type": "dividend",
+      "valueGbp": 0.85,
+      "feesGbp": 0,
+      "commissionGbp": 0,
+      "symbol": "AVGO"
+    },
+    {
+      "time": "2026-09-30T13:50:28Z",
+      "type": "trade",
+      "valueGbp": 68.90,
+      "feesGbp": 0,
+      "commissionGbp": 0,
+      "symbol": "SPCX",
+      "qty": 0.60937883,
+      "priceGbp": 113.06,
+      "side": "buy"
+    },
+    {
+      "time": "2026-09-30T14:06:22Z",
+      "type": "trade",
+      "valueGbp": 499.45,
+      "feesGbp": 0,
+      "commissionGbp": 0,
+      "symbol": "SEMI",
+      "qty": 30.97148171,
+      "priceGbp": 16.13,
+      "side": "buy"
+    },
+    {
+      "time": "2026-09-30T16:43:41Z",
+      "type": "topup",
+      "valueGbp": 500,
+      "feesGbp": 0,
+      "commissionGbp": 0
+    },
+    {
+      "time": "2026-10-01T15:49:40Z",
+      "type": "trade",
+      "valueGbp": 497.11,
+      "feesGbp": 0,
+      "commissionGbp": 0,
+      "symbol": "SPCX",
+      "qty": 4.34760387,
+      "priceGbp": 114.34,
+      "side": "buy"
+    },
+    {
+      "time": "2026-10-02T09:08:46Z",
+      "type": "trade",
+      "valueGbp": 3.75,
+      "feesGbp": 0,
+      "commissionGbp": 0.01,
+      "symbol": "SEMI",
+      "qty": 0.2247056,
+      "priceGbp": 16.64,
+      "side": "buy"
+    },
+    {
+      "time": "2026-10-05T11:48:47Z",
+      "type": "topup",
+      "valueGbp": 350,
+      "feesGbp": 0,
+      "commissionGbp": 0
+    },
+    {
+      "time": "2026-10-05T11:54:55Z",
+      "type": "topup",
+      "valueGbp": 150,
+      "feesGbp": 0,
+      "commissionGbp": 0
+    },
+    {
+      "time": "2026-10-05T13:37:07Z",
+      "type": "trade",
+      "valueGbp": 100.18,
+      "feesGbp": 0,
+      "commissionGbp": 0.25,
+      "symbol": "ASTS",
+      "qty": 2.27409326,
+      "priceGbp": 43.94,
+      "side": "buy"
+    },
+    {
+      "time": "2026-10-05T13:39:43Z",
+      "type": "trade",
+      "valueGbp": 394.70,
+      "feesGbp": 0,
+      "commissionGbp": 0.98,
+      "symbol": "IREN",
+      "qty": 12.71684236,
+      "priceGbp": 30.96,
+      "side": "buy"
+    },
+    {
+      "time": "2026-10-05T13:40:10Z",
+      "type": "trade",
+      "valueGbp": 5.11,
+      "feesGbp": 0,
+      "commissionGbp": 0.01,
+      "symbol": "SEMI",
+      "qty": 0.30375223,
+      "priceGbp": 16.79,
+      "side": "buy"
+    },
+    {
+      "time": "2026-10-09T18:15:48Z",
+      "type": "topup",
+      "valueGbp": 500,
+      "feesGbp": 0,
+      "commissionGbp": 0
+    },
+    {
+      "time": "2026-10-09T18:20:28Z",
+      "type": "trade",
+      "valueGbp": 499.16,
+      "feesGbp": 0,
+      "commissionGbp": 0,
+      "symbol": "SPCX",
+      "qty": 4.069459,
+      "priceGbp": 122.66,
+      "side": "buy"
+    },
+    {
+      "time": "2026-10-12T15:14:29Z",
+      "type": "trade",
+      "valueGbp": 492.38,
+      "feesGbp": 0,
+      "commissionGbp": 0,
+      "symbol": "SEMI",
+      "qty": 31.57908064,
+      "priceGbp": 15.59,
+      "side": "sell"
+    },
+    {
+      "time": "2026-10-12T15:15:09Z",
+      "type": "trade",
+      "valueGbp": 493.22,
+      "feesGbp": 0,
+      "commissionGbp": 0,
+      "symbol": "VUAG",
+      "qty": 4.31287163,
+      "priceGbp": 114.36,
+      "side": "buy"
+    },
+    {
+      "time": "2026-10-15T19:53:41Z",
+      "type": "topup",
+      "valueGbp": 500,
+      "feesGbp": 0,
+      "commissionGbp": 0
+    },
+    {
+      "time": "2026-10-15T19:54:31Z",
+      "type": "trade",
+      "valueGbp": 499.16,
+      "feesGbp": 0,
+      "commissionGbp": 0,
+      "symbol": "TSLA",
+      "qty": 1.82086923,
+      "priceGbp": 274.13,
+      "side": "buy"
+    },
+    {
+      "time": "2026-10-20T17:15:18Z",
+      "type": "trade",
+      "valueGbp": 36.58,
+      "feesGbp": 0.01,
+      "commissionGbp": 0,
+      "symbol": "ANVS",
+      "qty": 50,
+      "priceGbp": 0.73,
+      "side": "sell"
+    },
+    {
+      "time": "2026-10-20T17:15:37Z",
+      "type": "trade",
+      "valueGbp": 38.71,
+      "feesGbp": 0.01,
+      "commissionGbp": 0,
+      "symbol": "NB",
+      "qty": 17,
+      "priceGbp": 2.28,
+      "side": "sell"
+    },
+    {
+      "time": "2026-10-20T17:16:03Z",
+      "type": "trade",
+      "valueGbp": 49.51,
+      "feesGbp": 0.01,
+      "commissionGbp": 0,
+      "symbol": "CMPX",
+      "qty": 78.38235294,
+      "priceGbp": 0.63,
+      "side": "sell"
+    },
+    {
+      "time": "2026-10-20T17:32:39Z",
+      "type": "trade",
+      "valueGbp": 509.80,
+      "feesGbp": 0.01,
+      "commissionGbp": 0,
+      "symbol": "TSLA",
+      "qty": 1.82086923,
+      "priceGbp": 279.98,
+      "side": "sell"
+    },
+    {
+      "time": "2026-10-21T07:09:23Z",
+      "type": "trade",
+      "valueGbp": 635.42,
+      "feesGbp": 0,
+      "commissionGbp": 0,
+      "symbol": "SEMI",
+      "qty": 44.72269144,
+      "priceGbp": 14.21,
+      "side": "buy"
+    },
+    {
+      "time": "2026-10-22T14:39:27Z",
+      "type": "trade",
+      "valueGbp": 604.02,
+      "feesGbp": 0,
+      "commissionGbp": 0,
+      "symbol": "SEMI",
+      "qty": 44.72269144,
+      "priceGbp": 13.51,
+      "side": "sell"
+    },
+    {
+      "time": "2026-10-22T14:39:47Z",
+      "type": "trade",
+      "valueGbp": 476.68,
+      "feesGbp": 0,
+      "commissionGbp": 1.19,
+      "symbol": "VUAG",
+      "qty": 4.31287163,
+      "priceGbp": 110.80,
+      "side": "sell"
+    },
+    {
+      "time": "2026-10-26T14:42:09Z",
+      "type": "trade",
+      "valueGbp": 826.02,
+      "feesGbp": 0,
+      "commissionGbp": 2.06,
+      "symbol": "SPCX",
+      "qty": 7.40484545,
+      "priceGbp": 111.28,
+      "side": "buy"
+    },
+    {
+      "time": "2026-10-26T14:42:54Z",
+      "type": "trade",
+      "valueGbp": 190.16,
+      "feesGbp": 0,
+      "commissionGbp": 0.47,
+      "symbol": "SEMI",
+      "qty": 13.92526795,
+      "priceGbp": 13.62,
+      "side": "buy"
+    },
+    {
+      "time": "2026-10-26T14:44:48Z",
+      "type": "trade",
+      "valueGbp": 64.52,
+      "feesGbp": 0,
+      "commissionGbp": 0.16,
+      "symbol": "SEMI",
+      "qty": 4.72401644,
+      "priceGbp": 13.62,
+      "side": "buy"
+    },
+    {
+      "time": "2026-10-29T17:16:41Z",
+      "type": "topup",
+      "valueGbp": 500,
+      "feesGbp": 0,
+      "commissionGbp": 0
+    },
+    {
+      "time": "2026-10-29T18:06:05Z",
+      "type": "trade",
+      "valueGbp": 499.99,
+      "feesGbp": 0,
+      "commissionGbp": 1.25,
+      "symbol": "SPCX",
+      "qty": 4.62867084,
+      "priceGbp": 107.75,
+      "side": "buy"
+    },
+    {
+      "time": "2026-11-02T08:24:41Z",
+      "type": "trade",
+      "valueGbp": 250.69,
+      "feesGbp": 0,
+      "commissionGbp": 0.63,
+      "symbol": "SEMI",
+      "qty": 18.64928439,
+      "priceGbp": 13.48,
+      "side": "sell"
+    },
+    {
+      "time": "2026-11-04T14:48:51Z",
+      "type": "trade",
+      "valueGbp": 250.68,
+      "feesGbp": 0,
+      "commissionGbp": 0.62,
+      "symbol": "SPCX",
+      "qty": 2.42419436,
+      "priceGbp": 103.16,
+      "side": "buy"
+    },
+    {
+      "time": "2026-11-17T18:11:49Z",
+      "type": "topup",
+      "valueGbp": 3029.09,
+      "feesGbp": 0,
+      "commissionGbp": 0
+    },
+    {
+      "time": "2026-11-17T18:13:56Z",
+      "type": "trade",
+      "valueGbp": 3029.07,
+      "feesGbp": 0,
+      "commissionGbp": 0,
+      "symbol": "NVDA",
+      "qty": 26.04382081,
+      "priceGbp": 116.31,
+      "side": "buy"
+    },
+    {
+      "time": "2026-11-19T15:42:45Z",
+      "type": "topup",
+      "valueGbp": 2000,
+      "feesGbp": 0,
+      "commissionGbp": 0
+    },
+    {
+      "time": "2026-11-19T15:46:19Z",
+      "type": "trade",
+      "valueGbp": 1999.99,
+      "feesGbp": 0,
+      "commissionGbp": 0,
+      "symbol": "SPCX",
+      "qty": 18.72058613,
+      "priceGbp": 106.83,
+      "side": "buy"
+    },
+    {
+      "time": "2026-11-19T15:51:12Z",
+      "type": "topup",
+      "valueGbp": 2000,
+      "feesGbp": 0,
+      "commissionGbp": 0
+    },
+    {
+      "time": "2026-11-19T15:54:58Z",
+      "type": "trade",
+      "valueGbp": 1999.98,
+      "feesGbp": 0,
+      "commissionGbp": 0,
+      "symbol": "NVDA",
+      "qty": 17.20304701,
+      "priceGbp": 116.26,
+      "side": "buy"
+    },
+    {
+      "time": "2026-11-19T16:55:40Z",
+      "type": "topup",
+      "valueGbp": 2970.91,
+      "feesGbp": 0,
+      "commissionGbp": 0
+    },
+    {
+      "time": "2026-11-19T18:11:48Z",
+      "type": "trade",
+      "valueGbp": 970.30,
+      "feesGbp": 0,
+      "commissionGbp": 0,
+      "symbol": "SPCX",
+      "qty": 9.27466744,
+      "priceGbp": 104.61,
+      "side": "buy"
+    },
+    {
+      "time": "2026-11-24T15:38:28Z",
+      "type": "trade",
+      "valueGbp": 1000.87,
+      "feesGbp": 0,
+      "commissionGbp": 0,
+      "symbol": "SPCX",
+      "qty": 10.48807045,
+      "priceGbp": 95.43,
+      "side": "buy"
+    },
+    {
+      "time": "2026-11-24T16:10:45Z",
+      "type": "trade",
+      "valueGbp": 999.76,
+      "feesGbp": 0,
+      "commissionGbp": 0,
+      "symbol": "SPCX",
+      "qty": 10.47103536,
+      "priceGbp": 95.48,
+      "side": "buy"
+    },
+    {
+      "time": "2026-11-25T14:44:49Z",
+      "type": "topup",
+      "valueGbp": 2000,
+      "feesGbp": 0,
+      "commissionGbp": 0
+    },
+    {
+      "time": "2026-11-25T14:46:46Z",
+      "type": "trade",
+      "valueGbp": 1999.28,
+      "feesGbp": 0,
+      "commissionGbp": 0,
+      "symbol": "SPCX",
+      "qty": 22.52460008,
+      "priceGbp": 88.76,
+      "side": "buy"
+    },
+    {
+      "time": "2026-12-07T18:26:33Z",
+      "type": "topup",
+      "valueGbp": 1000,
+      "feesGbp": 0,
+      "commissionGbp": 0
+    },
+    {
+      "time": "2026-12-09T20:54:30Z",
+      "type": "trade",
+      "valueGbp": 1000.67,
+      "feesGbp": 0,
+      "commissionGbp": 0,
+      "symbol": "NVDA",
+      "qty": 9.98033213,
+      "priceGbp": 100.27,
+      "side": "buy"
+    },
+    {
+      "time": "2026-12-11T14:36:04Z",
+      "type": "topup",
+      "valueGbp": 1000,
+      "feesGbp": 0,
+      "commissionGbp": 0
+    },
+    {
+      "time": "2026-12-11T14:50:20Z",
+      "type": "trade",
+      "valueGbp": 999.99,
+      "feesGbp": 0,
+      "commissionGbp": 0,
+      "symbol": "NVDA",
+      "qty": 10.28217585,
+      "priceGbp": 97.26,
+      "side": "buy"
+    }
+  ]
+}

@@ -154,6 +154,21 @@ def round_money(value: float) -> float:
     return round(float(value) + 1e-9, 2)
 
 
+def upsert_daily_point(history: dict, point: dict) -> None:
+    """Keep one history point per day. A later mark on the same day replaces it."""
+    points = history.setdefault("points", [])
+    day = point.get("date") or str(point.get("t", ""))[:10]
+    stored = dict(point)
+    stored["date"] = day
+    if points:
+        last = points[-1]
+        last_day = last.get("date") or str(last.get("t", ""))[:10]
+        if last_day == day:
+            points[-1] = stored
+            return
+    points.append(stored)
+
+
 def should_record(old_fingerprint, new_fingerprint, last_point, now_iso: str, value_gbp: float) -> bool:
     """True when prices moved, the value moved, or we do not yet have a mark today."""
     if old_fingerprint is None or old_fingerprint != new_fingerprint:

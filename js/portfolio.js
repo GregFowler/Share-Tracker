@@ -289,7 +289,69 @@ export function buildPortfolioIntraday(holdings, quotes, fx) {
   return points;
 }
 
-export const RANGE_DAYS = { "1W": 7, "1M": 31, "6M": 183, "1Y": 366 };
+export const RANGE_DAYS = { "1W": 7, "1M": 31, "3M": 92, "6M": 183, "1Y": 366 };
+
+/**
+ * Profit against cash paid in. netDeposits is top-ups minus withdrawals.
+ * @returns {{pnlGbp: number|null, pnlPct: number|null, netDeposits: number|null}}
+ */
+export function profitVersusDeposits(valueGbp, netDeposits) {
+  if (netDeposits == null || netDeposits === "") {
+    return { pnlGbp: null, pnlPct: null, netDeposits: null };
+  }
+  const net = Number(netDeposits);
+  if (!Number.isFinite(valueGbp) || !Number.isFinite(net)) {
+    return { pnlGbp: null, pnlPct: null, netDeposits: null };
+  }
+  const pnlGbp = valueGbp - net;
+  return { pnlGbp, pnlPct: ratio(pnlGbp, net), netDeposits: net };
+}
+
+/** One point per day from the recorded history. Last mark wins if a day is repeated. */
+export function historySeries(history) {
+  const byDate = new Map();
+  for (const point of history?.points || []) {
+    const date = point.date || String(point.t || "").slice(0, 10);
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) continue;
+    const value = Number(point.valueGbp != null ? point.valueGbp : point.value);
+    if (!Number.isFinite(value)) continue;
+    const deposits = Number(point.netDeposits);
+    byDate.set(date, {
+      t: date,
+      v: value,
+      d: Number.isFinite(deposits) ? deposits : null,
+    });
+  }
+  return [...byDate.values()].sort((a, b) => (a.t < b.t ? -1 : a.t > b.t ? 1 : 0));
+}
+
+/** Keep the chart's latest day on the live total, so it matches the headline. */
+export function withLiveClose(series, today, valueGbp, netDeposits) {
+  if (!series.length || !Number.isFinite(valueGbp)) return series.slice();
+  const parsed = netDeposits == null || netDeposits === "" ? null : Number(netDeposits);
+  const deposits = Number.isFinite(parsed) ? parsed : null;
+  const last = series[series.length - 1];
+  if (last.t === today) {
+    const next = series.slice();
+    next[next.length - 1] = { ...last, v: valueGbp, d: deposits == null ? last.d : deposits };
+    return next;
+  }
+  if (last.t < today) {
+    return [...series, { t: today, v: valueGbp, d: deposits == null ? last.d : deposits }];
+  }
+  return series.slice();
+}
+
+export function netDepositsOf(book, history) {
+  const fromBook = Number(book?.netDepositsGbp);
+  if (Number.isFinite(fromBook)) return fromBook;
+  const points = history?.points || [];
+  for (let index = points.length - 1; index >= 0; index -= 1) {
+    const value = Number(points[index].netDeposits);
+    if (Number.isFinite(value)) return value;
+  }
+  return null;
+}
 
 export function addDays(isoDate, days) {
   const [year, month, day] = isoDate.split("-").map(Number);

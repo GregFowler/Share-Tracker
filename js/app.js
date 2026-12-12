@@ -7,8 +7,12 @@ import {
   formatShares,
   formatSignedGbp,
   formatUsd,
+  historySeries,
   londonDate,
+  netDepositsOf,
+  withLiveClose,
   priceSeries,
+  profitVersusDeposits,
   selectSeries,
   localDataUrl,
   remoteDataUrl,
@@ -20,10 +24,11 @@ import {
 const UP = "#3ddc97";
 const DOWN = "#ff6b7d";
 const FLAT = "#93a0b0";
+const DEPOSIT = "#e4c56d";
 const REFRESH_MS = 60_000;
 
 const state = {
-  range: "1D",
+  range: "All",
   expanded: null,
   model: null,
   stale: false,
@@ -57,6 +62,17 @@ function strokeFor(points) {
   const last = points[points.length - 1].v;
   if (Math.abs(last - first) < 1e-9) return FLAT;
   return last > first ? UP : DOWN;
+}
+
+function colorFor(points) {
+  if (!points.length) return FLAT;
+  const last = points[points.length - 1];
+  if (Number.isFinite(last.d)) {
+    const gap = last.v - last.d;
+    if (Math.abs(gap) < 0.005) return FLAT;
+    return gap > 0 ? UP : DOWN;
+  }
+  return strokeFor(points);
 }
 
 function fillFor(color) {
@@ -93,7 +109,10 @@ function chartOptions(gbp, spark) {
             borderWidth: 1,
             padding: 10,
             callbacks: {
-              label: (item) => (gbp ? formatGbp(item.parsed.y) : formatUsd(item.parsed.y)),
+              label: (item) => {
+                const amount = gbp ? formatGbp(item.parsed.y) : formatUsd(item.parsed.y);
+                return item.dataset.label ? `${item.dataset.label} ${amount}` : amount;
+              },
             },
           },
     },
@@ -106,6 +125,16 @@ function chartOptions(gbp, spark) {
             border: { display: false },
           },
           y: {
+            afterDataLimits(scale) {
+              const values = scale.chart.data.datasets.flatMap((dataset) => dataset.data);
+              let lowest = Infinity;
+              for (const value of values) {
+                if (Number.isFinite(value)) lowest = Math.min(lowest, value);
+              }
+              if (lowest >= 0 && scale.min < 0) scale.min = 0;
+              const span = scale.max - scale.min;
+              if (span > 0) scale.max += span * 0.04;
+            },
             ticks: {
               color: "#93a0b0",
               maxTicksLimit: 5,
@@ -132,36 +161,53 @@ function chartOptions(gbp, spark) {
   };
 }
 
+function chartDatasets(points, color, withDeposits) {
+  const datasets = [
+    {
+      label: "Value",
+      data: points.map((point) => point.v),
+      borderColor: color,
+      backgroundColor: fillFor(color),
+      fill: true,
+      pointRadius: points.length < 2 ? 3 : 0,
+      order: 2,
+    },
+  ];
+  if (withDeposits) {
+    datasets.push({
+      label: "Deposited",
+      data: points.map((point) => point.d),
+      borderColor: DEPOSIT,
+      backgroundColor: "transparent",
+      borderDash: [5, 4],
+      borderWidth: 1.75,
+      fill: false,
+      pointRadius: 0,
+      stepped: true,
+      spanGaps: true,
+      order: 1,
+    });
+  }
+  return datasets;
+}
+
 function upsertChart(key, canvas, points, { gbp, spark, range }) {
   const ChartLib = globalThis.Chart;
   if (!ChartLib || !canvas) return;
-  const color = strokeFor(points);
+  const withDeposits = !spark && points.some((point) => Number.isFinite(point.d));
+  const color = withDeposits ? colorFor(points) : strokeFor(points);
   const labels = points.map((point) => axisLabel(point.t, range));
-  const data = points.map((point) => point.v);
+  const datasets = chartDatasets(points, color, withDeposits);
   const existing = charts.get(key);
   if (existing) {
     existing.data.labels = labels;
-    existing.data.datasets[0].data = data;
-    existing.data.datasets[0].borderColor = color;
-    existing.data.datasets[0].backgroundColor = fillFor(color);
-    existing.data.datasets[0].pointRadius = points.length < 2 ? 3 : 0;
+    existing.data.datasets = datasets;
     existing.update("none");
     return;
   }
   const chart = new ChartLib(canvas, {
     type: "line",
-    data: {
-      labels,
-      datasets: [
-        {
-          data,
-          borderColor: color,
-          backgroundColor: fillFor(color),
-          fill: true,
-          pointRadius: points.length < 2 ? 3 : 0,
-        },
-      ],
-    },
+    data: { labels, datasets },
     options: chartOptions(gbp, spark),
   });
   charts.set(key, chart);
@@ -261,31 +307,47 @@ function syncCards(summary) {
 }
 
 function seriesBundle() {
-  const { holdings, prices } = state.model;
+  const { holdings, prices, history, netDepositsGbp } = state.model;
   const quotes = prices.symbols || {};
   const fx = prices.fx || {};
   const summary = summarise(holdings, quotes, fx);
-  const daily = buildPortfolioDaily(holdings, quotes, fx);
+  const recorded = historySeries(history);
   const intraday = buildPortfolioIntraday(holdings, quotes, fx);
   const today = londonDate();
-  let series = selectSeries(daily, intraday, state.range, today);
-  if (state.range === "1D" && series[0]?.t.includes("T")) {
-    series = withPriorClose(series, summary.previousValueGbp);
+  let series;
+  if (state.range === "1D") {
+    if (intraday.length) {
+      series = withPriorClose(intraday, summary.previousValueGbp);
+    } else {
+      series = recorded.slice(-2);
+    }
+    series = series.map((point) => ({ ...point, d: point.d ?? netDepositsGbp }));
+  } else {
+    series = selectSeries(recorded, [], state.range, today);
+    if (!series.length) {
+      series = selectSeries(buildPortfolioDaily(holdings, quotes, fx), [], state.range, today);
+    }
+    series = withLiveClose(series, today, summary.valueGbp, netDepositsGbp);
   }
-  return { summary, quotes, today, series };
+  return { summary, quotes, today, series, netDepositsGbp };
 }
 
-function paintHeader(summary, updatedAt, staleNote) {
+function paintHeader(summary, updatedAt, staleNote, netDepositsGbp) {
+  const profit = profitVersusDeposits(summary.valueGbp, netDepositsGbp);
+  const pnlGbp = profit.pnlGbp == null ? summary.pnlGbp : profit.pnlGbp;
+  const pnlPct = profit.pnlGbp == null ? summary.pnlPct : profit.pnlPct;
   document.querySelector("#total").textContent = formatGbp(summary.valueGbp);
   document.querySelector("#day").textContent = formatSignedGbp(summary.dayChangeGbp);
   document.querySelector("#day-pct").textContent = formatPct(summary.dayChangePct);
-  document.querySelector("#pnl").textContent = formatSignedGbp(summary.pnlGbp);
-  document.querySelector("#pnl-pct").textContent = formatPct(summary.pnlPct);
-  document.querySelector("#cost").textContent = `Cost ${formatGbp(summary.costBasisGbp)}`;
+  document.querySelector("#pnl").textContent = formatSignedGbp(pnlGbp);
+  document.querySelector("#pnl-pct").textContent = formatPct(pnlPct);
+  document.querySelector("#cost").textContent = Number.isFinite(netDepositsGbp)
+    ? `Deposited ${formatGbp(netDepositsGbp)}`
+    : `Cost ${formatGbp(summary.costBasisGbp)}`;
   setTone(document.querySelector("#day"), summary.dayChangeGbp);
   setTone(document.querySelector("#day-pct"), summary.dayChangePct);
-  setTone(document.querySelector("#pnl"), summary.pnlGbp);
-  setTone(document.querySelector("#pnl-pct"), summary.pnlPct);
+  setTone(document.querySelector("#pnl"), pnlGbp);
+  setTone(document.querySelector("#pnl-pct"), pnlPct);
 
   const updated = document.querySelector("#updated");
   const when = formatLondon(updatedAt);
@@ -308,8 +370,14 @@ function paintRangeMove(series) {
     element.className = "range-move flat";
     return;
   }
-  const change = series[series.length - 1].v - series[0].v;
-  const base = series[0].v;
+  const first = series[0];
+  const last = series[series.length - 1];
+  const hasDeposits = Number.isFinite(first.d) && Number.isFinite(last.d);
+  const change = hasDeposits ? last.v - last.d - (first.v - first.d) : last.v - first.v;
+  const depositsMoved = hasDeposits && Math.abs(last.d - first.d) >= 0.01;
+  // When cash was paid in during the span, measure the change against that cash.
+  // Otherwise it is a move against the portfolio value at the start of the span.
+  const base = depositsMoved ? Math.max(first.d, last.d) : first.v;
   const pct = base ? change / base : null;
   element.textContent = `${formatSignedGbp(change)} · ${formatPct(pct)}`;
   setTone(element, change);
@@ -322,7 +390,10 @@ function paintCharts(bundle) {
   const canvas = document.querySelector("#main-chart");
   empty.hidden = series.length > 0;
   canvas.hidden = series.length === 0;
+  const swatch = document.querySelector(".swatch-value");
   if (series.length) {
+    const color = series.some((point) => Number.isFinite(point.d)) ? colorFor(series) : strokeFor(series);
+    if (swatch) swatch.style.background = color;
     upsertChart("main", canvas, series, { gbp: true, spark: false, range: state.range });
   }
 
@@ -397,8 +468,8 @@ function paint() {
   if (!state.model) return;
   const bundle = seriesBundle();
   const staleNote = state.stale;
-  document.querySelector("#account").textContent = state.model.account || "Demo portfolio";
-  paintHeader(bundle.summary, state.model.prices.updatedAt, staleNote);
+  document.querySelector("#account").textContent = state.model.account || "my portfolio";
+  paintHeader(bundle.summary, state.model.prices.updatedAt, staleNote, bundle.netDepositsGbp);
   paintRangeMove(bundle.series);
   syncCards(bundle.summary);
   paintCharts(bundle);
@@ -438,6 +509,7 @@ async function load() {
     state.model = {
       account: book.account,
       holdings: book.holdings || [],
+      netDepositsGbp: netDepositsOf(book, history),
       prices,
       history,
     };
