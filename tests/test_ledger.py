@@ -183,21 +183,30 @@ def test_holdings_file_matches_the_replay():
 def test_history_is_one_point_per_day_and_keeps_the_old_fields():
     history = json.loads(HISTORY.read_text())
     points = history["points"]
-    assert points[0]["date"] == "2026-06-16"
-    assert points[-1]["date"] == "2026-12-12"
-    assert len(points) == 180
+    assert points
     dates = [point["date"] for point in points]
+    assert dates[0] == "2026-06-16"
     assert dates == sorted(set(dates))
+    assert dates[-1] == max(dates)
+    # The price loop keeps adding days after the 12 December backfill.
+    assert dates[-1] >= "2026-12-12"
     required = ("t", "date", "valueGbp", "value", "netDeposits", "pnlGbp", "totalPnlGbp", "dayChangeGbp", "cashGbp")
     for point in (points[0], points[-1]):
         for key in required:
             assert key in point
-    closing = points[-1]
+    latest = points[-1]
+    assert latest["value"] == latest["valueGbp"]
+    assert abs(latest["totalPnlGbp"] - (latest["valueGbp"] - latest["netDeposits"])) < 0.001
+
+    # Pinned to the backfill day, not whatever day the live loop wrote last.
+    closing = next(point for point in points if point["date"] == "2026-12-12")
+    for key in required:
+        assert key in closing
     assert closing["netDeposits"] == 19000
     assert closing["cashGbp"] == 0.08
     assert closing["value"] == closing["valueGbp"]
     assert abs(closing["totalPnlGbp"] - (closing["valueGbp"] - closing["netDeposits"])) < 0.001
-    # Friday's close carried into Saturday, against the statement's £18,463.28.
+    # Against the statement's £18,463.28. Later days are live marks and are not pinned.
     assert abs(closing["valueGbp"] - 18463.28) < 80
 
 
