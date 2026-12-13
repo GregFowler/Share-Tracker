@@ -366,6 +366,31 @@ h1 {
   min-width: 0;
 }
 
+.tile-heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.4em;
+  width: 100%;
+  min-width: 0;
+}
+
+.quote-price {
+  margin: 0 0 0 auto;
+  flex: 0 0 auto;
+  font-size: clamp(1.05rem, min(1.5vw, 2.6vh), 1.65rem);
+  font-weight: 750;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.03em;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.quote-arrow {
+  margin-right: 0.18em;
+  font-size: 0.72em;
+}
+
 .card h3 {
   margin: 0;
   flex: 0 0 auto;
