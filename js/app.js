@@ -414,11 +414,17 @@ function cardTemplate(line) {
         <div class="spark fx-spark" aria-hidden="true"><canvas></canvas></div>
       </div>`
     : `<div class="spark" aria-hidden="true"><canvas></canvas></div>`;
+  const quote = line.cash
+    ? ""
+    : `<p class="quote-price flat" data-field="quote"></p>`;
   return `<article class="card" data-symbol="${symbol}">
     <button type="button" class="tile" data-symbol="${symbol}" aria-label="Open details for ${symbol}, ${name}">
       <div class="tile-copy">
         <div class="tile-id">
-          <h3>${symbol}</h3>
+          <div class="tile-heading">
+            <h3>${symbol}</h3>
+            ${quote}
+          </div>
           <p class="name">${name}</p>
         </div>
         <p class="card-value" data-field="value"></p>
@@ -446,6 +452,24 @@ function labeledFigure(label, text, toneValue) {
   return wrap;
 }
 
+function fillQuote(element, line) {
+  element.replaceChildren();
+  const known = Number.isFinite(line.priceUsd);
+  const direction = known ? tone(line.priceChangePct) : "flat";
+  const arrow = direction === "up" ? "▲" : direction === "down" ? "▼" : known ? "–" : "";
+  if (arrow) {
+    const mark = document.createElement("span");
+    mark.className = "quote-arrow";
+    mark.textContent = arrow;
+    mark.setAttribute("aria-hidden", "true");
+    element.append(mark);
+  }
+  const amount = document.createElement("span");
+  amount.textContent = formatUsd(line.priceUsd);
+  element.append(amount);
+  setTone(element, known ? line.priceChangePct : null);
+}
+
 function fillCard(card, line, fx) {
   const value = card.querySelector("[data-field=value]");
   const price = card.querySelector("[data-field=price]");
@@ -465,10 +489,9 @@ function fillCard(card, line, fx) {
     }
     return;
   }
-  price.replaceChildren(
-    labeledFigure("Price", formatUsd(line.priceUsd)),
-    labeledFigure("Price %", formatPct(line.priceChangePct), line.priceChangePct),
-  );
+  const quote = card.querySelector("[data-field=quote]");
+  if (quote) fillQuote(quote, line);
+  price.replaceChildren(labeledFigure("Price %", formatPct(line.priceChangePct), line.priceChangePct));
   day.replaceChildren(
     labeledFigure("Today", formatSignedGbp(line.dayChangeGbp), line.dayChangeGbp),
     labeledFigure("Today %", formatPct(line.dayChangePct), line.dayChangePct),
