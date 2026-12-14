@@ -57,6 +57,33 @@ def test_after_the_friday_close_the_chain_aims_at_monday():
     assert action == "relay"
 
 
+def test_summer_window_is_fifteen_minutes_before_the_new_york_open():
+    # Monday 15 June 2026 is EDT. 9:30 America/New_York is 13:30 UTC,
+    # so the wake-up is 13:15 UTC and the close margin ends at 20:15 UTC.
+    assert in_market_window(datetime(2026, 6, 15, 13, 14, tzinfo=UTC)) is False
+    assert in_market_window(datetime(2026, 6, 15, 13, 15, tzinfo=UTC)) is True
+    assert in_market_window(datetime(2026, 6, 15, 13, 30, tzinfo=UTC)) is True
+    assert in_market_window(datetime(2026, 6, 15, 18, 0, tzinfo=UTC)) is True
+    assert in_market_window(datetime(2026, 6, 15, 20, 14, tzinfo=UTC)) is True
+    assert in_market_window(datetime(2026, 6, 15, 20, 15, tzinfo=UTC)) is False
+    # 14:15 UTC is already mid-morning in June, not the wake-up.
+    assert next_session_open(datetime(2026, 6, 15, 12, 0, tzinfo=UTC)) == datetime(2026, 6, 15, 13, 15, tzinfo=UTC)
+    # The first Monday after the March clock change is the same UTC offset.
+    assert next_session_open(datetime(2026, 3, 9, 12, 0, tzinfo=UTC)) == datetime(2026, 3, 9, 13, 15, tzinfo=UTC)
+    assert in_market_window(datetime(2026, 3, 9, 13, 15, tzinfo=UTC)) is True
+    assert in_market_window(datetime(2026, 3, 9, 13, 14, tzinfo=UTC)) is False
+
+
+def test_friday_after_close_in_summer_relays_across_the_weekend():
+    # Friday 12 June 2026, 21:00 UTC is 17:00 EDT, after the 16:15 New York close.
+    started = datetime(2026, 6, 12, 21, 0, tzinfo=UTC)
+    assert in_market_window(started) is False
+    assert next_session_open(started) == datetime(2026, 6, 15, 13, 15, tzinfo=UTC)
+    action, seconds = cover_plan(started, started)
+    assert action == "relay"
+    assert seconds == 330 * 60 - 30
+
+
 def test_a_fresh_schedule_does_not_start_a_second_loop():
     now = at(16, 0)
     fresh = now - timedelta(seconds=30)

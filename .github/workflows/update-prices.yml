@@ -13,9 +13,10 @@ on:
   schedule:
     # Spare starters. GitHub often delays or drops these; the job chains itself
     # through the session with workflow_dispatch.
-    # Every 5 minutes from 14:00 through 20:55 UTC, Monday to Friday.
-    - cron: "*/5 14-20 * * 1-5"
-    # 21:00–21:30 UTC, so a kick still covers the US cash close.
+    # Every 5 minutes from 13:00 through 20:55 UTC, Monday to Friday.
+    # 13:00 covers the summer wake-up (13:15 UTC). Winter still opens at 14:15.
+    - cron: "*/5 13-20 * * 1-5"
+    # 21:00–21:30 UTC, so a kick still covers the winter cash close.
     - cron: "0,5,10,15,20,25,30 21 * * 1-5"
     # Once a day, including weekends, if the session chain never started.
     - cron: "15 22 * * *"
