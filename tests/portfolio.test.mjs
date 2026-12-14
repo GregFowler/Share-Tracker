@@ -7,8 +7,11 @@ import {
   formatPct,
   formatSignedGbp,
   axisBoundaries,
+  countsAsToday,
   formatCompactGbp,
+  formatSessionDay,
   fxChangePct,
+  fxShownChange,
   historySeries,
   interpolateValue,
   londonDate,
@@ -265,6 +268,34 @@ test("a chart dot uses the value interpolated at the tick", () => {
   assert.equal(formatCompactGbp(1037.6), "£1k");
   assert.ok(Math.abs(fxChangePct({ gbpUsd: 1.1, previousClose: 1 }) - 0.1) < 1e-12);
   assert.equal(fxChangePct({ changePct: -0.02, gbpUsd: 1, previousClose: 2 }), -0.02);
+});
+
+test("a closed session is not presented as today", () => {
+  const holdings = [{ symbol: "SPCX", name: "SpaceX", shares: 10, costBasisGbp: 1000 }];
+  const friday = { priceUsd: 144.86, previousCloseUsd: 139.22, sessionDate: "2026-12-11" };
+  const fx = { gbpUsd: 1.29, previousClose: 1.3, sessionDate: "2026-12-11" };
+  const saturday = summarise(holdings, { SPCX: friday }, fx, new Date("2026-12-12T15:00:00Z"));
+  assert.equal(saturday.tradedToday, false);
+  assert.equal(saturday.dayChangeGbp, 0);
+  assert.equal(saturday.lines[0].priceChangePct, 0);
+  assert.equal(saturday.lines[0].dayChangeGbp, 0);
+  assert.equal(formatSessionDay("2026-12-11"), "Fri 11 Dec");
+
+  const preopen = summarise(holdings, { SPCX: friday }, fx, new Date("2026-12-14T13:30:00Z"));
+  assert.equal(preopen.tradedToday, false);
+  assert.equal(preopen.dayChangeGbp, 0);
+  assert.equal(preopen.sessionDate, "2026-12-11");
+
+  const live = { priceUsd: 150, previousCloseUsd: 144.86, sessionDate: "2026-12-14" };
+  const open = summarise(holdings, { SPCX: live }, fx, new Date("2026-12-14T15:00:00Z"));
+  assert.equal(open.tradedToday, true);
+  assert.ok(Math.abs(open.lines[0].priceChangePct - (150 - 144.86) / 144.86) < 1e-12);
+  assert.notEqual(open.dayChangeGbp, 0);
+
+  assert.equal(countsAsToday({ sessionDate: "2026-12-12" }, "GBPUSD=X", new Date("2026-12-12T12:00:00Z")), false);
+  assert.equal(countsAsToday({ sessionDate: "2026-12-14" }, "GBPUSD=X", new Date("2026-12-14T13:30:00Z")), true);
+  assert.equal(countsAsToday({ sessionDate: "2026-12-14" }, "VUAG.L", new Date("2026-12-14T13:30:00Z")), true);
+  assert.equal(fxShownChange({ gbpUsd: 1.2, previousClose: 1, sessionDate: "2026-12-11" }, new Date("2026-12-13T12:00:00Z")), 0);
 });
 
 test("London dates and gain/loss formatting", () => {

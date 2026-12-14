@@ -7,6 +7,9 @@ with yesterday's close converted at yesterday's rate.
 
 from __future__ import annotations
 
+from datetime import datetime, timezone
+from zoneinfo import ZoneInfo
+
 
 def is_cash(holding: dict) -> bool:
     return holding.get("cash") is True
@@ -26,7 +29,62 @@ def _ratio(numerator: float, denominator: float):
     return numerator / denominator
 
 
-def summarise(holdings, quotes, fx) -> dict:
+def quote_zone(symbol: str) -> str:
+    """US listings use New York. London listings and the pound use London."""
+    name = str(symbol or "")
+    if name in {"GBPUSD=X", "GBP=X"} or name.endswith(".L"):
+        return "Europe/London"
+    return "America/New_York"
+
+
+def market_today(zone_name: str, now: datetime) -> str:
+    moment = now if now.tzinfo else now.replace(tzinfo=timezone.utc)
+    return moment.astimezone(ZoneInfo(zone_name)).strftime("%Y-%m-%d")
+
+
+def quote_session_date(quote) -> str | None:
+    if not quote:
+        return None
+    if quote.get("sessionDate"):
+        return str(quote["sessionDate"])
+    daily = quote.get("daily") or []
+    if not daily:
+        return None
+    last = daily[-1]
+    if isinstance(last, (list, tuple)):
+        return str(last[0])
+    if isinstance(last, dict) and last.get("t"):
+        return str(last["t"])
+    return None
+
+
+def counts_as_today(quote, symbol: str, now: datetime) -> bool:
+    """True when this quote's session is the current one in its market.
+
+    No session date keeps the previous behaviour. GBPUSD trades on weekdays only.
+    """
+    session = quote_session_date(quote)
+    if not session:
+        return True
+    zone = quote_zone(symbol)
+    moment = now if now.tzinfo else now.replace(tzinfo=timezone.utc)
+    if symbol in {"GBPUSD=X", "GBP=X"} and moment.astimezone(ZoneInfo(zone)).weekday() >= 5:
+        return False
+    return session == market_today(zone, moment)
+
+
+def trading_history_date(session_dates, now: datetime) -> str | None:
+    """New York session date to record, or None when that session is not today."""
+    dates = [str(day) for day in session_dates if day]
+    if not dates:
+        return None
+    today = market_today("America/New_York", now)
+    if all(day == today for day in dates):
+        return today
+    return None
+
+
+def summarise(holdings, quotes, fx, now: datetime | None = None) -> dict:
     """Totals plus one line per holding. Unpriced stocks are excluded from totals."""
     try:
         gbp_usd = float(fx.get("gbpUsd")) if fx and fx.get("gbpUsd") is not None else None
@@ -100,16 +158,19 @@ def summarise(holdings, quotes, fx) -> dict:
             )
             continue
 
+        moment = now or datetime.now(timezone.utc)
+        active = counts_as_today(quote, holding.get("symbol"), moment)
         try:
             previous_close = float(quote.get("previousCloseUsd"))
         except (TypeError, ValueError):
             previous_close = price
-        if quote.get("previousCloseUsd") is None:
+        if quote.get("previousCloseUsd") is None or not active:
             previous_close = price
 
         shares = float(holding.get("shares") or 0)
+        rate_then = fx_then if active else fx_now
         current = (shares * price) / fx_now
-        previous = (shares * previous_close) / fx_then
+        previous = (shares * previous_close) / rate_then
         day_change = current - previous
         pnl = current - cost
 
@@ -132,11 +193,16 @@ def summarise(holdings, quotes, fx) -> dict:
                 "costBasisGbp": cost,
                 "pnlGbp": pnl,
                 "pnlPct": _ratio(pnl, cost),
+                "tradedToday": active,
+                "sessionDate": quote_session_date(quote),
             }
         )
 
     day_change = value_gbp - previous_value_gbp
     pnl = value_gbp - cost_basis_gbp
+    stocks = [line for line in lines if not line.get("cash")]
+    session_dates = sorted(line["sessionDate"] for line in stocks if line.get("sessionDate"))
+    traded_today = bool(stocks) and all(line.get("tradedToday") is not False for line in stocks)
     return {
         "valueGbp": value_gbp,
         "previousValueGbp": previous_value_gbp,
@@ -146,6 +212,8 @@ def summarise(holdings, quotes, fx) -> dict:
         "pnlGbp": pnl,
         "pnlPct": _ratio(pnl, cost_basis_gbp),
         "complete": complete,
+        "tradedToday": traded_today,
+        "sessionDate": session_dates[-1] if session_dates else None,
         "lines": lines,
     }
 

@@ -1,6 +1,7 @@
 """Replay of the portfolio trades. No Yahoo calls."""
 
 import json
+from datetime import date as date_cls
 from decimal import Decimal
 from pathlib import Path
 
@@ -204,6 +205,11 @@ def test_history_is_one_point_per_day_and_keeps_the_old_fields():
         assert key in closing
     assert closing["netDeposits"] == 19000
     assert closing["cashGbp"] == 0.08
+    assert closing["dayChangeGbp"] == 0
+    for point in points:
+        year, month, day = (int(part) for part in point["date"].split("-"))
+        if date_cls(year, month, day).weekday() >= 5:
+            assert point["dayChangeGbp"] == 0
     assert closing["value"] == closing["valueGbp"]
     assert abs(closing["totalPnlGbp"] - (closing["valueGbp"] - closing["netDeposits"])) < 0.001
     # Against the statement's £18,463.28. Later days are live marks and are not pinned.

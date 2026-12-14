@@ -21,9 +21,11 @@ from portfolio_math import (
     fx_change_pct,
     is_cash,
     latest_quote,
+    quote_zone,
     round_money,
     should_record,
     summarise,
+    trading_history_date,
     upsert_daily_point,
 )
 
@@ -87,11 +89,14 @@ def bars_from_frame(frame, intraday: bool) -> list:
     return rows
 
 
-def session_date_of(frame) -> str | None:
+def session_date_of(symbol: str, frame) -> str | None:
+    """Exchange-local date of the last bar. US bars use New York; London bars use London."""
     if frame is None or frame.empty:
         return None
     ts = frame.index[-1]
-    return ts.strftime("%Y-%m-%d")
+    if getattr(ts, "tzinfo", None) is None:
+        ts = ts.tz_localize("UTC")
+    return ts.tz_convert(ZoneInfo(quote_zone(symbol))).strftime("%Y-%m-%d")
 
 
 def fetch_frame(symbol: str, period: str, interval: str):
@@ -110,7 +115,7 @@ def fetch_symbol(symbol: str) -> dict:
             intra = bars_from_frame(intra_frame, intraday=True)
             if not daily:
                 raise RuntimeError(f"No daily prices for {symbol}")
-            session = session_date_of(intra_frame)
+            session = session_date_of(symbol, intra_frame) or session_date_of(symbol, daily_frame)
             daily_rows = [{"t": row[0], "c": row[1]} for row in daily]
             intra_rows = [{"t": row[0], "c": row[1]} for row in intra]
             price, prev = latest_quote(daily_rows, intra_rows, session)
@@ -123,6 +128,7 @@ def fetch_symbol(symbol: str) -> dict:
             return {
                 "priceUsd": price,
                 "previousCloseUsd": prev,
+                "sessionDate": session,
                 "daily": daily,
                 "intraday": intra,
             }
@@ -142,6 +148,7 @@ def fetch_fx() -> dict:
         "gbpUsd": latest,
         "previousClose": previous,
         "changePct": None if change is None else round(change, 6),
+        "sessionDate": quote.get("sessionDate"),
         "daily": quote["daily"],
         "intraday": quote["intraday"],
     }
@@ -153,7 +160,11 @@ def fx_history(fx: dict) -> dict:
     for row in fx.get("daily") or []:
         if not row or len(row) < 2:
             continue
-        points.append({"t": row[0], "gbpUsd": row[1]})
+        stamp = str(row[0])
+        year, month, day = (int(part) for part in stamp[:10].split("-"))
+        if datetime(year, month, day).weekday() >= 5:
+            continue
+        points.append({"t": stamp[:10], "gbpUsd": row[1]})
     return {
         "pair": FX_SYMBOL,
         "note": "Dollars per one pound. One close per day, replaced when the price update runs.",
@@ -207,7 +218,12 @@ def write_json(path: Path, payload: dict) -> None:
 
 def quote_map(symbols: dict) -> dict:
     return {
-        symbol: {"priceUsd": quote["priceUsd"], "previousCloseUsd": quote["previousCloseUsd"]}
+        symbol: {
+            "priceUsd": quote["priceUsd"],
+            "previousCloseUsd": quote["previousCloseUsd"],
+            "sessionDate": quote.get("sessionDate"),
+            "daily": quote.get("daily"),
+        }
         for symbol, quote in symbols.items()
     }
 
@@ -250,12 +266,15 @@ def main() -> int:
         return 1
     print(f"GBPUSD: {fx['gbpUsd']:.6f} (prev {fx['previousClose']:.6f})")
 
-    now = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    moment = datetime.now(timezone.utc)
+    now = moment.strftime("%Y-%m-%dT%H:%M:%SZ")
     prices = {"updatedAt": now, "fx": fx, "symbols": symbols}
+    mapped = quote_map(symbols)
     summary = summarise(
         holdings,
-        quote_map(symbols),
-        {"gbpUsd": fx["gbpUsd"], "previousClose": fx["previousClose"]},
+        mapped,
+        {"gbpUsd": fx["gbpUsd"], "previousClose": fx["previousClose"], "sessionDate": fx.get("sessionDate"), "daily": fx.get("daily")},
+        moment,
     )
     if not summary["complete"]:
         print("Portfolio total is incomplete; not writing.", file=sys.stderr)
@@ -263,7 +282,7 @@ def main() -> int:
 
     history = load_json(HISTORY_PATH, {"points": []})
     points = history.get("points") or []
-    day = london_date()
+    day = trading_history_date([quote.get("sessionDate") for quote in mapped.values()], moment)
     net_deposits = book.get("netDepositsGbp")
     if net_deposits is None and points:
         net_deposits = points[-1].get("netDeposits")
@@ -281,11 +300,19 @@ def main() -> int:
         )
         return 0
 
-    point = history_point(now, day, summary, holdings, net_deposits)
-    upsert_daily_point(history, point)
     write_json(PRICES_PATH, prices)
-    write_json(HISTORY_PATH, history)
     write_json(FX_HISTORY_PATH, fx_history(fx))
+    if day:
+        point = history_point(now, day, summary, holdings, net_deposits)
+        upsert_daily_point(history, point)
+        write_json(HISTORY_PATH, history)
+    else:
+        point = {
+            "valueGbp": round_money(summary["valueGbp"]),
+            "dayChangeGbp": round_money(summary["dayChangeGbp"]),
+            "pnlGbp": round_money(summary["pnlGbp"]),
+        }
+        print("Market has not traded a new session. Leaving the daily history on the last session.")
     print(
         f"Wrote prices. Portfolio £{point['valueGbp']:.2f} "
         f"today {point['dayChangeGbp']:+.2f} "

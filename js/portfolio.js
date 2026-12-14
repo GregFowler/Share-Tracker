@@ -32,11 +32,74 @@ function ratio(numerator, denominator) {
   return numerator / denominator;
 }
 
+/** US listings use New York. London listings and the pound use London. */
+export function marketTimeZone(symbol) {
+  const name = String(symbol || "");
+  if (name === "GBPUSD=X" || name === "GBP=X" || name.endsWith(".L")) return "Europe/London";
+  return "America/New_York";
+}
+
+export function marketDate(timeZone, now = new Date()) {
+  return new Intl.DateTimeFormat("en-CA", {
+    timeZone,
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+  }).format(now);
+}
+
+export function isWeekend(timeZone, now = new Date()) {
+  const day = new Intl.DateTimeFormat("en-US", { timeZone, weekday: "short" }).format(now);
+  return day === "Sat" || day === "Sun";
+}
+
+/** Session date stamped on the quote, or the last daily bar. */
+export function quoteSessionDate(quote) {
+  if (quote?.sessionDate) return String(quote.sessionDate);
+  const daily = normaliseBars(quote?.daily);
+  return daily.length ? daily[daily.length - 1].t : null;
+}
+
+/**
+ * True when the quote's session is the current date in that market.
+ * Missing session data keeps the old behaviour. GBPUSD is weekday-only.
+ * The session date comes from the quote; the calendar date is only the comparison.
+ */
+export function countsAsToday(quote, symbol, now = new Date()) {
+  const session = quoteSessionDate(quote);
+  if (!session) return true;
+  const zone = marketTimeZone(symbol);
+  if ((symbol === "GBPUSD=X" || symbol === "GBP=X") && isWeekend(zone, now)) return false;
+  return session === marketDate(zone, now);
+}
+
+export function formatSessionDay(isoDate) {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(String(isoDate || ""))) return "";
+  const [year, month, day] = isoDate.split("-").map(Number);
+  return new Intl.DateTimeFormat("en-GB", {
+    weekday: "short",
+    day: "numeric",
+    month: "short",
+    timeZone: "UTC",
+  }).format(new Date(Date.UTC(year, month - 1, day)));
+}
+
+/**
+ * Shown move in the pound. Zero until that session is the current London weekday.
+ */
+export function fxShownChange(fx, now = new Date()) {
+  const raw = fxChangePct(fx);
+  if (!countsAsToday(fx, "GBPUSD=X", now)) return 0;
+  return raw;
+}
+
 /**
  * @returns totals plus one line per holding, in input order.
  * Unpriced stocks are listed but left out of the totals.
+ * A move counts as today only when the quote's session date is the current
+ * session in that market. Until then the day figures are flat.
  */
-export function summarise(holdings, quotes, fx) {
+export function summarise(holdings, quotes, fx, now = new Date()) {
   const gbpUsd = Number(fx?.gbpUsd);
   const prevFx = Number(fx?.previousClose);
   const fxNow = Number.isFinite(gbpUsd) && gbpUsd > 0 ? gbpUsd : null;
@@ -97,10 +160,13 @@ export function summarise(holdings, quotes, fx) {
       continue;
     }
 
+    const active = countsAsToday(quote, holding.symbol, now);
+    const sessionDate = quoteSessionDate(quote);
     const previousClose = Number(quote.previousCloseUsd);
-    const prevPrice = Number.isFinite(previousClose) ? previousClose : price;
+    const prevPrice = active && Number.isFinite(previousClose) ? previousClose : price;
+    const rateThen = active ? fxThen : fxNow;
     const current = (Number(holding.shares) * price) / fxNow;
-    const previous = (Number(holding.shares) * prevPrice) / fxThen;
+    const previous = (Number(holding.shares) * prevPrice) / rateThen;
     const dayChangeGbp = current - previous;
     const pnlGbp = current - cost;
 
@@ -122,11 +188,17 @@ export function summarise(holdings, quotes, fx) {
       costBasisGbp: cost,
       pnlGbp,
       pnlPct: ratio(pnlGbp, cost),
+      tradedToday: active,
+      sessionDate,
     });
   }
 
   const dayChangeGbp = valueGbp - previousValueGbp;
   const pnlGbp = valueGbp - costBasisGbp;
+  const stocks = lines.filter((line) => !line.cash);
+  const sessionDates = stocks.map((line) => line.sessionDate).filter(Boolean).sort();
+  const sessionDate = sessionDates.length ? sessionDates[sessionDates.length - 1] : null;
+  const tradedToday = stocks.length > 0 && stocks.every((line) => line.tradedToday !== false);
   return {
     valueGbp,
     previousValueGbp,
@@ -136,6 +208,9 @@ export function summarise(holdings, quotes, fx) {
     pnlGbp,
     pnlPct: ratio(pnlGbp, costBasisGbp),
     complete,
+    tradedToday,
+    sessionDate,
+    sessionLabel: formatSessionDay(sessionDate),
     lines,
   };
 }

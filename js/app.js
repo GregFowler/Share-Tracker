@@ -9,7 +9,7 @@ import {
   formatShares,
   formatSignedGbp,
   formatUsd,
-  fxChangePct,
+  fxShownChange,
   historySeries,
   interpolateValue,
   londonDate,
@@ -483,7 +483,7 @@ function fillCard(card, line, fx) {
     const gbpUsd = Number(fx?.gbpUsd);
     if (rate) rate.textContent = Number.isFinite(gbpUsd) ? `£1 = $${gbpUsd.toFixed(4)}` : "—";
     if (change) {
-      const pct = fxChangePct(fx);
+      const pct = fxShownChange(fx);
       change.textContent = formatPct(pct);
       setTone(change, pct);
     }
@@ -530,7 +530,7 @@ function seriesBundle() {
   let series;
   if (state.range === "1D") {
     if (intraday.length) {
-      series = withPriorClose(intraday, summary.previousValueGbp);
+      series = summary.tradedToday ? withPriorClose(intraday, summary.previousValueGbp) : intraday.slice();
     } else {
       series = recorded.slice(-2);
     }
@@ -540,7 +540,7 @@ function seriesBundle() {
     if (!series.length) {
       series = selectSeries(buildPortfolioDaily(holdings, quotes, fx), [], state.range, today);
     }
-    series = withLiveClose(series, today, summary.valueGbp, netDepositsGbp);
+    if (summary.tradedToday) series = withLiveClose(series, today, summary.valueGbp, netDepositsGbp);
   }
   return { summary, quotes, fx, today, series, netDepositsGbp };
 }
@@ -561,6 +561,13 @@ function paintHeader(summary, updatedAt, staleNote, netDepositsGbp) {
   setTone(document.querySelector("#day-pct"), summary.dayChangePct);
   setTone(document.querySelector("#pnl"), pnlGbp);
   setTone(document.querySelector("#pnl-pct"), pnlPct);
+  const sessionNote = document.querySelector("#session-note");
+  if (sessionNote) {
+    sessionNote.textContent =
+      summary.tradedToday === false && summary.sessionLabel
+        ? `Market closed · last close ${summary.sessionLabel}`
+        : "";
+  }
 
   const updated = document.querySelector("#updated");
   const when = formatLondon(updatedAt);
@@ -679,9 +686,20 @@ function paintExpand(bundle = seriesBundle()) {
   });
 }
 
+function paintSessionFoot(summary) {
+  const foot = document.querySelector(".footnote");
+  if (!foot) return;
+  if (state.range === "1D" && summary.tradedToday === false && summary.sessionLabel) {
+    foot.textContent = `Last session · ${summary.sessionLabel}. Dashed line is cash paid in.`;
+    return;
+  }
+  foot.textContent = "Dashed line is cash paid in. The gap is profit or loss.";
+}
+
 function paint() {
   if (!state.model) return;
   const bundle = seriesBundle();
+  paintSessionFoot(bundle.summary);
   const staleNote = state.stale;
   document.querySelector("#account").textContent = state.model.account || "my portfolio";
   paintHeader(bundle.summary, state.model.prices.updatedAt, staleNote, bundle.netDepositsGbp);
