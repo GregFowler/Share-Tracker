@@ -83,6 +83,39 @@ sleep_rest() {
   fi
 }
 
+# Sleep until the next 14:15 UTC open when this job can reach it. Otherwise
+# sleep until the handoff and dispatch the next job, so cron is not required
+# to wake the session. Returns 0 when this job should enter the session loop.
+hold_for_open() {
+  local action seconds
+  read -r action seconds < <(python scripts/market_window.py \
+    --started "$STARTED" \
+    --event "$EVENT" \
+    --plan cover \
+    --updated-at "$(read_updated_at || true)")
+  case "$action" in
+    wait)
+      echo "Sleeping ${seconds}s until the US cash window, then this job will loop."
+      if (( seconds > 0 )); then
+        sleep "$seconds"
+      fi
+      return 0
+      ;;
+    relay)
+      echo "The next open is beyond this job. Sleeping ${seconds}s, then dispatching the next run."
+      if (( seconds > 0 )); then
+        sleep "$seconds"
+      fi
+      dispatch_next || echo "The next run was not dispatched."
+      return 1
+      ;;
+    *)
+      echo "Outside the session. Recorded one update and did not chain."
+      return 1
+      ;;
+  esac
+}
+
 case "$(phase "$EVENT")" in
   skip)
     echo "A price run is already writing. This scheduled kick will stop."
@@ -90,20 +123,23 @@ case "$(phase "$EVENT")" in
     ;;
   once)
     run_update
-    echo "Outside the session. Recorded one update and did not chain."
-    exit 0
+    if ! hold_for_open; then
+      exit 0
+    fi
     ;;
 esac
 
 while true; do
   case "$(phase loop)" in
     handoff)
-      dispatch_next
+      dispatch_next || echo "The next run was not dispatched."
       exit 0
       ;;
     once)
       run_update
-      echo "Session finished. Recorded the close and did not chain."
+      if hold_for_open; then
+        continue
+      fi
       exit 0
       ;;
     loop)

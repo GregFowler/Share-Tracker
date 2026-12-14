@@ -78,7 +78,9 @@ The replayed portfolio on 12 December 2026, using Friday 11 December's close car
 
 On a weekday, from 14:15 to 21:15 UTC, one job stays running and fetches prices about every 2 minutes. That is the US cash session (14:30–21:00 UTC) with a 15-minute margin on either side. The job commits only when the market data or the recorded total has changed. Before each push it runs `git pull --rebase`, and it retries when that push loses a race.
 
-A GitHub-hosted job cannot run longer than 6 hours, so this one stops itself after about 5 hours 30 minutes (`timeout-minutes: 350`). If the session is still open, it starts the next run with `gh workflow run` and exits. `GITHUB_TOKEN` can do that when the workflow has `actions: write` and `contents: write`. After 21:15 UTC, and all weekend, a run records one update and does not start another.
+A GitHub-hosted job cannot run longer than 6 hours, so this one stops itself after about 5 hours 30 minutes (`timeout-minutes: 350`). If the session is still open, it starts the next run with `gh workflow run` and exits. `GITHUB_TOKEN` can do that when the workflow has `actions: write` and `contents: write`.
+
+Outside the window the job still records one mark, then stays awake until the next 14:15 UTC open when that fits in the same job. The Monday 09:59 run is an example: the open is about four hours away, so it sleeps and then loops. If the open is further away than the 5h30m handoff, it sleeps until the handoff and dispatches the next run. One job is therefore already up when the cash session starts, even when GitHub drops the cron kicks. The waiting job does not commit. After the Friday close the same chain walks toward Monday.
 
 Cron is only a spare starter, because scheduled runs are often late or skipped:
 

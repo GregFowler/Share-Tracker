@@ -1,6 +1,15 @@
 name: Update prices
 
 on:
+  push:
+    branches: [main]
+    # A merge of this workflow starts a run immediately. Price commits only
+    # touch data/, so they do not start a second loop.
+    paths:
+      - .github/workflows/update-prices.yml
+      - scripts/run_price_loop.sh
+      - scripts/market_window.py
+      - scripts/update_prices.py
   schedule:
     # Spare starters. GitHub often delays or drops these; the job chains itself
     # through the session with workflow_dispatch.
