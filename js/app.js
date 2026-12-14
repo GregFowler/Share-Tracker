@@ -41,9 +41,9 @@ const state = {
 
 const charts = new Map();
 
-function setTone(element, value) {
+function setTone(element, value, kind = "money") {
   element.classList.remove("up", "down", "flat");
-  element.classList.add(tone(value));
+  element.classList.add(tone(value, kind));
 }
 
 function axisLabel(stamp, range) {
@@ -416,7 +416,7 @@ function cardTemplate(line) {
     : `<div class="spark" aria-hidden="true"><canvas></canvas></div>`;
   const quote = line.cash
     ? ""
-    : `<p class="quote-price flat" data-field="quote"></p>`;
+    : `<div class="quote-stack" data-field="quote"></div>`;
   return `<article class="card" data-symbol="${symbol}">
     <button type="button" class="tile" data-symbol="${symbol}" aria-label="Open details for ${symbol}, ${name}">
       <div class="tile-copy">
@@ -429,7 +429,6 @@ function cardTemplate(line) {
         </div>
         <p class="card-value" data-field="value"></p>
         <div class="tile-meta">
-          <p class="tile-price" data-field="price"></p>
           <div class="tile-day" data-field="day"></div>
         </div>
       </div>
@@ -438,45 +437,60 @@ function cardTemplate(line) {
   </article>`;
 }
 
-function labeledFigure(label, text, toneValue) {
+function labeledFigure(label, text, toneValue, kind = "money") {
   const wrap = document.createElement("span");
   wrap.className = "fig";
   const kicker = document.createElement("span");
   kicker.className = "fig-label";
   kicker.textContent = label;
   const amount = document.createElement("span");
-  amount.className = "fig-value";
+  amount.className = kind === "pct" ? "fig-value fig-pct" : "fig-value";
   amount.textContent = text;
-  if (toneValue != null) setTone(amount, toneValue);
+  if (toneValue != null) setTone(amount, toneValue, kind);
   wrap.append(kicker, amount);
   return wrap;
+}
+
+function bracketPct(fraction) {
+  const span = document.createElement("span");
+  span.className = "fig-pct";
+  span.textContent = `(${formatPct(fraction)})`;
+  setTone(span, fraction, "pct");
+  return span;
 }
 
 function fillQuote(element, line) {
   element.replaceChildren();
   const known = Number.isFinite(line.priceUsd);
-  const direction = known ? tone(line.priceChangePct) : "flat";
-  const arrow = direction === "up" ? "▲" : direction === "down" ? "▼" : known ? "–" : "";
-  if (arrow) {
+  const change = known ? line.priceChangePct : null;
+  const direction = known ? tone(change, "pct") : "flat";
+  const price = document.createElement("p");
+  price.className = "quote-price";
+  if (direction === "up" || direction === "down") {
     const mark = document.createElement("span");
     mark.className = "quote-arrow";
-    mark.textContent = arrow;
+    mark.textContent = direction === "up" ? "▲" : "▼";
     mark.setAttribute("aria-hidden", "true");
-    element.append(mark);
+    price.append(mark);
   }
   const amount = document.createElement("span");
   amount.textContent = formatUsd(line.priceUsd);
-  element.append(amount);
-  setTone(element, known ? line.priceChangePct : null);
+  price.append(amount);
+  setTone(price, change, "pct");
+
+  const pct = document.createElement("p");
+  pct.className = "quote-pct";
+  pct.textContent = known ? formatPct(change) : "";
+  setTone(pct, change, "pct");
+  element.append(price, pct);
 }
 
 function fillCard(card, line, fx) {
   const value = card.querySelector("[data-field=value]");
-  const price = card.querySelector("[data-field=price]");
   const day = card.querySelector("[data-field=day]");
   value.replaceChildren(labeledFigure("Value", formatGbp(line.valueGbp)));
+  if (!line.cash) value.append(bracketPct(line.priceChangePct));
   if (line.cash) {
-    price.replaceChildren();
     day.replaceChildren();
     const rate = card.querySelector("[data-field=fx-rate]");
     const change = card.querySelector("[data-field=fx-change]");
@@ -485,16 +499,15 @@ function fillCard(card, line, fx) {
     if (change) {
       const pct = fxShownChange(fx);
       change.textContent = formatPct(pct);
-      setTone(change, pct);
+      setTone(change, pct, "pct");
     }
     return;
   }
   const quote = card.querySelector("[data-field=quote]");
   if (quote) fillQuote(quote, line);
-  price.replaceChildren(labeledFigure("Price %", formatPct(line.priceChangePct), line.priceChangePct));
   day.replaceChildren(
     labeledFigure("Today", formatSignedGbp(line.dayChangeGbp), line.dayChangeGbp),
-    labeledFigure("Today %", formatPct(line.dayChangePct), line.dayChangePct),
+    labeledFigure("Today %", formatPct(line.dayChangePct), line.dayChangePct, "pct"),
   );
 }
 
@@ -558,9 +571,9 @@ function paintHeader(summary, updatedAt, staleNote, netDepositsGbp) {
     ? `Deposited ${formatGbp(netDepositsGbp)}`
     : `Cost ${formatGbp(summary.costBasisGbp)}`;
   setTone(document.querySelector("#day"), summary.dayChangeGbp);
-  setTone(document.querySelector("#day-pct"), summary.dayChangePct);
+  setTone(document.querySelector("#day-pct"), summary.dayChangePct, "pct");
   setTone(document.querySelector("#pnl"), pnlGbp);
-  setTone(document.querySelector("#pnl-pct"), pnlPct);
+  setTone(document.querySelector("#pnl-pct"), pnlPct, "pct");
   const sessionNote = document.querySelector("#session-note");
   if (sessionNote) {
     sessionNote.textContent =
@@ -599,9 +612,20 @@ function paintRangeMove(series) {
   // Otherwise it is a move against the portfolio value at the start of the span.
   const base = depositsMoved ? Math.max(first.d, last.d) : first.v;
   const pct = base ? change / base : null;
-  element.textContent = `${formatSignedGbp(change)} · ${formatPct(pct)}`;
-  setTone(element, change);
-  element.classList.add("range-move");
+  element.replaceChildren();
+  const money = document.createElement("span");
+  money.className = "range-money";
+  money.textContent = formatSignedGbp(change);
+  setTone(money, change);
+  const move = document.createElement("span");
+  move.className = "range-pct";
+  move.textContent = formatPct(pct);
+  setTone(move, pct, "pct");
+  const separator = document.createElement("span");
+  separator.className = "range-sep";
+  separator.textContent = " · ";
+  element.append(money, separator, move);
+  element.className = "range-move";
 }
 
 function paintCharts(bundle) {
@@ -630,13 +654,27 @@ function paintCharts(bundle) {
   if (state.expanded && document.querySelector("#expand").open) paintExpand(bundle);
 }
 
-function addFact(facts, label, value, toneValue) {
+function colored(text, value, kind = "money") {
+  const span = document.createElement("span");
+  span.textContent = text;
+  if (value != null) setTone(span, value, kind);
+  return span;
+}
+
+function addFact(facts, label, value, toneValue, kind = "money") {
   const wrap = document.createElement("div");
   const term = document.createElement("dt");
   term.textContent = label;
   const detail = document.createElement("dd");
-  detail.textContent = value;
-  if (toneValue != null) setTone(detail, toneValue);
+  if (Array.isArray(value)) {
+    value.forEach((node, index) => {
+      if (index) detail.append(document.createTextNode(" · "));
+      detail.append(node);
+    });
+  } else {
+    detail.textContent = value;
+    if (toneValue != null) setTone(detail, toneValue, kind);
+  }
   wrap.append(term, detail);
   facts.append(wrap);
 }
@@ -655,22 +693,22 @@ function paintExpand(bundle = seriesBundle()) {
   addFact(
     facts,
     "Price",
-    line.cash ? "GBP" : `${formatUsd(line.priceUsd)} · ${formatPct(line.priceChangePct)}`,
-    line.cash ? null : line.priceChangePct,
+    line.cash
+      ? "GBP"
+      : [
+          colored(formatUsd(line.priceUsd), line.priceChangePct, "pct"),
+          colored(formatPct(line.priceChangePct), line.priceChangePct, "pct"),
+        ],
   );
   addFact(facts, "Value", formatGbp(line.valueGbp));
-  addFact(
-    facts,
-    "Today",
-    `${formatSignedGbp(line.dayChangeGbp)} · ${formatPct(line.dayChangePct)}`,
-    line.dayChangeGbp,
-  );
-  addFact(
-    facts,
-    "vs cost",
-    `${formatSignedGbp(line.pnlGbp)} · ${formatPct(line.pnlPct)}`,
-    line.pnlGbp,
-  );
+  addFact(facts, "Today", [
+    colored(formatSignedGbp(line.dayChangeGbp), line.dayChangeGbp),
+    colored(formatPct(line.dayChangePct), line.dayChangePct, "pct"),
+  ]);
+  addFact(facts, "vs cost", [
+    colored(formatSignedGbp(line.pnlGbp), line.pnlGbp),
+    colored(formatPct(line.pnlPct), line.pnlPct, "pct"),
+  ]);
 
   const chartBox = document.querySelector("#expand-chart-box");
   chartBox.hidden = Boolean(line.cash);
