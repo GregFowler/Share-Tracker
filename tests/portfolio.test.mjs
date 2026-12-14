@@ -306,8 +306,16 @@ test("London dates and gain/loss formatting", () => {
   assert.equal(formatSignedGbp(0), "£0.00");
   assert.equal(formatPct(0.1), "+10.00%");
   assert.equal(formatPct(-0.1), "−10.00%");
+  assert.equal(formatPct(0.004), "+0.40%");
+  assert.equal(formatPct(0.00004), "0.00%");
   assert.equal(formatPct(null), "—");
   assert.equal(tone(1), "up");
   assert.equal(tone(-1), "down");
   assert.equal(tone(0), "flat");
+  assert.equal(tone(0.004), "flat");
+  assert.equal(tone(-0.004), "flat");
+  assert.equal(tone(0.004, "pct"), "up");
+  assert.equal(tone(-0.002, "pct"), "down");
+  assert.equal(tone(0.00004, "pct"), "flat");
+  assert.equal(tone(-0.00004, "pct"), "flat");
 });

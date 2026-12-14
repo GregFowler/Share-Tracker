@@ -633,8 +633,14 @@ export function formatPct(fraction) {
   return percent > 0 ? `+${body}` : `−${body}`;
 }
 
-export function tone(value) {
-  if (!Number.isFinite(value) || Math.abs(value) < 0.005) return "flat";
+export function tone(value, kind = "money") {
+  if (!Number.isFinite(value)) return "flat";
+  // Colour follows the text that is actually shown. Money prints to the penny,
+  // so half a penny is neutral. A percentage prints to 0.01%, so the same 0.005
+  // cut-off applies to the percent figure, not to the raw fraction: a +0.40%
+  // move is green, and only a figure that rounds to 0.00% is grey.
+  const shown = kind === "pct" ? value * 100 : value;
+  if (Math.abs(shown) < 0.005) return "flat";
   return value > 0 ? "up" : "down";
 }
 
