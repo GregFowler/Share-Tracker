@@ -1,9 +1,10 @@
 import json
+from datetime import datetime, timezone
 from pathlib import Path
 
 import pytest
 
-from portfolio_math import fx_change_pct, latest_quote, should_record, summarise
+from portfolio_math import counts_as_today, fx_change_pct, latest_quote, should_record, summarise, trading_history_date
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -111,6 +112,44 @@ def test_latest_quote_uses_the_prior_session():
     price, prev = latest_quote([{"t": "2026-12-10", "c": 10}], intraday, "2026-12-11")
     assert price == 11.5
     assert prev == 10
+
+
+def test_weekend_and_preopen_moves_are_not_today():
+    holdings = [{"symbol": "SPCX", "name": "SpaceX", "shares": 10, "costBasisGbp": 1000}]
+    friday = {"priceUsd": 144.86, "previousCloseUsd": 139.22, "sessionDate": "2026-12-11"}
+    fx = {"gbpUsd": 1.29, "previousClose": 1.30, "sessionDate": "2026-12-11"}
+    saturday = datetime(2026, 12, 12, 15, tzinfo=timezone.utc)
+    closed = summarise(holdings, {"SPCX": friday}, fx, saturday)
+    assert closed["tradedToday"] is False
+    assert closed["dayChangeGbp"] == 0
+    assert closed["lines"][0]["priceChangePct"] == 0
+    assert closed["lines"][0]["dayChangeGbp"] == 0
+
+    # Monday 13:30 UTC is 08:30 in New York, before the cash open. London is already open.
+    preopen = datetime(2026, 12, 14, 13, 30, tzinfo=timezone.utc)
+    waiting = summarise(holdings, {"SPCX": friday}, fx, preopen)
+    assert waiting["tradedToday"] is False
+    assert waiting["dayChangeGbp"] == 0
+    assert waiting["sessionDate"] == "2026-12-11"
+
+    opened = datetime(2026, 12, 14, 15, tzinfo=timezone.utc)
+    live = {"priceUsd": 150, "previousCloseUsd": 144.86, "sessionDate": "2026-12-14"}
+    trading = summarise(holdings, {"SPCX": live}, fx, opened)
+    assert trading["tradedToday"] is True
+    assert trading["lines"][0]["priceChangePct"] == pytest.approx((150 - 144.86) / 144.86)
+    assert trading["dayChangeGbp"] != 0
+
+
+def test_fx_is_weekday_only_and_london_listings_use_london():
+    monday_morning = datetime(2026, 12, 14, 13, 30, tzinfo=timezone.utc)
+    saturday = datetime(2026, 12, 12, 12, tzinfo=timezone.utc)
+    assert counts_as_today({"sessionDate": "2026-12-12"}, "GBPUSD=X", saturday) is False
+    assert counts_as_today({"sessionDate": "2026-12-14"}, "GBPUSD=X", monday_morning) is True
+    assert counts_as_today({"sessionDate": "2026-12-14"}, "VUAG.L", monday_morning) is True
+    assert counts_as_today({"sessionDate": "2026-12-11"}, "SEMI.L", monday_morning) is False
+    assert counts_as_today({"sessionDate": "2026-12-11"}, "SPCX", monday_morning) is False
+    assert trading_history_date(["2026-12-11"], monday_morning) is None
+    assert trading_history_date(["2026-12-14"], datetime(2026, 12, 14, 15, tzinfo=timezone.utc)) == "2026-12-14"
 
 
 def test_fx_change_is_the_move_against_the_previous_close():
