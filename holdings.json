@@ -2,8 +2,8 @@
   "account": "my portfolio",
   "note": "Holdings and average cost rebuilt from this portfolio's trades. Cost is the average amount paid for the shares still held, including buy commission, reduced in proportion when shares are sold.",
   "baseCurrency": "GBP",
-  "asOf": "2026-12-12",
-  "netDepositsGbp": 19000.0,
+  "asOf": "2026-12-14",
+  "netDepositsGbp": 20000.0,
   "holdings": [
     {
       "symbol": "SPCX",
@@ -14,8 +14,8 @@
     {
       "symbol": "NVDA",
       "name": "NVIDIA",
-      "shares": 63.5093758,
-      "costBasisGbp": 7029.71
+      "shares": 73.68340259,
+      "costBasisGbp": 8029.79
     },
     {
       "symbol": "HELP",
@@ -38,8 +38,8 @@
     {
       "symbol": "CASH",
       "name": "Cash",
-      "shares": 0.08,
-      "costBasisGbp": 0.08,
+      "shares": 0,
+      "costBasisGbp": 0,
       "cash": true
     }
   ]

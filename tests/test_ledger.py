@@ -37,8 +37,14 @@ EXPECTED_COST = {
 
 
 def book():
+    """The 12 December 2026 statement, before the later NVDA buy."""
     payload = load_transactions(TRANSACTIONS)
     return replay(payload["transactions"], end="2026-12-12")[-1]
+
+
+def latest_book():
+    payload = load_transactions(TRANSACTIONS)
+    return replay(payload["transactions"])[-1]
 
 
 def test_transactions_have_no_personal_details():
@@ -50,7 +56,7 @@ def test_transactions_have_no_personal_details():
     kinds = {}
     for tx in payload["transactions"]:
         kinds[tx["type"]] = kinds.get(tx["type"], 0) + 1
-    assert kinds == {"topup": 22, "withdrawal": 4, "trade": 61, "dividend": 1}
+    assert kinds == {"topup": 23, "withdrawal": 4, "trade": 62, "dividend": 1}
     assert payload["account"] == "my portfolio"
 
 
@@ -162,19 +168,33 @@ def test_london_listings_are_scaled_out_of_pence():
     assert YAHOO_SYMBOLS["SPCX"] == "SPCX"
 
 
+def test_14_december_buy_raises_deposits_and_clears_cash():
+    final = latest_book()
+    assert final["date"] == "2026-12-14"
+    assert money(final["cash"]) == Decimal("0.00")
+    assert money(final["netDeposits"]) == Decimal("20000.00")
+    assert final["positions"]["NVDA"]["qty"] == Decimal("63.5093758") + Decimal("10.17402679")
+    assert money(final["positions"]["NVDA"]["cost"]) == Decimal("8029.79")
+    # The £1,000 deposit is not applied to the 12 December book.
+    prior = book()
+    assert money(prior["cash"]) == Decimal("0.08")
+    assert money(prior["netDeposits"]) == Decimal("19000.00")
+    assert prior["positions"]["NVDA"]["qty"] == Decimal("63.5093758")
+
+
 def test_holdings_file_matches_the_replay():
-    final = book()
+    final = latest_book()
     payload = json.loads(HOLDINGS.read_text())
     assert payload["account"] == "my portfolio"
     assert "sample" not in payload["note"].lower()
-    assert payload["netDepositsGbp"] == 19000
+    assert payload["netDepositsGbp"] == 20000
     assert payload["baseCurrency"] == "GBP"
     symbols = [holding["symbol"] for holding in payload["holdings"]]
     assert symbols == ["SPCX", "NVDA", "HELP", "IREN", "ASTS", "CASH"]
     for holding in payload["holdings"]:
         if holding.get("cash"):
-            assert holding["shares"] == 0.08
-            assert holding["costBasisGbp"] == 0.08
+            assert holding["shares"] == 0
+            assert holding["costBasisGbp"] == 0
             continue
         assert abs(holding["shares"] - float(final["positions"][holding["symbol"]]["qty"])) < 1e-8
         assert holding["costBasisGbp"] == float(money(final["positions"][holding["symbol"]]["cost"]))
@@ -206,6 +226,15 @@ def test_history_is_one_point_per_day_and_keeps_the_old_fields():
     assert closing["netDeposits"] == 19000
     assert closing["cashGbp"] == 0.08
     assert closing["dayChangeGbp"] == 0
+    cutoff = "2026-12-14T19:04:00Z"
+    for point in points:
+        if point["t"] < cutoff:
+            assert point["netDeposits"] != 20000
+        else:
+            assert point["netDeposits"] == 20000
+            assert point["cashGbp"] == 0
+            assert abs(point["totalPnlGbp"] - (point["valueGbp"] - point["netDeposits"])) < 0.001
+    assert points[-1]["t"] >= cutoff
     for point in points:
         year, month, day = (int(part) for part in point["date"].split("-"))
         if date_cls(year, month, day).weekday() >= 5:

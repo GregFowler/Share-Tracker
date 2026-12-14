@@ -170,7 +170,7 @@ def test_should_record_skips_an_unchanged_same_day_mark():
 def test_holdings_file_is_the_open_portfolio():
     payload = json.loads((ROOT / "holdings.json").read_text())
     assert payload["account"] == "my portfolio"
-    assert payload["netDepositsGbp"] == 19000
+    assert payload["netDepositsGbp"] == 20000
     symbols = []
     for holding in payload["holdings"]:
         assert holding["symbol"]
@@ -181,5 +181,5 @@ def test_holdings_file_is_the_open_portfolio():
     assert symbols == ["SPCX", "NVDA", "HELP", "IREN", "ASTS", "CASH"]
     cash = payload["holdings"][-1]
     assert cash["cash"] is True
-    assert cash["shares"] == 0.08
+    assert cash["shares"] == 0
     assert "revolut" not in json.dumps(payload).lower()

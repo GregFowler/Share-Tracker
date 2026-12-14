@@ -863,6 +863,24 @@
       "qty": 10.28217585,
       "priceGbp": 97.26,
       "side": "buy"
+    },
+    {
+      "time": "2026-12-14T19:04:00Z",
+      "type": "topup",
+      "valueGbp": 1000,
+      "feesGbp": 0,
+      "commissionGbp": 0
+    },
+    {
+      "time": "2026-12-14T19:04:00Z",
+      "type": "trade",
+      "valueGbp": 1000.08,
+      "feesGbp": 0,
+      "commissionGbp": 0,
+      "symbol": "NVDA",
+      "qty": 10.17402679,
+      "priceGbp": 98.30,
+      "side": "buy"
     }
   ]
 }
