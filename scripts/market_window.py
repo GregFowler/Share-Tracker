@@ -42,11 +42,41 @@ def in_market_window(now: datetime) -> bool:
     return OPEN_MINUTE <= minutes < CLOSE_MINUTE
 
 
+def next_session_open(now: datetime) -> datetime:
+    """Next 14:15 UTC on a weekday, which is when the price loop should be awake."""
+    moment = as_utc(now).replace(microsecond=0)
+    opening = moment.replace(hour=14, minute=15, second=0, microsecond=0)
+    if moment.weekday() < 5 and moment < opening:
+        return opening
+    nxt = (moment + timedelta(days=1)).replace(hour=14, minute=15, second=0, microsecond=0)
+    while nxt.weekday() >= 5:
+        nxt += timedelta(days=1)
+    return nxt
+
+
+def cover_plan(now: datetime, started: datetime) -> tuple[str, int]:
+    """How a job that is outside the cash window stays alive until the next open.
+
+    wait: sleep this many seconds. The open then fits in this job, so it can loop.
+    relay: sleep this many seconds, start the next job, and exit. The open is
+    further away than the 5h30m handoff, so this job must not try to span it.
+    """
+    moment = as_utc(now)
+    if in_market_window(moment):
+        return "loop", 0
+    opens = next_session_open(moment)
+    gap = max(int((opens - moment).total_seconds()), 0)
+    remain = int((as_utc(started) + timedelta(minutes=HANDOFF_MINUTES) - moment).total_seconds())
+    if gap + 90 <= remain:
+        return "wait", gap
+    return "relay", max(remain - 30, 0)
+
+
 def decide(now: datetime, started: datetime, event: str, updated_at: datetime | None) -> str:
     """Return skip, once, loop, or handoff.
 
     skip: a scheduled kick arrived while a live loop has just written prices.
-    once: outside the session — record one mark and do not chain.
+    once: outside the session — record one mark, then wait or relay toward the next open.
     handoff: still in the session, but this job should start the next one and exit.
     loop: fetch again and keep this job running.
     """
@@ -68,6 +98,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--event", default="workflow_dispatch")
     parser.add_argument("--updated-at", default="")
     parser.add_argument("--now", default="", help="Override the clock, for tests")
+    parser.add_argument("--plan", default="", help="Set to 'cover' to print how to wait for the open")
     args = parser.parse_args(argv)
     started = parse_utc(args.started)
     if started is None:
@@ -75,6 +106,10 @@ def main(argv: list[str] | None = None) -> int:
     now = parse_utc(args.now) if args.now else datetime.now(timezone.utc)
     if now is None:
         raise SystemExit(f"Could not parse --now {args.now!r}")
+    if args.plan == "cover":
+        action, seconds = cover_plan(now, started)
+        print(f"{action} {seconds}")
+        return 0
     print(decide(now, started, args.event, parse_utc(args.updated_at)))
     return 0
 
