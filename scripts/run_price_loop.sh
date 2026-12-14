@@ -29,17 +29,23 @@ phase() {
     --updated-at "$(read_updated_at || true)"
 }
 
+commit_price_files() {
+  git add -- data/prices.json data/history/value.json data/history/fx.json
+  if git diff --cached --quiet; then
+    echo "No price changes to commit."
+    return 1
+  fi
+  git commit -m "Update market prices"
+}
+
 run_update() {
   if ! python scripts/update_prices.py; then
     echo "Price fetch failed. Will try again next pass."
     return 0
   fi
-  git add -- data/prices.json data/history/value.json data/history/fx.json
-  if git diff --cached --quiet; then
-    echo "No price changes to commit."
+  if ! commit_price_files; then
     return 0
   fi
-  git commit -m "Update market prices"
   local attempt
   for attempt in 1 2 3 4; do
     git rebase --abort >/dev/null 2>&1 || true
@@ -47,8 +53,23 @@ run_update() {
       echo "Pushed price update."
       return 0
     fi
-    echo "Push failed (attempt ${attempt}); retrying."
+    # A failed rebase leaves this job on its old commit, so the next pass
+    # replays the same conflict. Drop that commit, take origin, and price
+    # again so this pass reads the holdings that are on the branch now.
+    echo "Push failed (attempt ${attempt}). Resetting to origin/${REF} and pricing again."
     git rebase --abort >/dev/null 2>&1 || true
+    if ! git fetch origin "$REF" || ! git reset --hard "origin/${REF}"; then
+      echo "Could not reset to origin/${REF}."
+      sleep $((attempt * 5))
+      continue
+    fi
+    if ! python scripts/update_prices.py; then
+      echo "Price fetch failed after reset. Will try again next pass."
+      return 0
+    fi
+    if ! commit_price_files; then
+      return 0
+    fi
     sleep $((attempt * 5))
   done
   echo "Could not push price update. Continuing."
