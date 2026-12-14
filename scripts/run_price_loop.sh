@@ -83,7 +83,7 @@ sleep_rest() {
   fi
 }
 
-# Sleep until the next 14:15 UTC open when this job can reach it. Otherwise
+# Sleep until 15 minutes before the next 9:30 America/New_York open when this job can reach it. Otherwise
 # sleep until the handoff and dispatch the next job, so cron is not required
 # to wake the session. Returns 0 when this job should enter the session loop.
 hold_for_open() {

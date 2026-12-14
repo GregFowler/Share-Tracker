@@ -1,17 +1,23 @@
 """When the price job should loop, hand off, or record a single mark.
 
-US cash hours in winter are 14:30–21:00 UTC. The loop uses a 15-minute margin,
-14:15–21:15 UTC, Monday to Friday. A job hands off after 5 hours 30 minutes so
-it can re-dispatch itself before the 350-minute runner limit.
+The cash session is 9:30–16:00 America/New_York. The loop wakes 15 minutes
+early and stays 15 minutes after the close, so the window is 9:15–16:15
+New York time, Monday to Friday. That is 14:15–21:15 UTC in winter and
+13:15–20:15 UTC when the US is on daylight saving time. A job hands off
+after 5 hours 30 minutes so it can re-dispatch itself before the 350-minute
+runner limit.
 """
 
 from __future__ import annotations
 
 import argparse
 from datetime import datetime, timedelta, timezone
+from zoneinfo import ZoneInfo
 
-OPEN_MINUTE = 14 * 60 + 15
-CLOSE_MINUTE = 21 * 60 + 15
+NEW_YORK = ZoneInfo("America/New_York")
+# 9:30 cash open minus 15 minutes, through 16:00 cash close plus 15 minutes.
+OPEN_MINUTE = 9 * 60 + 15
+CLOSE_MINUTE = 16 * 60 + 15
 HANDOFF_MINUTES = 330
 FRESH_SECONDS = 240
 
@@ -34,8 +40,12 @@ def parse_utc(value: str | None) -> datetime | None:
         return None
 
 
+def in_new_york(now: datetime) -> datetime:
+    return as_utc(now).astimezone(NEW_YORK)
+
+
 def in_market_window(now: datetime) -> bool:
-    moment = as_utc(now)
+    moment = in_new_york(now)
     if moment.weekday() >= 5:
         return False
     minutes = moment.hour * 60 + moment.minute
@@ -43,15 +53,19 @@ def in_market_window(now: datetime) -> bool:
 
 
 def next_session_open(now: datetime) -> datetime:
-    """Next 14:15 UTC on a weekday, which is when the price loop should be awake."""
-    moment = as_utc(now).replace(microsecond=0)
-    opening = moment.replace(hour=14, minute=15, second=0, microsecond=0)
+    """Next 9:15 America/New_York on a weekday, as UTC.
+
+    That is 15 minutes before the 9:30 cash open: 14:15 UTC in winter and
+    13:15 UTC when New York is on daylight saving time.
+    """
+    moment = in_new_york(now).replace(microsecond=0)
+    opening = moment.replace(hour=9, minute=15, second=0, microsecond=0)
     if moment.weekday() < 5 and moment < opening:
-        return opening
-    nxt = (moment + timedelta(days=1)).replace(hour=14, minute=15, second=0, microsecond=0)
+        return opening.astimezone(timezone.utc)
+    nxt = (moment + timedelta(days=1)).replace(hour=9, minute=15, second=0, microsecond=0)
     while nxt.weekday() >= 5:
         nxt += timedelta(days=1)
-    return nxt
+    return nxt.astimezone(timezone.utc)
 
 
 def cover_plan(now: datetime, started: datetime) -> tuple[str, int]:
