@@ -44,7 +44,7 @@ Cash is the last entry. Set `"cash": true`. For cash, `shares` is the pound bala
 
 `netDepositsGbp` sits on the portfolio, next to the holdings. The phone widget reads `symbol`, `name`, `shares`, `costBasisGbp`, and `cash`. Those names stay. New fields are only added.
 
-The open positions on 12 December 2026 are HELP 21.23332788, NVDA 63.5093758, ASTS 2.27409326, IREN 12.71684236, SPCX 106.45745541, and £0.08 cash.
+The open positions on 12 December 2026 were HELP 21.23332788, NVDA 63.5093758, ASTS 2.27409326, IREN 12.71684236, SPCX 106.45745541, and £0.08 cash. On 14 December 2026 another £1,000 was paid in at 19:04 GMT, taking net deposits to £20,000, and 10.17402679 NVDA shares were bought for £1,000.08 (the new deposit plus the £0.08 cash). NVDA is then 73.68340259 shares at a cost of £8,029.79, and cash is £0. History before that time still uses £19,000 paid in. From that trade on, total profit or loss is the value, including cash, minus £20,000.
 
 ## Tickers
 
