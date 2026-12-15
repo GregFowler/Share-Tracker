@@ -1993,15 +1993,15 @@
       "totalPnlGbp": -445.59
     },
     {
-      "t": "2026-12-15T15:35:29Z",
+      "t": "2026-12-15T15:37:28Z",
       "date": "2026-12-15",
-      "valueGbp": 19536.81,
-      "value": 19536.81,
-      "pnlGbp": 4.46,
-      "dayChangeGbp": 87.44,
+      "valueGbp": 19515.52,
+      "value": 19515.52,
+      "pnlGbp": -16.83,
+      "dayChangeGbp": 66.14,
       "cashGbp": 0.0,
       "netDeposits": 20000.0,
-      "totalPnlGbp": -463.19
+      "totalPnlGbp": -484.48
     }
   ]
 }
