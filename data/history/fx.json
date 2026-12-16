@@ -3,10 +3,6 @@
   "note": "Dollars per one pound. One close per day, replaced when the price update runs.",
   "points": [
     {
-      "t": "2025-12-15",
-      "gbpUsd": 1.336773
-    },
-    {
       "t": "2025-12-16",
       "gbpUsd": 1.338061
     },
@@ -1040,7 +1036,11 @@
     },
     {
       "t": "2026-12-15",
-      "gbpUsd": 1.284835
+      "gbpUsd": 1.284852
+    },
+    {
+      "t": "2026-12-16",
+      "gbpUsd": 1.283895
     }
   ]
 }
